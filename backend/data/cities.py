@@ -314,24 +314,31 @@ CITY_ALIASES: Dict[str, str] = {
     "manchester": "manchester",
     "manchester, uk": "manchester",
     "manchester, united kingdom": "manchester",
+    "manchester, england": "manchester",
     "uk": "manchester",
     "united kingdom": "manchester",
     "england": "manchester",
     "toronto": "toronto",
     "toronto, canada": "toronto",
+    "toronto, ontario": "toronto",
+    "toronto, on": "toronto",
     "canada": "toronto",
     "berlin": "berlin",
     "berlin, germany": "berlin",
     "germany": "berlin",
     "houston": "houston",
     "houston, usa": "houston",
+    "houston, us": "houston",
     "houston, united states": "houston",
+    "houston, texas": "houston",
+    "houston, tx": "houston",
     "usa": "houston",
     "us": "houston",
     "united states": "houston",
     "america": "houston",
     "dubai": "dubai",
     "dubai, uae": "dubai",
+    "dubai, united arab emirates": "dubai",
     "uae": "dubai",
     "united arab emirates": "dubai",
     "dublin": "dublin",
@@ -339,6 +346,7 @@ CITY_ALIASES: Dict[str, str] = {
     "ireland": "dublin",
     "sydney": "sydney",
     "sydney, australia": "sydney",
+    "sydney, nsw": "sydney",
     "australia": "sydney",
     "kigali": "kigali",
     "kigali, rwanda": "kigali",
@@ -436,17 +444,216 @@ COUNTRY_FALLBACK_INDEX: Dict[str, Tuple[str, str, str, str, str, str, float, flo
 }
 
 
+_COUNTRY_BASELINES: Dict[str, Tuple[str, str, str, str, str, str, float, float]] = {
+    "united kingdom": ("London", "United Kingdom", "LHR", "🇬🇧", "GBP", "£", 1769.0, 1.05),
+    "uk": ("London", "United Kingdom", "LHR", "🇬🇧", "GBP", "£", 1769.0, 1.05),
+    "great britain": ("London", "United Kingdom", "LHR", "🇬🇧", "GBP", "£", 1769.0, 1.05),
+    "england": ("London", "United Kingdom", "LHR", "🇬🇧", "GBP", "£", 1769.0, 1.05),
+    "scotland": ("Edinburgh", "United Kingdom", "EDI", "🇬🇧", "GBP", "£", 1769.0, 0.94),
+    "wales": ("Cardiff", "United Kingdom", "CWL", "🇬🇧", "GBP", "£", 1769.0, 0.88),
+    "northern ireland": ("Belfast", "United Kingdom", "BFS", "🇬🇧", "GBP", "£", 1769.0, 0.86),
+    "united states": ("Houston", "United States", "IAH", "🇺🇸", "USD", "$", 1590.0, 1.10),
+    "united states of america": ("Houston", "United States", "IAH", "🇺🇸", "USD", "$", 1590.0, 1.10),
+    "usa": ("Houston", "United States", "IAH", "🇺🇸", "USD", "$", 1590.0, 1.10),
+    "us": ("Houston", "United States", "IAH", "🇺🇸", "USD", "$", 1590.0, 1.10),
+    "america": ("Houston", "United States", "IAH", "🇺🇸", "USD", "$", 1590.0, 1.10),
+    "canada": ("Toronto", "Canada", "YYZ", "🇨🇦", "CAD", "C$", 951.0, 1.02),
+    "germany": ("Berlin", "Germany", "BER", "🇩🇪", "EUR", "€", 1485.0, 1.02),
+    "deutschland": ("Berlin", "Germany", "BER", "🇩🇪", "EUR", "€", 1485.0, 1.02),
+    "ireland": ("Dublin", "Ireland", "DUB", "🇮🇪", "EUR", "€", 1485.0, 1.15),
+    "australia": ("Sydney", "Australia", "SYD", "🇦🇺", "AUD", "A$", 1025.0, 1.08),
+    "united arab emirates": ("Dubai", "United Arab Emirates", "DXB", "🇦🇪", "AED", "AED ", 433.0, 0.98),
+    "uae": ("Dubai", "United Arab Emirates", "DXB", "🇦🇪", "AED", "AED ", 433.0, 0.98),
+    "rwanda": ("Kigali", "Rwanda", "KGL", "🇷🇼", "RWF", "RWF ", 1.15, 0.42),
+    "holland": ("Amsterdam", "Netherlands", "AMS", "🇳🇱", "EUR", "€", 1485.0, 1.22),
+    "tbilisi": ("Tbilisi", "Georgia", "TBS", "🇬🇪", "GEL", "₾", 580.0, 0.56),
+}
+
+# Full sub-national region names that unambiguously identify a country when used
+# either standalone or as a comma-separated qualifier (e.g. "Indiana", "Paris, Texas", "London, Ontario").
+_REGION_TO_COUNTRY_KEY: Dict[str, str] = {
+    # US States (excluding "georgia" which is ambiguous standalone; handled separately as qualifier)
+    "alabama": "united states",
+    "alaska": "united states",
+    "arizona": "united states",
+    "arkansas": "united states",
+    "california": "united states",
+    "colorado": "united states",
+    "connecticut": "united states",
+    "delaware": "united states",
+    "florida": "united states",
+    "hawaii": "united states",
+    "idaho": "united states",
+    "illinois": "united states",
+    "indiana": "united states",
+    "iowa": "united states",
+    "kansas": "united states",
+    "kentucky": "united states",
+    "louisiana": "united states",
+    "maine": "united states",
+    "maryland": "united states",
+    "massachusetts": "united states",
+    "michigan": "united states",
+    "minnesota": "united states",
+    "mississippi": "united states",
+    "missouri": "united states",
+    "montana": "united states",
+    "nebraska": "united states",
+    "nevada": "united states",
+    "new hampshire": "united states",
+    "new jersey": "united states",
+    "new mexico": "united states",
+    "new york state": "united states",
+    "north carolina": "united states",
+    "north dakota": "united states",
+    "ohio": "united states",
+    "oklahoma": "united states",
+    "oregon": "united states",
+    "pennsylvania": "united states",
+    "rhode island": "united states",
+    "south carolina": "united states",
+    "south dakota": "united states",
+    "tennessee": "united states",
+    "texas": "united states",
+    "utah": "united states",
+    "vermont": "united states",
+    "virginia": "united states",
+    "washington": "united states",
+    "west virginia": "united states",
+    "wisconsin": "united states",
+    "wyoming": "united states",
+    "district of columbia": "united states",
+    # Canadian Provinces & Territories
+    "ontario": "canada",
+    "quebec": "canada",
+    "british columbia": "canada",
+    "alberta": "canada",
+    "manitoba": "canada",
+    "saskatchewan": "canada",
+    "nova scotia": "canada",
+    "new brunswick": "canada",
+    "newfoundland": "canada",
+    "newfoundland and labrador": "canada",
+    "prince edward island": "canada",
+    # Australian States
+    "new south wales": "australia",
+    "queensland": "australia",
+    "western australia": "australia",
+    "south australia": "australia",
+    "tasmania": "australia",
+}
+
+# Short state/province codes and ambiguous region names ONLY valid as qualifiers
+# (i.e. after a comma, like "Paris, TX", "London, ON", "Atlanta, Georgia").
+_QUALIFIER_ONLY_TO_COUNTRY_KEY: Dict[str, str] = {
+    "georgia": "united states",
+    "victoria": "australia",
+    # US 2-letter postal abbreviations
+    "al": "united states", "ak": "united states", "az": "united states", "ar": "united states",
+    "ca": "united states", "co": "united states", "ct": "united states", "de": "united states",
+    "dc": "united states", "fl": "united states", "ga": "united states", "hi": "united states",
+    "id": "united states", "il": "united states", "in": "united states", "ia": "united states",
+    "ks": "united states", "ky": "united states", "la": "united states", "me": "united states",
+    "md": "united states", "ma": "united states", "mi": "united states", "mn": "united states",
+    "ms": "united states", "mo": "united states", "mt": "united states", "ne": "united states",
+    "nv": "united states", "nh": "united states", "nj": "united states", "nm": "united states",
+    "ny": "united states", "nc": "united states", "nd": "united states", "oh": "united states",
+    "ok": "united states", "or": "united states", "pa": "united states", "ri": "united states",
+    "sc": "united states", "sd": "united states", "tn": "united states", "tx": "united states",
+    "ut": "united states", "vt": "united states", "va": "united states", "wa": "united states",
+    "wv": "united states", "wi": "united states", "wy": "united states",
+    # Canadian 2-letter province abbreviations
+    "on": "canada", "qc": "canada", "bc": "canada", "ab": "canada",
+    "mb": "canada", "sk": "canada", "ns": "canada", "nb": "canada",
+    "nl": "canada", "pe": "canada",
+    # Australian state abbreviations
+    "nsw": "australia", "vic": "australia", "qld": "australia", "sa": "australia", "tas": "australia",
+}
+
+# Bare single-token destination names that collide across countries/regions and must not
+# silently resolve to one country without a qualifier.
+AMBIGUOUS_SINGLE_DESTINATIONS: Dict[str, str] = {
+    "georgia": "Georgia, USA or Tbilisi, Georgia",
+    "springfield": "Springfield, IL / MA / MO (USA)",
+    "victoria": "Victoria, BC (Canada) or Victoria (Australia)",
+    "alexandria": "Alexandria, Egypt or Alexandria, VA (USA)",
+    "cambridge": "Cambridge, UK or Cambridge, MA (USA)",
+    "richmond": "Richmond, UK / VA (USA) / BC (Canada)",
+    "hamilton": "Hamilton, Ontario (Canada) or Hamilton (New Zealand)",
+}
+
+
+def _normalize_segment(text: str) -> str:
+    """Normalize a single destination segment: lowercase, trim punctuation, collapse spaces."""
+    cleaned = text.strip().lower()
+    # Collapse dotted abbreviations like "u.s.a." -> "usa", "u.k." -> "uk"
+    cleaned = re.sub(r"\b(?:[a-z]\.){2,}", lambda m: m.group(0).replace(".", ""), cleaned)
+    # Strip leading/trailing punctuation and collapse internal whitespace
+    cleaned = re.sub(r"^[\s.,!?;:()\[\]\"'-]+|[\s.,!?;:()\[\]\"'-]+$", "", cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned)
+    return cleaned
+
+
+def _split_destination_parts(query: str) -> Tuple[List[str], List[str]]:
+    """
+    Split a raw destination string into display-friendly raw parts and normalized parts.
+    Supports comma, semicolon, slash, pipe, and spaced-dash delimiters.
+    """
+    unified = re.sub(r"\s+[-–—]\s+|[;/|]", ",", query.strip())
+    raw_parts: List[str] = []
+    norm_parts: List[str] = []
+    for chunk in unified.split(","):
+        norm = _normalize_segment(chunk)
+        if not norm:
+            continue
+        display = re.sub(r"^[\s.,!?;:()\[\]\"'-]+|[\s.,!?;:()\[\]\"'-]+$", "", chunk.strip())
+        display = re.sub(r"\s+", " ", display)
+        raw_parts.append(display or norm)
+        norm_parts.append(norm)
+    return raw_parts, norm_parts
+
+
+def _resolve_country_qualifier(token: str) -> Optional[Tuple[str, str, str, str, str, str, float, float]]:
+    """Resolve an exact country, state, or province qualifier token to a country baseline tuple."""
+    if token in _COUNTRY_BASELINES:
+        return _COUNTRY_BASELINES[token]
+    if token in COUNTRY_FALLBACK_INDEX:
+        return COUNTRY_FALLBACK_INDEX[token]
+    if token in _REGION_TO_COUNTRY_KEY:
+        return _COUNTRY_BASELINES[_REGION_TO_COUNTRY_KEY[token]]
+    if token in _QUALIFIER_ONLY_TO_COUNTRY_KEY:
+        return _COUNTRY_BASELINES[_QUALIFIER_ONLY_TO_COUNTRY_KEY[token]]
+    return None
+
+
 def slugify_destination(text: str) -> str:
     clean = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
     return clean or "custom-city"
 
 
 def lookup_curated_city(query: str) -> Optional[DestinationProfile]:
-    norm = query.strip().lower()
-    if norm in FEATURED_CITY_MAP:
-        return FEATURED_CITY_MAP[norm]
-    if norm in CITY_ALIASES:
-        return FEATURED_CITY_MAP[CITY_ALIASES[norm]]
+    """
+    Exact, punctuation- and whitespace-normalized lookup against featured cities and explicit aliases.
+    Never uses unrestricted substring matching, so qualified inputs like 'Manchester, NH' do not
+    falsely match Manchester, UK.
+    """
+    _, norm_parts = _split_destination_parts(query)
+    if not norm_parts:
+        return None
+
+    full_key = ", ".join(norm_parts)
+    if full_key in FEATURED_CITY_MAP:
+        return FEATURED_CITY_MAP[full_key]
+    if full_key in CITY_ALIASES:
+        return FEATURED_CITY_MAP[CITY_ALIASES[full_key]]
+
+    # Also support space-separated single-string exact match without comma (e.g. "united kingdom")
+    joined_space = " ".join(norm_parts)
+    if joined_space in FEATURED_CITY_MAP:
+        return FEATURED_CITY_MAP[joined_space]
+    if joined_space in CITY_ALIASES:
+        return FEATURED_CITY_MAP[CITY_ALIASES[joined_space]]
+
     return None
 
 
@@ -463,30 +670,95 @@ def _round_nice(val: float) -> float:
 def build_fallback_destination_profile(query: str) -> DestinationProfile:
     """
     Deterministic multi-country fallback resolver for ANY custom city/country string.
-    Used when Gemini API key is unset or if an API call times out.
+    Prioritizes exact matches, explicit aliases, and country/state/province qualifiers.
+    Never uses unrestricted substring matching (so 'Indiana' never matches 'India',
+    'Paris, Texas' never matches 'Paris, France', and 'London, Ontario' never matches 'London, UK').
     """
     curated = lookup_curated_city(query)
     if curated:
         return curated
 
-    raw = query.strip()
-    norm = raw.lower()
-    parts = [p.strip() for p in raw.split(",") if p.strip()]
+    raw_parts, norm_parts = _split_destination_parts(query)
+    matched: Optional[Tuple[str, str, str, str, str, str, float, float]] = None
+    ambiguous_hint: Optional[str] = None
+    explicit_city_name: Optional[str] = None
 
-    matched = None
-    for key, entry in COUNTRY_FALLBACK_INDEX.items():
-        if key == norm or key in norm:
-            matched = entry
-            break
+    if len(norm_parts) >= 2:
+        # Qualifier-first resolution: inspect trailing qualifiers (e.g. country, state, province)
+        # from right to left so "Paris, Texas, USA" or "London, Ontario" resolves the region first.
+        qualifier_entry: Optional[Tuple[str, str, str, str, str, str, float, float]] = None
+        for q_token in reversed(norm_parts[1:]):
+            qualifier_entry = _resolve_country_qualifier(q_token)
+            if qualifier_entry:
+                break
+
+        primary_token = norm_parts[0]
+        primary_display = raw_parts[0].title()
+
+        if qualifier_entry:
+            q_country = qualifier_entry[1]
+            # Only use city-level entry if its country agrees with the explicit qualifier
+            city_entry = COUNTRY_FALLBACK_INDEX.get(primary_token)
+            if city_entry and city_entry[1].lower() == q_country.lower():
+                matched = city_entry
+            else:
+                matched = qualifier_entry
+                # Derive city-specific airport code if city differs from country default city
+                if primary_token != qualifier_entry[0].lower():
+                    letters = re.sub(r"[^A-Za-z]", "", primary_display).upper()
+                    custom_airport = (letters[:3] if len(letters) >= 3 else (letters + "XXX")[:3])
+                    matched = (
+                        primary_display,
+                        qualifier_entry[1],
+                        custom_airport,
+                        qualifier_entry[3],
+                        qualifier_entry[4],
+                        qualifier_entry[5],
+                        qualifier_entry[6],
+                        qualifier_entry[7],
+                    )
+            explicit_city_name = primary_display
+        else:
+            # Unknown qualifier: do NOT fall back to matching primary city against a different country
+            matched = None
+    elif len(norm_parts) == 1:
+        token = norm_parts[0]
+        if token in AMBIGUOUS_SINGLE_DESTINATIONS:
+            ambiguous_hint = AMBIGUOUS_SINGLE_DESTINATIONS[token]
+            matched = None
+        elif token in COUNTRY_FALLBACK_INDEX:
+            matched = COUNTRY_FALLBACK_INDEX[token]
+        elif token in _COUNTRY_BASELINES:
+            matched = _COUNTRY_BASELINES[token]
+        elif token in _REGION_TO_COUNTRY_KEY:
+            base = _COUNTRY_BASELINES[_REGION_TO_COUNTRY_KEY[token]]
+            display_region = raw_parts[0].title()
+            letters = re.sub(r"[^A-Za-z]", "", display_region).upper()
+            region_airport = (letters[:3] if len(letters) >= 3 else (letters + "XXX")[:3])
+            matched = (
+                display_region,
+                base[1],
+                region_airport,
+                base[3],
+                base[4],
+                base[5],
+                base[6],
+                base[7],
+            )
+            explicit_city_name = display_region
 
     if matched:
         default_city, country, airport, flag, curr_code, curr_sym, fx_ngn, mult = matched
-        city_name = parts[0].title() if len(parts) >= 2 else default_city
+        city_name = explicit_city_name or default_city
         if city_name.lower() == country.lower():
             city_name = default_city
-    else:
-        city_name = parts[0].title() if parts else "Global Hub"
-        country = parts[1].title() if len(parts) >= 2 else city_name
+        visa_notes = (
+            f"Relocating to {city_name}, {country} demands upfront housing deposits, "
+            f"local permit compliance, and FX discipline against Naira swings."
+        )
+    elif ambiguous_hint:
+        city_name = raw_parts[0].title() if raw_parts else "Global Hub"
+        country = "Specify Country / State"
         letters = re.sub(r"[^A-Za-z]", "", city_name).upper()
         airport = (letters[:3] if len(letters) >= 3 else (letters + "XXX")[:3])
         flag = "🌍"
@@ -494,6 +766,24 @@ def build_fallback_destination_profile(query: str) -> DestinationProfile:
         curr_sym = "$"
         fx_ngn = 1590.0
         mult = 0.85
+        visa_notes = (
+            f"Ambiguous destination '{city_name}' could refer to {ambiguous_hint}. "
+            f"Add a country or state qualifier for exact local currency and costs; using a neutral USD baseline estimate."
+        )
+    else:
+        city_name = raw_parts[0].title() if raw_parts else "Global Hub"
+        country = raw_parts[-1].title() if len(raw_parts) >= 2 else city_name
+        letters = re.sub(r"[^A-Za-z]", "", city_name).upper()
+        airport = (letters[:3] if len(letters) >= 3 else (letters + "XXX")[:3])
+        flag = "🌍"
+        curr_code = "USD"
+        curr_sym = "$"
+        fx_ngn = 1590.0
+        mult = 0.85
+        visa_notes = (
+            f"Estimated baseline for {city_name}, {country} (neutral USD proxy). "
+            f"Verify local visa fees, housing deposits, and currency rates before planning."
+        )
 
     # Convert USD-equivalent baseline ($1,750/mo @ mult=1.0) into local currency via NGN parity
     usd_to_local = 1590.0 / fx_ngn
@@ -538,7 +828,7 @@ def build_fallback_destination_profile(query: str) -> DestinationProfile:
             "job_hunter": _round_nice(monthly_sum * 0.44),
             "relocating_with_job": _round_nice(monthly_sum * 1.48),
         },
-        visa_notes=f"Relocating to {city_name}, {country} demands upfront housing deposits, local permit compliance, and FX discipline against Naira swings.",
+        visa_notes=visa_notes,
         is_custom=True,
     )
 

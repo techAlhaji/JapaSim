@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from typing import Dict, List, Literal, Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 PathwayType = Literal["student", "job_hunter", "relocating_with_job"]
 LanguageType = Literal["english", "pidgin"]
@@ -81,6 +81,14 @@ class CitiesCatalogResponse(BaseModel):
 
 class ResolveDestinationRequest(BaseModel):
     destination: str = Field(..., min_length=2, max_length=120)
+
+    @field_validator("destination")
+    @classmethod
+    def _strip_and_validate_destination(cls, value: str) -> str:
+        cleaned = value.strip()
+        if len(cleaned) < 2:
+            raise ValueError("Destination must contain at least 2 non-whitespace characters.")
+        return cleaned
 
 
 class ChoiceOption(BaseModel):
@@ -166,8 +174,8 @@ class SimulationState(BaseModel):
     stress: int = Field(..., ge=0, le=100)
     status: SimulationStatus
     drain_by_category: Dict[str, float]
-    seen_event_titles: List[str] = Field(default_factory=list)
-    history: List[MonthSnapshot] = Field(default_factory=list)
+    seen_event_titles: List[str] = Field(default_factory=list, max_length=24)
+    history: List[MonthSnapshot] = Field(default_factory=list, max_length=20)
     current_event: Optional[ShockEvent] = None
 
 
@@ -177,6 +185,14 @@ class StartSimulationRequest(BaseModel):
     pathway: PathwayType
     language: LanguageType = "english"
     resolved_profile: Optional[DestinationProfile] = None
+
+    @field_validator("destination")
+    @classmethod
+    def _strip_and_validate_destination(cls, value: str) -> str:
+        cleaned = value.strip()
+        if len(cleaned) < 2:
+            raise ValueError("Destination must contain at least 2 non-whitespace characters.")
+        return cleaned
 
 
 class StepSimulationRequest(BaseModel):
