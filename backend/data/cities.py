@@ -61,7 +61,7 @@ FEATURED_CITIES: List[DestinationProfile] = [
         fx_rate=1769.0,
         upfront_breakdown={
             "Lagos → Manchester Flight & Luggage": 720.0,
-            "1st Month Rent + 5-Week Deposit": 1450.0,
+            "5-Week Tenancy Deposit (Escrow)": 800.0,
             "Winter Coat, Bedding & UK SIM/Setup": 380.0,
         },
         monthly_breakdown={
@@ -89,7 +89,7 @@ FEATURED_CITIES: List[DestinationProfile] = [
         fx_rate=951.0,
         upfront_breakdown={
             "Lagos → Toronto Pearson Flight": 1650.0,
-            "First & Last Month Rent Deposit": 2700.0,
+            "Last Month Rent Deposit (Ontario Escrow)": 1350.0,
             "Sub-Zero Parka, Boots & Presto Setup": 650.0,
         },
         monthly_breakdown={
@@ -116,7 +116,7 @@ FEATURED_CITIES: List[DestinationProfile] = [
         fx_rate=1485.0,
         upfront_breakdown={
             "Lagos → Berlin BER Flight": 820.0,
-            "Temp Furnished WG + 3-Month Kaution": 2850.0,
+            "3-Month Kaution Security Deposit (Escrow)": 2250.0,
             "Anmeldung, Winter Gear & Initial Setup": 530.0,
         },
         monthly_breakdown={
@@ -200,7 +200,7 @@ FEATURED_CITIES: List[DestinationProfile] = [
         fx_rate=1485.0,
         upfront_breakdown={
             "Lagos → Dublin Flight": 840.0,
-            "Hostel Crawl + 1st Month & Deposit": 2350.0,
+            "Tenancy Security Deposit & Arrival Hostel": 1300.0,
             "IRP (Stamp) Card Fee & Rain/Winter Gear": 510.0,
         },
         monthly_breakdown={
@@ -228,7 +228,7 @@ FEATURED_CITIES: List[DestinationProfile] = [
         fx_rate=1025.0,
         upfront_breakdown={
             "Lagos → Sydney Long-Haul Flight": 2250.0,
-            "4-Week Rental Bond + 2 Weeks Advance": 3300.0,
+            "4-Week Rental Bond (Escrow)": 1680.0,
             "OSHC Health Setup & Arrival Essentials": 650.0,
         },
         monthly_breakdown={
@@ -255,7 +255,7 @@ FEATURED_CITIES: List[DestinationProfile] = [
         fx_rate=1.15,
         upfront_breakdown={
             "Lagos → Kigali RwandAir Flight": 680000.0,
-            "Furnished Flat 1st Month + Deposit": 900000.0,
+            "Refundable Tenancy Security Deposit": 450000.0,
             "Permit Fee, MTN Fiber & Setup": 240000.0,
         },
         monthly_breakdown={

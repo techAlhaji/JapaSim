@@ -43,6 +43,7 @@ app.add_middleware(
 
 
 @app.get("/health")
+@app.get("/api/health")
 def health_check() -> dict:
     load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env", override=True)
     key = os.getenv("GEMINI_API_KEY", "").strip()

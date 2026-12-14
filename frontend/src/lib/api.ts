@@ -8,8 +8,9 @@ import {
   VerdictResponse,
 } from "./types";
 
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:8000";
+// Defaults to same-origin relative paths (/api/...) so Vercel multi-service
+// rewrites and local Next.js dev proxies work seamlessly without hardcoded ports.
+const API_BASE = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "";
 
 const DEFAULT_TIMEOUT_MS = 25_000;
 const CATALOG_TIMEOUT_MS = 10_000;
@@ -35,7 +36,7 @@ async function fetchWithTimeout(
       );
     }
     throw new Error(
-      "Unable to reach JapaSim backend server (http://localhost:8000). Verify the FastAPI server is running."
+      "Unable to reach the JapaSim backend service. Please check your connection or verify the API server is running."
     );
   } finally {
     clearTimeout(timer);

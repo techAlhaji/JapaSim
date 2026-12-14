@@ -52,10 +52,10 @@ class DestinationProfile(BaseModel):
     flag_emoji: str
     currency_code: str
     currency_symbol: str
-    fx_rate: float
-    upfront_cost_local: float
+    fx_rate: float = Field(..., gt=0)
+    upfront_cost_local: float = Field(..., ge=0)
     upfront_breakdown: Dict[str, float]
-    monthly_burn_local: float
+    monthly_burn_local: float = Field(..., ge=0)
     monthly_breakdown: Dict[str, float]
     pathway_income: Dict[str, float]
     visa_notes: str
@@ -149,21 +149,21 @@ class SimulationState(BaseModel):
     flag_emoji: str
     currency_code: str
     currency_symbol: str
-    fx_rate: float
+    fx_rate: float = Field(..., gt=0)
     visa_notes: str = ""
     pathway: PathwayType
     language: LanguageType
-    month: int
-    starting_naira: float
-    starting_local: float
-    upfront_cost_local: float
+    month: int = Field(..., ge=1, le=12)
+    starting_naira: float = Field(..., gt=0)
+    starting_local: float = Field(..., gt=0)
+    upfront_cost_local: float = Field(..., ge=0)
     upfront_breakdown: Dict[str, float]
     balance_local: float
     balance_naira: float
-    monthly_burn_local: float
+    monthly_burn_local: float = Field(..., ge=0)
     monthly_breakdown: Dict[str, float]
-    monthly_income_local: float
-    stress: int
+    monthly_income_local: float = Field(..., ge=0)
+    stress: int = Field(..., ge=0, le=100)
     status: SimulationStatus
     drain_by_category: Dict[str, float]
     seen_event_titles: List[str] = Field(default_factory=list)

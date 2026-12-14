@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import math
 import os
 from pathlib import Path
 from typing import Dict, Optional
@@ -336,8 +337,25 @@ def start_simulation(req: StartSimulationRequest) -> TurnResponse:
     """
     profile = req.resolved_profile or resolve_destination(req.destination)
 
+    # Recompute upfront & monthly totals deterministically from itemized breakdowns when present
+    upfront_breakdown = {
+        k: round(max(0.0, float(v)), 2) for k, v in profile.upfront_breakdown.items()
+    }
+    monthly_breakdown = {
+        k: round(max(0.0, float(v)), 2) for k, v in profile.monthly_breakdown.items()
+    }
+    upfront_local = (
+        round(sum(upfront_breakdown.values()), 2)
+        if upfront_breakdown
+        else round(max(0.0, float(profile.upfront_cost_local)), 2)
+    )
+    monthly_burn_local = (
+        round(sum(monthly_breakdown.values()), 2)
+        if monthly_breakdown
+        else round(max(0.0, float(profile.monthly_burn_local)), 2)
+    )
+
     starting_local = round(req.starting_naira / profile.fx_rate, 2)
-    upfront_local = round(profile.upfront_cost_local, 2)
     landing_balance_local = round(starting_local - upfront_local, 2)
     landing_balance_naira = round(landing_balance_local * profile.fx_rate, 2)
 
@@ -348,12 +366,10 @@ def start_simulation(req: StartSimulationRequest) -> TurnResponse:
     }
     initial_stress = starting_stress_map[req.pathway]
 
-    base_pathway_income = profile.pathway_income.get(req.pathway, 0.0)
-    if req.pathway == "job_hunter":
-        # Starts with modest survival gig income until unlocking stronger roles
-        initial_monthly_income = round(base_pathway_income * 0.45, 2)
-    else:
-        initial_monthly_income = round(base_pathway_income, 2)
+    # Single source of truth: profile.pathway_income already encodes each pathway's baseline net monthly earnings
+    initial_monthly_income = round(
+        max(0.0, float(profile.pathway_income.get(req.pathway, 0.0))), 2
+    )
 
     landing_snapshot = MonthSnapshot(
         month=0,
@@ -386,11 +402,11 @@ def start_simulation(req: StartSimulationRequest) -> TurnResponse:
         starting_naira=round(req.starting_naira, 2),
         starting_local=starting_local,
         upfront_cost_local=upfront_local,
-        upfront_breakdown=profile.upfront_breakdown,
+        upfront_breakdown=upfront_breakdown,
         balance_local=landing_balance_local,
         balance_naira=landing_balance_naira,
-        monthly_burn_local=profile.monthly_burn_local,
-        monthly_breakdown=profile.monthly_breakdown,
+        monthly_burn_local=monthly_burn_local,
+        monthly_breakdown=monthly_breakdown,
         monthly_income_local=initial_monthly_income,
         stress=initial_stress,
         status="active",
@@ -530,7 +546,11 @@ def generate_verdict(state: SimulationState) -> VerdictResponse:
 
     shortfall_local = max(0.0, (safe_reserve_local + projected_remaining_gap) - state.balance_local)
     raw_extra_naira = shortfall_local * state.fx_rate
-    recommended_extra_naira = float(round(raw_extra_naira / 50_000.0) * 50_000)
+    recommended_extra_naira = (
+        float(math.ceil(raw_extra_naira / 50_000.0) * 50_000)
+        if raw_extra_naira > 0
+        else 0.0
+    )
 
     if state.status == "survived":
         headline = "SURVIVED YEAR 1"
