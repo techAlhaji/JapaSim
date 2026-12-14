@@ -522,9 +522,7 @@ export default function HomePage() {
       : 0;
 
   const estMonthlyIncome = activeProfile
-    ? pathway === "job_hunter"
-      ? (activeProfile.pathway_income[pathway] || 0) * 0.45
-      : activeProfile.pathway_income[pathway] || 0
+    ? activeProfile.pathway_income[pathway] || 0
     : 0;
   const estNetMonthly = activeProfile
     ? estMonthlyIncome - activeProfile.monthly_burn_local
