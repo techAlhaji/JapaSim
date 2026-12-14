@@ -8,10 +8,12 @@ from data.scenarios._builder import make_scenario, src
 _IREMBO = src("IremboGov (Republic of Rwanda)", "Visa, Residence Permits & Government Digital Services", "https://irembo.gov.rw/")
 _NIDA = src("National Identification Agency (NIDA Rwanda)", "Foreigner ID Registration", "https://www.nida.gov.rw/")
 _RRA = src("Rwanda Revenue Authority (RRA)", "Pay As You Earn (PAYE) & Domestic Taxes", "https://www.rra.gov.rw/en/domestic-tax-services/paye")
-_RSSB = src("Rwanda Social Security Board (RSSB)", "Pension, RAMA & CBHI (Mutuelle de Santé) Schemes", "https://www.rssb.rw/")
+_RSSB = src("Rwanda Social Security Board (RSSB)", "Pension, RAMA & CBHI (Mutuelle de Santé) Schemes", "https://www.rssb.rw/scheme/cbhi-scheme")
 _BNR = src("National Bank of Rwanda (BNR)", "Currency, FX & Financial Services", "https://www.bnr.rw/currency/")
 _DGIE = src("Directorate General of Immigration and Emigration (Rwanda)", "Permits & Visa Categories", "https://www.migration.gov.rw/")
 _RURA = src("Rwanda Utilities Regulatory Authority (RURA)", "Public Transport (Tap&Go) & Utility Regulation", "https://www.rura.rw/")
+_RGB = src("Rwanda Governance Board (RGB)", "Umuganda — Home Grown Solutions", "https://www.rgb.rw/1/home-grown-solutions")
+_HEC_RW = src("Higher Education Council (HEC Rwanda)", "Higher Education Scholarships & Fellowships", "https://hec.gov.rw/scholarships")
 _CBN = src("Central Bank of Nigeria", "Official Foreign Exchange & Diaspora Remittance Framework", "https://www.cbn.gov.ng/")
 
 KIGALI_RW_SCENARIOS: List[ScenarioCandidate] = [
@@ -76,7 +78,10 @@ KIGALI_RW_SCENARIOS: List[ScenarioCandidate] = [
         effect_type="percentage_change",
         currency="RWF",
         cost_status="research_pending",
+        percentage_base="gross_monthly_income",
         basis_note="RRA progressive PAYE brackets (0% up to RWF 60,000/month, then 10%/20%/30%) plus statutory RSSB employee shares.",
+        recurring_future=True,
+        recurring_desc="Ongoing monthly RRA PAYE and RSSB statutory deductions.",
         duration="ongoing",
         choices=[
             ("A", "Confirm Gross vs. Net Contract Terms With HR", "Align monthly rent and remittance budget to true net RWF pay.", "non_financial", "decrease"),
@@ -101,6 +106,8 @@ KIGALI_RW_SCENARIOS: List[ScenarioCandidate] = [
         currency="RWF",
         cost_status="research_pending",
         basis_note="Private medical insurance or RSSB RAMA contribution depends on employer coverage and plan tier.",
+        recurring_future=True,
+        recurring_desc="Ongoing monthly RAMA or private medical insurance contribution.",
         duration="ongoing",
         choices=[
             ("A", "Enroll in Employer RAMA or Local Private Medical Plan", "Ensure seamless access to Kigali clinics (King Faisal / Legacy).", "recurring_expense", "decrease"),
@@ -125,6 +132,8 @@ KIGALI_RW_SCENARIOS: List[ScenarioCandidate] = [
         currency="RWF",
         cost_status="research_pending",
         basis_note="RWF-denominated leases in residential Kigali neighbourhoods avoid dual USD/NGN currency exposure.",
+        recurring_future=True,
+        recurring_desc="Ongoing monthly Kigali apartment rent (RWF local vs. USD expat pricing).",
         duration="ongoing",
         choices=[
             ("A", "Lease an RWF-Priced Flat in Remera, Kimironko, or Kicukiro", "Keep monthly rent aligned with local RWF economics.", "recurring_expense", "decrease"),
@@ -149,6 +158,8 @@ KIGALI_RW_SCENARIOS: List[ScenarioCandidate] = [
         currency="RWF",
         cost_status="research_pending",
         basis_note="RURA regulates Kigali public bus fares (Tap&Go) and metered moto-taxi tariffs.",
+        recurring_future=True,
+        recurring_desc="Recurring monthly Tap&Go bus or moto-taxi commute spend.",
         duration="recurring",
         choices=[
             ("A", "Load Tap&Go Card for Daily Bus Routes", "Keep monthly Kigali commute very affordable and predictable.", "recurring_expense", "decrease"),
@@ -196,6 +207,8 @@ KIGALI_RW_SCENARIOS: List[ScenarioCandidate] = [
         currency="RWF",
         cost_status="research_pending",
         basis_note="Landlocked import logistics raise supermarket prices on foreign brands, while local fresh produce is affordable.",
+        recurring_future=True,
+        recurring_desc="Recurring monthly Kigali grocery spend (local produce market vs. imported supermarkets).",
         duration="recurring",
         choices=[
             ("A", "Shop Weekly Fresh Produce at Kimironko Market", "Cut monthly food spend significantly with fresh local staples.", "recurring_expense", "decrease"),
@@ -296,8 +309,8 @@ KIGALI_RW_SCENARIOS: List[ScenarioCandidate] = [
             ("B", "Plan Groceries Friday Evening & Connect With Nigerian Expats", "Avoid Saturday morning inconvenience while staying connected.", "non_financial", "decrease"),
             ("C", "Stay Frustrated Comparing Everything to Lagos", "Deepen cultural fatigue and homesickness.", "non_financial", "increase"),
         ],
-        regional_qualification="National Rwandan civic tradition (Umuganda) observed across Kigali.",
-        sources=[_IREMBO],
+        regional_qualification="National Rwandan civic tradition (Umuganda) overseen by RGB and observed across Kigali.",
+        sources=[_RGB],
     ),
     make_scenario(
         id="rw_kgl_13_pan_african_hub_role_offer",
@@ -381,7 +394,7 @@ KIGALI_RW_SCENARIOS: List[ScenarioCandidate] = [
             ("B", "Fund Industry Certifications & Regional Conferences", "Boost employability across East and West Africa.", "one_time_expense", "decrease"),
             ("C", "Keep Lifestyle Grounded & Support Family Modestly", "Balance gratitude with financial discipline.", "recurring_income", "decrease"),
         ],
-        regional_qualification="Available at participating Kigali graduate institutions.",
-        sources=[_IREMBO],
+        regional_qualification="Available at participating Kigali graduate institutions and HEC-recognized programs.",
+        sources=[_HEC_RW],
     ),
 ]

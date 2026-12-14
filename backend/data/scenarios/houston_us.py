@@ -14,6 +14,7 @@ _METRO = src("METRO Houston", "Fares & METRO Q Fare Card", "https://www.ridemetr
 _TX_DPS = src("Texas Department of Public Safety (DPS)", "Applying for a Texas Driver License", "https://www.dps.texas.gov/section/driver-license")
 _USCIS_OPT = src("USCIS", "Optional Practical Training (OPT) for F-1 Students", "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students")
 _PUC_TX = src("Public Utility Commission of Texas", "Power to Choose — Texas Retail Electricity", "https://www.powertochoose.org/")
+_HOU_NAIC = src("City of Houston", "Office of New Americans and Immigrant Communities", "https://www.houstontx.gov/naic/")
 _CBN = src("Central Bank of Nigeria", "Official Foreign Exchange & Diaspora Remittance Framework", "https://www.cbn.gov.ng/")
 
 HOUSTON_US_SCENARIOS: List[ScenarioCandidate] = [
@@ -131,6 +132,7 @@ HOUSTON_US_SCENARIOS: List[ScenarioCandidate] = [
         currency="USD",
         cost_status="verified_official",
         percentage_delta=7.65,
+        percentage_base="gross_monthly_income",
         basis_note="Combined employee FICA rate is 7.65% (6.2% Social Security + 1.45% Medicare); eligible nonresident F-1 students are exempt under IRS Section 3121(b)(19).",
         choices=[
             ("A", "Notify HR Payroll & Request FICA Refund", "Provide I-20/visa proof so employer stops withholding and refunds FICA.", "one_time_income", "decrease"),
@@ -201,7 +203,10 @@ HOUSTON_US_SCENARIOS: List[ScenarioCandidate] = [
         currency="USD",
         cost_status="verified_official",
         percentage_delta=8.25,
+        percentage_base="taxable_spending",
         basis_note="Official Houston combined sales tax is 8.25% (6.25% Texas state + 2% local Houston/METRO); unprepared grocery staples are exempt.",
+        recurring_future=True,
+        recurring_desc="8.25% combined Houston sales tax applies continuously to taxable retail and dining.",
         duration="ongoing",
         choices=[
             ("A", "Cook Weekly With HEB & Southwest Houston African Markets", "Take advantage of tax-exempt grocery staples and bulk Nigerian ingredients.", "non_financial", "decrease"),
@@ -304,8 +309,8 @@ HOUSTON_US_SCENARIOS: List[ScenarioCandidate] = [
             ("B", "Shop Bulk Nigerian Staples in Southwest Houston", "Lower monthly grocery spend while enjoying home meals.", "one_time_expense", "decrease"),
             ("C", "Stay Isolated Working Long Remote Hours", "Let homesickness and stress accumulate.", "non_financial", "increase"),
         ],
-        regional_qualification="Specific to Greater Houston's cultural geography.",
-        sources=[_METRO],
+        regional_qualification="Specific to Greater Houston's immigrant communities and suburban geography.",
+        sources=[_HOU_NAIC],
     ),
     make_scenario(
         id="us_hou_13_texas_zero_state_tax_savings",
@@ -318,14 +323,14 @@ HOUSTON_US_SCENARIOS: List[ScenarioCandidate] = [
         likelihood="common",
         severity="low",
         triggers=["active_texas_payroll"],
-        effect_type="recurring_income",
+        effect_type="non_financial",
         currency="USD",
-        cost_status="verified_official",
-        percentage_delta=0.0,
-        basis_note="Texas levies 0% state personal income tax under the Texas Constitution.",
+        cost_status="not_applicable",
+        basis_note="Texas levies 0% state personal income tax under the Texas Constitution, creating a structural take-home savings advantage compared with income-tax states.",
         stress_dir="decrease",
         stress_intensity="low",
         stress_note="Higher net take-home pay accelerates emergency-fund building.",
+        duration="ongoing",
         choices=[
             ("A", "Automate Transfer of Savings Into High-Yield USD Account", "Build a 3–6 month Houston emergency + deductible fund.", "non_financial", "decrease"),
             ("B", "Contribute to Employer 401(k) Match", "Capture free employer retirement matching.", "recurring_income", "decrease"),

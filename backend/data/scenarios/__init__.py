@@ -30,3 +30,34 @@ ALL_SCENARIOS: List[ScenarioCandidate] = [
 ]
 
 SCENARIOS_BY_ID: Dict[str, ScenarioCandidate] = {s.id: s for s in ALL_SCENARIOS}
+
+
+def validate_scenario_registry(scenarios: List[ScenarioCandidate] | None = None) -> None:
+    """
+    Validate cross-scenario referential integrity across prerequisite_ids,
+    mutually_exclusive_with, follow_up_conditions, and choice.follow_up_ids.
+    """
+    items = ALL_SCENARIOS if scenarios is None else scenarios
+    index = {s.id: s for s in items}
+    if len(index) != len(items):
+        raise ValueError("Duplicate scenario IDs found in scenario registry.")
+
+    for s in items:
+        for ref_id in s.prerequisite_ids:
+            if ref_id not in index:
+                raise ValueError(f"{s.id}: unknown prerequisite_id '{ref_id}'.")
+        for ref_id in s.mutually_exclusive_with:
+            if ref_id not in index:
+                raise ValueError(f"{s.id}: unknown mutually_exclusive_with '{ref_id}'.")
+        for ref_id in s.follow_up_conditions:
+            if ref_id not in index:
+                raise ValueError(f"{s.id}: unknown follow_up_condition '{ref_id}'.")
+        for choice in s.available_choices:
+            for ref_id in choice.follow_up_ids:
+                if ref_id not in index:
+                    raise ValueError(
+                        f"{s.id} choice '{choice.id}': unknown follow_up_id '{ref_id}'."
+                    )
+
+
+validate_scenario_registry(ALL_SCENARIOS)

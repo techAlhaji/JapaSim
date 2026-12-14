@@ -55,6 +55,7 @@ BERLIN_DE_SCENARIOS: List[ScenarioCandidate] = [
         effect_type="percentage_change",
         currency="EUR",
         cost_status="research_pending",
+        percentage_base="gross_monthly_income",
         basis_note="Excess withholding under Tax Class VI is refunded once Steuer-ID is submitted (via payroll adjustment or annual Einkommensteuererklärung).",
         stress_intensity="high",
         stress_note="Sharp temporary net-pay dip during Month 1 or 2.",
@@ -84,6 +85,8 @@ BERLIN_DE_SCENARIOS: List[ScenarioCandidate] = [
         amount_min=18.36,
         amount_max=18.36,
         basis_note="Standard statutory household Rundfunkbeitrag is €18.36/month per apartment (split among WG flatmates).",
+        recurring_future=True,
+        recurring_desc="Mandatory €18.36/month household Rundfunkbeitrag (split among WG flatmates).",
         duration="recurring",
         choices=[
             ("A", "Link to Flatmate's Existing Beitragsnummer", "Split the single household fee across your Berlin WG.", "recurring_expense", "decrease"),
@@ -131,6 +134,8 @@ BERLIN_DE_SCENARIOS: List[ScenarioCandidate] = [
         currency="EUR",
         cost_status="research_pending",
         basis_note="Student GKV rates are fixed nationally at a lower tier; employed workers split GKV contributions with their employer (~50/50).",
+        recurring_future=True,
+        recurring_desc="Ongoing compulsory monthly German statutory (GKV) or private (PKV) health insurance contribution.",
         duration="ongoing",
         choices=[
             ("A", "Enroll Immediately in Public GKV (e.g. TK/AOK)", "Ensure seamless coverage for university, employer, and LEA.", "recurring_expense", "decrease"),
@@ -178,6 +183,8 @@ BERLIN_DE_SCENARIOS: List[ScenarioCandidate] = [
         currency="EUR",
         cost_status="research_pending",
         basis_note="National flat-rate monthly subscription (subject to periodic federal/state fare adjustments; university Semesterticket often includes discounted D-Ticket).",
+        recurring_future=True,
+        recurring_desc="Rolling monthly Deutschlandticket transit subscription.",
         duration="recurring",
         choices=[
             ("A", "Activate Deutschlandticket / University Semesterticket", "Cover all Berlin and regional Germany travel on one flat pass.", "recurring_expense", "decrease"),

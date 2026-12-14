@@ -11,6 +11,9 @@ _RTA = src("Government of Ontario", "Renting in Ontario: Your rights (RTA)", "ht
 _CRA = src("Canada Revenue Agency", "Newcomers to Canada — Taxes and Credits", "https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/individuals-leaving-entering-canada-non-residents/newcomers-canada-immigrants.html")
 _HST = src("Canada Revenue Agency", "GST/HST Rates in Ontario (13%)", "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate.html")
 _TTC = src("Toronto Transit Commission (TTC)", "Fares, PRESTO & Passes", "https://www.ttc.ca/Fares-and-passes")
+_TORONTO_HYDRO = src("Toronto Hydro", "Electricity Rates & Winter Energy Bills", "https://www.torontohydro.com/for-home/rates")
+_OESP = src("Ontario Energy Board (OESP)", "Ontario Electricity Support Program", "https://ontarioelectricitysupport.ca/")
+_SETTLEMENT = src("Settlement.Org (IRCC/Ontario Funded)", "Daily Life & Newcomer Community Support in Ontario", "https://settlement.org/ontario/daily-life/", tier="secondary")
 _IRCC = src("IRCC (Government of Canada)", "Work off campus as an international student", "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-off-campus.html")
 _WES = src("Government of Canada (CICIC)", "Foreign Credential Recognition in Canada", "https://www.canada.ca/en/employment-social-development/programs/foreign-credential-recognition.html")
 _CBN = src("Central Bank of Nigeria", "Official Foreign Exchange & Diaspora Remittance Framework", "https://www.cbn.gov.ng/")
@@ -54,6 +57,8 @@ TORONTO_CA_SCENARIOS: List[ScenarioCandidate] = [
         currency="CAD",
         cost_status="research_pending",
         basis_note="OHIP is publicly funded for eligible residents; UHIP/private plans vary by university or insurer.",
+        recurring_future=True,
+        recurring_desc="Ongoing monthly UHIP or private bridge health insurance premium until OHIP eligibility.",
         duration="ongoing",
         choices=[
             ("A", "Verify OHIP / UHIP Enrollment Immediately", "Confirm active provincial or university coverage before any clinic visit.", "recurring_expense", "decrease"),
@@ -101,7 +106,10 @@ TORONTO_CA_SCENARIOS: List[ScenarioCandidate] = [
         currency="CAD",
         cost_status="verified_official",
         percentage_delta=13.0,
+        percentage_base="taxable_spending",
         basis_note="Official Ontario HST rate is 13% (5% federal GST + 8% provincial) on taxable goods and services; basic groceries are zero-rated.",
+        recurring_future=True,
+        recurring_desc="13% Ontario HST applies continuously to taxable retail, telecom, and dining spend.",
         duration="ongoing",
         choices=[
             ("A", "Prioritize Zero-Rated Basic Groceries & Home Cooking", "Shift spend toward HST-exempt staples and discount grocers (No Frills/FreshCo).", "non_financial", "decrease"),
@@ -157,8 +165,8 @@ TORONTO_CA_SCENARIOS: List[ScenarioCandidate] = [
             ("B", "Shop End-of-Season / Outlet & Layer Smartly", "Cut gear spend significantly while staying warm.", "one_time_expense", "neutral"),
             ("C", "Rely on Light Jacket & Rideshares in Snow", "Avoid coat spend upfront but trigger steep surge rideshare bills.", "recurring_expense", "increase"),
         ],
-        regional_qualification="Applies to Greater Toronto Area winter climate.",
-        sources=[_RTA],
+        regional_qualification="Applies to Greater Toronto Area winter climate and Toronto Hydro billing.",
+        sources=[_TORONTO_HYDRO, _OESP],
     ),
     make_scenario(
         id="ca_tor_07_ttc_presto_commute_budget",
@@ -175,6 +183,8 @@ TORONTO_CA_SCENARIOS: List[ScenarioCandidate] = [
         currency="CAD",
         cost_status="research_pending",
         basis_note="Depends on TTC vs. GO Transit distance zones and Ontario One Fare transfer integration.",
+        recurring_future=True,
+        recurring_desc="Recurring monthly TTC/GO Transit PRESTO commute cost.",
         duration="recurring",
         choices=[
             ("A", "Use PRESTO With Ontario One Fare Transfers", "Avoid double-paying when transferring between GO Transit and TTC.", "recurring_expense", "decrease"),
@@ -298,8 +308,8 @@ TORONTO_CA_SCENARIOS: List[ScenarioCandidate] = [
             ("B", "Visit African Grocery & Host Potluck Dinner", "Share modest food costs with peers to lift morale.", "one_time_expense", "decrease"),
             ("C", "Isolate & Apply Solo 12 Hours Daily", "Save zero-dollar spend while accelerating burnout.", "non_financial", "increase"),
         ],
-        regional_qualification="Greater Toronto Area winter season.",
-        sources=[_OHIP],
+        regional_qualification="Greater Toronto Area winter season and Ontario newcomer settlement services.",
+        sources=[_SETTLEMENT],
     ),
     make_scenario(
         id="ca_tor_13_cra_gst_hst_and_trillium_credit",
@@ -374,6 +384,10 @@ TORONTO_CA_SCENARIOS: List[ScenarioCandidate] = [
         stress_dir="decrease",
         stress_intensity="moderate",
         stress_note="Builds Canadian work experience and relieves tuition/rent anxiety.",
+        recurring_future=True,
+        recurring_months=4,
+        recurring_desc="Paid co-op earnings across a 4-month academic work term.",
+        duration="multi_month",
         choices=[
             ("A", "Accept Paid Co-op & Save Surplus", "Gain Canadian experience while funding next semester's rent.", "recurring_income", "decrease"),
             ("B", "Apply Bursary Directly to Tuition Balance", "Reduce NGN-to-CAD tuition FX exposure.", "one_time_income", "decrease"),

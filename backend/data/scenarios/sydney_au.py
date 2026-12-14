@@ -12,6 +12,8 @@ _HOME_AFFAIRS = src("Australian Department of Home Affairs", "Student Visa Work 
 _NSW_BOND = src("NSW Fair Trading", "Rental Bonds Online & 4-Week Cap", "https://www.nsw.gov.au/housing-and-construction/renting-a-place-to-live/rental-bonds")
 _OPAL = src("Transport for NSW", "Opal Card Fares & Weekly Travel Caps", "https://transportnsw.info/tickets-opal/opal/fares-payments")
 _FAIR_WORK = src("Fair Work Ombudsman (Australia)", "Pay, Penalty Rates & Workplace Rights for Visa Holders", "https://www.fairwork.gov.au/find-help-for/visa-holders-migrants")
+_ENERGY_AU = src("Australian Energy Regulator (AER)", "Energy Made Easy — Official Electricity & Gas Plan Comparison", "https://www.energymadeeasy.gov.au/")
+_STUDY_NSW = src("Study NSW (NSW Government)", "Health, Wellbeing & Community Support in NSW", "https://www.study.nsw.gov.au/living-in-nsw/health-and-wellbeing")
 _CBN = src("Central Bank of Nigeria", "Official Foreign Exchange & Diaspora Remittance Framework", "https://www.cbn.gov.ng/")
 
 SYDNEY_AU_SCENARIOS: List[ScenarioCandidate] = [
@@ -30,6 +32,7 @@ SYDNEY_AU_SCENARIOS: List[ScenarioCandidate] = [
         currency="AUD",
         cost_status="verified_official",
         percentage_delta=47.0,
+        percentage_base="gross_monthly_income",
         basis_note="ATO no-TFN withholding rate is 47% (top marginal rate + Medicare levy); overpaid tax is refunded after TFN submission / July ATO return.",
         choices=[
             ("A", "Apply Free Online via ATO on Arrival Week", "Submit TFN receipt to HR within 28 days so standard PAYG applies.", "non_financial", "decrease"),
@@ -101,6 +104,8 @@ SYDNEY_AU_SCENARIOS: List[ScenarioCandidate] = [
         currency="AUD",
         cost_status="research_pending",
         basis_note="Transport for NSW sets official daily, Friday–Sunday, and weekly Opal caps plus 30% off-peak fare discounts.",
+        recurring_future=True,
+        recurring_desc="Recurring monthly Sydney Opal commute spend.",
         duration="recurring",
         choices=[
             ("A", "Use Same Contactless Card / Opal to Trigger Weekly Cap", "Never pay above the statutory NSW weekly transit cap.", "recurring_expense", "decrease"),
@@ -148,6 +153,9 @@ SYDNEY_AU_SCENARIOS: List[ScenarioCandidate] = [
         currency="AUD",
         cost_status="research_pending",
         basis_note="Australia's Fair Work Ombudsman enforces national minimum wages, 25% casual loading, and weekend/public-holiday penalty rates for all workers regardless of visa status.",
+        recurring_future=True,
+        recurring_desc="Lawful Fair Work award & penalty rates vs. underpaid cash shifts affect ongoing casual monthly wages.",
+        duration="ongoing",
         choices=[
             ("A", "Check Fair Work Pay Calculator & Insist on Legal Payroll", "Ensure statutory award rate, weekend penalties, and Superannuation.", "recurring_income", "decrease"),
             ("B", "Move to a Compliant Corporate / Aged-Care Employer", "Earn full legal Sunday penalty rates safely.", "recurring_income", "decrease"),
@@ -245,8 +253,8 @@ SYDNEY_AU_SCENARIOS: List[ScenarioCandidate] = [
             ("B", "Set Monthly Utility Sinking Fund for Quarterly Bills", "Smooth lumpy 3-month invoices cleanly.", "recurring_expense", "neutral"),
             ("C", "Pay Quarterly Bills Late Without Comparing Tariffs", "Absorb peak standing-offer rates.", "one_time_expense", "increase"),
         ],
-        regional_qualification="NSW retail energy billing (quarterly standard) and Sydney grocery market.",
-        sources=[_NSW_BOND],
+        regional_qualification="NSW retail energy billing (quarterly standard) and AER Energy Made Easy comparison.",
+        sources=[_ENERGY_AU],
     ),
     make_scenario(
         id="au_syd_11_diaspora_remittance_aud_ngn",
@@ -291,8 +299,8 @@ SYDNEY_AU_SCENARIOS: List[ScenarioCandidate] = [
             ("B", "Use Free Coastal Walks & Scheduled Lagos Video Calls", "Manage the 9–11 hour time difference intentionally.", "non_financial", "decrease"),
             ("C", "Isolate & Overwork Weekend Shifts", "Increase burnout risk despite extra pay.", "non_financial", "increase"),
         ],
-        regional_qualification="Australia–Nigeria distance and time-zone dynamics.",
-        sources=[_MEDICARE],
+        regional_qualification="Australia–Nigeria distance, time-zone dynamics, and NSW newcomer wellbeing support.",
+        sources=[_STUDY_NSW],
     ),
     make_scenario(
         id="au_syd_13_ato_july_tax_refund",

@@ -85,6 +85,7 @@ MANCHESTER_UK_SCENARIOS: List[ScenarioCandidate] = [
         effect_type="percentage_change",
         currency="GBP",
         cost_status="research_pending",
+        percentage_base="gross_monthly_income",
         basis_note="Temporary over-withholding varies by gross pay and tax code (0T/BR); HMRC refunds overpayment automatically once tax code updates.",
         stress_intensity="high",
         stress_note="Unexpectedly lower first net paycheck squeezes rent liquidity.",
@@ -162,6 +163,8 @@ MANCHESTER_UK_SCENARIOS: List[ScenarioCandidate] = [
         currency="GBP",
         cost_status="research_pending",
         basis_note="Depends on Metrolink zones (1–4) and whether bus-only or combined tram/bus pass is used.",
+        recurring_future=True,
+        recurring_desc="Recurring monthly Bee Network bus/Metrolink commute spend.",
         duration="recurring",
         choices=[
             ("A", "Switch to Monthly Bee Network Pass", "Lock predictable capped monthly transport spend.", "recurring_expense", "decrease"),

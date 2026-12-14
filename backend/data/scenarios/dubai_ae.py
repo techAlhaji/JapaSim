@@ -13,6 +13,7 @@ _DEWA = src("DEWA", "Electricity & Water Activation Deposits and Housing Fee", "
 _RTA = src("RTA Dubai", "Nol Card & Dubai Metro/Bus Fares", "https://www.rta.ae/wps/portal/rta/ae/public-transport/nol")
 _DHA = src("Dubai Health Authority (DHA)", "Mandatory Health Insurance Law (Dubai)", "https://www.dha.gov.ae/en")
 _UAE_TAX = src("UAE Government Portal (u.ae)", "Taxation in the UAE (0% Personal Income Tax, 5% VAT)", "https://u.ae/en/information-and-services/finance-and-investment/taxation")
+_UAE_MENTAL = src("UAE Government Portal (u.ae)", "Mental Health & Wellbeing Support in the UAE", "https://u.ae/en/information-and-services/health-and-fitness/mental-health")
 _CBN = src("Central Bank of Nigeria", "Official Foreign Exchange & Diaspora Remittance Framework", "https://www.cbn.gov.ng/")
 
 DUBAI_AE_SCENARIOS: List[ScenarioCandidate] = [
@@ -82,9 +83,7 @@ DUBAI_AE_SCENARIOS: List[ScenarioCandidate] = [
         amount_min=2000.0,
         amount_max=2000.0,
         basis_note="Official DEWA refundable security deposit for an apartment is AED 2,000 (AED 4,000 for a villa) plus connection fees; Municipality Housing Fee is 5% of annual rent divided over 12 months.",
-        recurring_future=True,
-        recurring_desc="Monthly DEWA + chiller/cooling + Municipality housing fee.",
-        duration="ongoing",
+        duration="one_time",
         choices=[
             ("A", "Pay DEWA Deposit & Confirm Chiller-Free Lease", "Avoid separate district-cooling bills in summer.", "one_time_expense", "decrease"),
             ("B", "Budget Extra for Separate District Cooling (Empower)", "Account for summer AC cooling charges on non-chiller-free units.", "recurring_expense", "neutral"),
@@ -110,6 +109,8 @@ DUBAI_AE_SCENARIOS: List[ScenarioCandidate] = [
         amount_min=5.0,
         amount_max=10.0,
         basis_note="Official ILOE subscription is AED 5/month (+VAT) for basic salary <= AED 16,000 or AED 10/month (+VAT) above AED 16,000; non-subscription carries a statutory AED 400 fine.",
+        recurring_future=True,
+        recurring_desc="Ongoing AED 5–10/month (+VAT) mandatory ILOE subscription while employed in UAE.",
         duration="recurring",
         choices=[
             ("A", "Subscribe Annually on iloe.ae Immediately", "Pay low annual fee, avoid fines, and build job-loss protection.", "one_time_expense", "decrease"),
@@ -157,6 +158,8 @@ DUBAI_AE_SCENARIOS: List[ScenarioCandidate] = [
         currency="AED",
         cost_status="research_pending",
         basis_note="RTA Nol fares depend on zones crossed (1, 2, or All Zones) and Silver vs. Gold class or monthly pass.",
+        recurring_future=True,
+        recurring_desc="Recurring monthly RTA Nol Metro and bus commute spend.",
         duration="recurring",
         choices=[
             ("A", "Load Monthly RTA Nol Pass for Your Zones", "Cap monthly Metro and bus transit spending predictably.", "recurring_expense", "decrease"),
@@ -254,7 +257,11 @@ DUBAI_AE_SCENARIOS: List[ScenarioCandidate] = [
         currency="AED",
         cost_status="verified_official",
         percentage_delta=5.0,
+        percentage_base="taxable_spending",
         basis_note="Standard UAE Value Added Tax (VAT) is 5% on most goods and services.",
+        recurring_future=True,
+        recurring_months=5,
+        recurring_desc="5% UAE VAT and elevated summer food/cooling spend across May–September.",
         duration="multi_month",
         choices=[
             ("A", "Batch-Shop at Value Hypermarkets (Viva/Lulu/Carrefour)", "Keep grocery spend disciplined and avoid delivery surcharges.", "recurring_expense", "decrease"),
@@ -307,8 +314,8 @@ DUBAI_AE_SCENARIOS: List[ScenarioCandidate] = [
             ("B", "Use Free Outdoor Parks/Beaches in Cooler Months", "Reset mentally without Dubai luxury brunch spend.", "non_financial", "decrease"),
             ("C", "Keep Up With High-Spend Expat Nightlife", "Relieve boredom temporarily while draining AED savings.", "one_time_expense", "increase"),
         ],
-        regional_qualification="Dubai commercial and lifestyle environment.",
-        sources=[_UAE_EID],
+        regional_qualification="Dubai commercial work culture and UAE resident wellbeing resources.",
+        sources=[_UAE_MENTAL],
     ),
     make_scenario(
         id="ae_dxb_13_zero_personal_income_tax_advantage",
@@ -323,9 +330,9 @@ DUBAI_AE_SCENARIOS: List[ScenarioCandidate] = [
         triggers=["active_uae_payroll"],
         effect_type="non_financial",
         currency="AED",
-        cost_status="verified_official",
-        percentage_delta=0.0,
-        basis_note="The UAE levies 0% personal income tax on employment salaries.",
+        cost_status="not_applicable",
+        basis_note="The UAE levies 0% personal income tax on employment salaries, creating a structural net-pay advantage.",
+        duration="ongoing",
         stress_dir="decrease",
         stress_intensity="moderate",
         stress_note="Strong net pay lets you ring-fence future rent cheques early.",

@@ -56,6 +56,7 @@ DUBLIN_IE_SCENARIOS: List[ScenarioCandidate] = [
         currency="EUR",
         cost_status="verified_official",
         percentage_delta=40.0,
+        percentage_base="gross_monthly_income",
         basis_note="Revenue Emergency Tax applies 20% initially and rises to 40% without PPSN/job registration; overpaid tax is refunded automatically once Revenue issues a Revenue Payroll Notification (RPN).",
         stress_intensity="high",
         stress_note="Losing up to 40% of Month-1 wages squeezes Dublin rent cashflow.",
@@ -107,7 +108,10 @@ DUBLIN_IE_SCENARIOS: List[ScenarioCandidate] = [
         effect_type="percentage_change",
         currency="EUR",
         cost_status="research_pending",
+        percentage_base="gross_monthly_income",
         basis_note="Exact effective rate depends on annual gross income band, tax credits, PRSI class, and USC bands.",
+        recurring_future=True,
+        recurring_desc="Ongoing statutory Irish PAYE, PRSI, and USC payroll withholdings.",
         duration="ongoing",
         choices=[
             ("A", "Re-Baseline Monthly Budget on Net Take-Home Pay", "Align rent and remittance caps strictly with post-PAYE/PRSI/USC income.", "non_financial", "decrease"),
@@ -155,6 +159,8 @@ DUBLIN_IE_SCENARIOS: List[ScenarioCandidate] = [
         currency="EUR",
         cost_status="research_pending",
         basis_note="TFI 90-minute fare covers unlimited transfers across Dublin Bus, Luas, and DART within 90 minutes, with daily/weekly caps and 50% Student/Young Adult discounts.",
+        recurring_future=True,
+        recurring_desc="Recurring monthly TFI Leap / TaxSaver Dublin commute spend.",
         duration="recurring",
         choices=[
             ("A", "Order Student / Young Adult or Adult TFI Leap Card", "Unlock 90-minute transfers and automatic weekly fare caps.", "recurring_expense", "decrease"),
