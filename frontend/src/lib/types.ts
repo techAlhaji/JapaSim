@@ -42,17 +42,34 @@ export interface CitiesCatalogResponse {
   supports_custom_destination: boolean;
 }
 
+export interface ActiveRecurringEffect {
+  id: string;
+  source_event_id: string;
+  label: string;
+  effect_type: "recurring_expense" | "recurring_income";
+  amount_local: number;
+  start_month: number;
+  end_month?: number | null;
+  active: boolean;
+}
+
 export interface ChoiceOption {
   id: "A" | "B" | "C";
   label: string;
   description: string;
   cost_delta: number;
   recurring_income_delta: number;
+  recurring_expense_delta?: number;
+  recurring_months?: number | null;
+  is_refundable_deposit?: boolean;
   stress_delta: number;
   outcome_note: string;
+  follow_up_ids?: string[];
+  triggers_flag?: string | null;
 }
 
 export interface ShockEvent {
+  event_id?: string | null;
   month: number;
   title: string;
   category: string;
@@ -60,6 +77,7 @@ export interface ShockEvent {
   narrative: string;
   agent_brain_context: string;
   choices: ChoiceOption[];
+  source_authorities?: string[];
 }
 
 export interface MonthSnapshot {
@@ -101,6 +119,19 @@ export interface SimulationState {
   seen_event_titles: string[];
   history: MonthSnapshot[];
   current_event: ShockEvent | null;
+  simulation_seed?: number;
+  start_calendar_month?: number;
+  max_events_per_month?: number;
+  state_flags?: string[];
+  active_recurring_effects?: ActiveRecurringEffect[];
+  event_occurrences?: Record<string, number>;
+  resolved_event_ids?: string[];
+  pending_follow_up_ids?: string[];
+  refundable_deposits_local?: number;
+  month_events?: ShockEvent[];
+  current_event_index?: number;
+  month_event_delta_local?: number;
+  month_event_summaries?: string[];
 }
 
 export interface TurnResponse {

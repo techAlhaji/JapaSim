@@ -629,6 +629,12 @@ export default function SimulationDashboard({
                         <span className="px-2.5 py-1 rounded bg-cockpit border border-cockpit-bezel font-mono text-xs font-bold text-white">
                           MONTH {String(event.month).padStart(2, "0")} DISPATCH
                         </span>
+                        {state.month_events && state.month_events.length > 1 && (
+                          <span className="px-2.5 py-1 rounded bg-signal-green-tint border border-signal-green-border font-mono text-xs font-bold text-signal-green-bright">
+                            EVENT {(state.current_event_index ?? 0) + 1} /{" "}
+                            {state.month_events.length}
+                          </span>
+                        )}
                         <span className="px-2.5 py-1 rounded bg-cockpit-elevated border border-cockpit-bezel text-xs font-semibold text-telemetry-secondary">
                           {event.category}
                         </span>
@@ -761,6 +767,18 @@ export default function SimulationDashboard({
                                   </span>
                                 )}
 
+                                {/* Recurring Monthly Expense Change */}
+                                {(choice.recurring_expense_delta ?? 0) > 0 && (
+                                  <span className="inline-flex items-center px-2.5 py-1.5 rounded-lg font-mono text-xs font-bold border tabular-nums bg-signal-red-tint text-red-300 border-signal-red-border">
+                                    -
+                                    {formatCurrency(
+                                      choice.recurring_expense_delta ?? 0,
+                                      state.currency_symbol
+                                    )}
+                                    /mo
+                                  </span>
+                                )}
+
                                 {/* Strain Impact */}
                                 <span
                                   className={`inline-flex items-center px-2.5 py-1.5 rounded-lg font-mono text-xs sm:text-sm font-bold border tabular-nums ${
@@ -793,6 +811,33 @@ export default function SimulationDashboard({
                   </div>
                 </motion.article>
               </AnimatePresence>
+            )}
+
+            {!event && state.status === "active" && (
+              <div className="bg-cockpit-bay border border-cockpit-bezel rounded-2xl p-6 sm:p-8 shadow-dispatch space-y-4">
+                <span className="px-2.5 py-1 rounded bg-cockpit border border-cockpit-bezel font-mono text-xs font-bold text-signal-green-bright">
+                  MONTH {String(state.month).padStart(2, "0")} · QUIET MONTH
+                </span>
+                <h2 className="font-display text-2xl font-bold text-white">
+                  Routine Month — No Major Disruptions
+                </h2>
+                <p className="text-sm sm:text-base text-telemetry-secondary leading-relaxed">
+                  No exceptional shocks triggered this month. Settle your
+                  routine monthly living costs and recurring commitments to
+                  advance to the next waypoint.
+                </p>
+                <button
+                  type="button"
+                  disabled={isStepping}
+                  onClick={() => handlePick("A")}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-signal-naija hover:bg-signal-naija-hover text-white font-display font-bold text-sm transition disabled:opacity-50"
+                >
+                  {isStepping ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : null}
+                  Settle Month {String(state.month).padStart(2, "0")} &amp; Continue
+                </button>
+              </div>
             )}
           </div>
 

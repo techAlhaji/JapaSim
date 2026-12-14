@@ -91,6 +91,19 @@ class ResolveDestinationRequest(BaseModel):
         return cleaned
 
 
+class ActiveRecurringEffect(BaseModel):
+    """Persistent recurring income or expense registered by a scenario decision."""
+
+    id: str
+    source_event_id: str
+    label: str
+    effect_type: Literal["recurring_expense", "recurring_income"]
+    amount_local: float = Field(..., ge=0)
+    start_month: int = Field(..., ge=1, le=13)
+    end_month: Optional[int] = Field(default=None, ge=1, le=12)
+    active: bool = True
+
+
 class ChoiceOption(BaseModel):
     id: Literal["A", "B", "C"]
     label: str
@@ -100,7 +113,21 @@ class ChoiceOption(BaseModel):
     )
     recurring_income_delta: float = Field(
         default=0.0,
-        description="Permanent change to monthly recurring net income in local currency starting from this month (usually 0, positive if landing a shift/job, negative if losing hours).",
+        description="Permanent or multi-month change to monthly recurring net income in local currency.",
+    )
+    recurring_expense_delta: float = Field(
+        default=0.0,
+        description="Recurring monthly expense addition in local currency starting from the next month.",
+    )
+    recurring_months: Optional[int] = Field(
+        default=None,
+        ge=1,
+        le=12,
+        description="Optional duration in months for temporary recurring effects (None means ongoing).",
+    )
+    is_refundable_deposit: bool = Field(
+        default=False,
+        description="True when a negative cost_delta represents a refundable tenancy/utility deposit.",
     )
     stress_delta: int = Field(
         description="Immediate change to stress meter (-25 to +35). Positive increases stress, negative relieves stress."
@@ -108,6 +135,8 @@ class ChoiceOption(BaseModel):
     outcome_note: str = Field(
         description="Short 1-sentence outcome log shown after user picks this option."
     )
+    follow_up_ids: List[str] = Field(default_factory=list)
+    triggers_flag: Optional[str] = None
 
 
 class LLMShockPayload(BaseModel):
@@ -129,6 +158,7 @@ class LLMShockPayload(BaseModel):
 
 
 class ShockEvent(BaseModel):
+    event_id: Optional[str] = None
     month: int
     title: str
     category: str
@@ -136,6 +166,7 @@ class ShockEvent(BaseModel):
     narrative: str
     agent_brain_context: str
     choices: List[ChoiceOption]
+    source_authorities: List[str] = Field(default_factory=list)
 
 
 class MonthSnapshot(BaseModel):
@@ -174,9 +205,23 @@ class SimulationState(BaseModel):
     stress: int = Field(..., ge=0, le=100)
     status: SimulationStatus
     drain_by_category: Dict[str, float]
-    seen_event_titles: List[str] = Field(default_factory=list, max_length=24)
+    seen_event_titles: List[str] = Field(default_factory=list, max_length=48)
     history: List[MonthSnapshot] = Field(default_factory=list, max_length=20)
     current_event: Optional[ShockEvent] = None
+    # Stage 7B deterministic multi-event fields (all optional with safe defaults for backward compatibility)
+    simulation_seed: int = 0
+    start_calendar_month: int = Field(default=1, ge=1, le=12)
+    max_events_per_month: int = Field(default=2, ge=0, le=4)
+    state_flags: List[str] = Field(default_factory=list, max_length=64)
+    active_recurring_effects: List[ActiveRecurringEffect] = Field(default_factory=list, max_length=32)
+    event_occurrences: Dict[str, int] = Field(default_factory=dict)
+    resolved_event_ids: List[str] = Field(default_factory=list, max_length=64)
+    pending_follow_up_ids: List[str] = Field(default_factory=list, max_length=32)
+    refundable_deposits_local: float = Field(default=0.0, ge=0)
+    month_events: List[ShockEvent] = Field(default_factory=list, max_length=6)
+    current_event_index: int = Field(default=0, ge=0)
+    month_event_delta_local: float = 0.0
+    month_event_summaries: List[str] = Field(default_factory=list, max_length=8)
 
 
 class StartSimulationRequest(BaseModel):
@@ -185,6 +230,9 @@ class StartSimulationRequest(BaseModel):
     pathway: PathwayType
     language: LanguageType = "english"
     resolved_profile: Optional[DestinationProfile] = None
+    simulation_seed: Optional[int] = None
+    start_calendar_month: int = Field(default=1, ge=1, le=12)
+    max_events_per_month: int = Field(default=2, ge=0, le=4)
 
     @field_validator("destination")
     @classmethod

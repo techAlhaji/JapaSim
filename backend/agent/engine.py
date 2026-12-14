@@ -13,6 +13,14 @@ from dotenv import dotenv_values
 from google import genai
 from google.genai import types
 
+from agent.event_engine import (
+    apply_active_recurring_effects,
+    build_initial_state_flags,
+    derive_simulation_seed,
+    materialize_scenario_event,
+    register_choice_consequences,
+    select_scenarios_for_month,
+)
 from agent.schemas import (
     ChoiceOption,
     DestinationProfile,
@@ -33,6 +41,8 @@ from data.cities import (
     lookup_curated_city,
     slugify_destination,
 )
+from data.currencies import round_currency_amount
+from data.scenarios import SCENARIOS_BY_DESTINATION
 
 _ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
 logger = logging.getLogger("japasim.engine")
@@ -670,33 +680,71 @@ def _split_fixed_burn(monthly_breakdown: Dict[str, float]) -> Dict[str, float]:
     }
 
 
+def _schedule_month_events(state: SimulationState) -> None:
+    """
+    Populate `state.month_events`, `state.current_event_index`, and `state.current_event`
+    for `state.month`.
+    - For the 8 featured destinations, uses the deterministic Stage 7B event engine
+      (allowing 0, 1, or multiple country-specific events per month without live AI calls
+      controlling eligibility or financial math).
+    - For custom destinations outside the 8 curated hubs, preserves existing shock generation.
+    """
+    state.current_event_index = 0
+    state.month_event_delta_local = 0.0
+    state.month_event_summaries = []
+
+    if state.city_id in SCENARIOS_BY_DESTINATION:
+        scenarios = select_scenarios_for_month(state)
+        events = [materialize_scenario_event(sc, state) for sc in scenarios]
+        state.month_events = events
+        state.current_event = events[0] if events else None
+        for evt in events:
+            if evt.title not in state.seen_event_titles and len(state.seen_event_titles) < 48:
+                state.seen_event_titles.append(evt.title)
+        return
+
+    if state.max_events_per_month <= 0:
+        state.month_events = []
+        state.current_event = None
+        return
+
+    evt = generate_shock_event(state)
+    state.month_events = [evt]
+    state.current_event = evt
+    if evt.title not in state.seen_event_titles and len(state.seen_event_titles) < 48:
+        state.seen_event_titles.append(evt.title)
+
+
 def start_simulation(req: StartSimulationRequest) -> TurnResponse:
     """
     Deterministically converts starting Naira savings to local currency, deducts Day-1
-    upfront landing costs, initializes Month 1 state, and generates the Month 1 ShockEvent.
+    upfront landing costs, initializes Month 1 state, and schedules Month 1 events.
     """
     profile = req.resolved_profile or resolve_destination(req.destination)
+    curr = profile.currency_code
 
     # Recompute upfront & monthly totals deterministically from itemized breakdowns when present
     upfront_breakdown = {
-        k: round(max(0.0, float(v)), 2) for k, v in profile.upfront_breakdown.items()
+        k: round_currency_amount(max(0.0, float(v)), curr)
+        for k, v in profile.upfront_breakdown.items()
     }
     monthly_breakdown = {
-        k: round(max(0.0, float(v)), 2) for k, v in profile.monthly_breakdown.items()
+        k: round_currency_amount(max(0.0, float(v)), curr)
+        for k, v in profile.monthly_breakdown.items()
     }
     upfront_local = (
-        round(sum(upfront_breakdown.values()), 2)
+        round_currency_amount(sum(upfront_breakdown.values()), curr)
         if upfront_breakdown
-        else round(max(0.0, float(profile.upfront_cost_local)), 2)
+        else round_currency_amount(max(0.0, float(profile.upfront_cost_local)), curr)
     )
     monthly_burn_local = (
-        round(sum(monthly_breakdown.values()), 2)
+        round_currency_amount(sum(monthly_breakdown.values()), curr)
         if monthly_breakdown
-        else round(max(0.0, float(profile.monthly_burn_local)), 2)
+        else round_currency_amount(max(0.0, float(profile.monthly_burn_local)), curr)
     )
 
-    starting_local = round(req.starting_naira / profile.fx_rate, 2)
-    landing_balance_local = round(starting_local - upfront_local, 2)
+    starting_local = round_currency_amount(req.starting_naira / profile.fx_rate, curr)
+    landing_balance_local = round_currency_amount(starting_local - upfront_local, curr)
     landing_balance_naira = round(landing_balance_local * profile.fx_rate, 2)
 
     starting_stress_map = {
@@ -707,8 +755,8 @@ def start_simulation(req: StartSimulationRequest) -> TurnResponse:
     initial_stress = starting_stress_map[req.pathway]
 
     # Single source of truth: profile.pathway_income already encodes each pathway's baseline net monthly earnings
-    initial_monthly_income = round(
-        max(0.0, float(profile.pathway_income.get(req.pathway, 0.0))), 2
+    initial_monthly_income = round_currency_amount(
+        max(0.0, float(profile.pathway_income.get(req.pathway, 0.0))), curr
     )
 
     landing_snapshot = MonthSnapshot(
@@ -719,12 +767,19 @@ def start_simulation(req: StartSimulationRequest) -> TurnResponse:
         stress=initial_stress,
         event_title=f"Landed in {profile.city_name} (Flight + Deposit Deducted)",
         choice_label="Day-1 Arrival",
-        net_delta_local=round(-upfront_local, 2),
+        net_delta_local=round_currency_amount(-upfront_local, curr),
     )
 
     drain_tracker: Dict[str, float] = {
         "Upfront Flight & Deposit": upfront_local,
     }
+
+    sim_seed = derive_simulation_seed(
+        profile.id,
+        req.pathway,
+        req.starting_naira,
+        explicit_seed=req.simulation_seed,
+    )
 
     state = SimulationState(
         city_id=profile.id,
@@ -732,7 +787,7 @@ def start_simulation(req: StartSimulationRequest) -> TurnResponse:
         country=profile.country,
         airport_code=profile.airport_code,
         flag_emoji=profile.flag_emoji,
-        currency_code=profile.currency_code,
+        currency_code=curr,
         currency_symbol=profile.currency_symbol,
         fx_rate=profile.fx_rate,
         visa_notes=profile.visa_notes,
@@ -754,6 +809,10 @@ def start_simulation(req: StartSimulationRequest) -> TurnResponse:
         seen_event_titles=[],
         history=[landing_snapshot],
         current_event=None,
+        simulation_seed=sim_seed,
+        start_calendar_month=req.start_calendar_month,
+        max_events_per_month=req.max_events_per_month,
+        state_flags=build_initial_state_flags(req.pathway, profile.id),
     )
 
     if landing_balance_local <= 0:
@@ -765,9 +824,7 @@ def start_simulation(req: StartSimulationRequest) -> TurnResponse:
         )
         return TurnResponse(state=state, last_step_summary=msg)
 
-    first_event = generate_shock_event(state)
-    state.current_event = first_event
-    state.seen_event_titles.append(first_event.title)
+    _schedule_month_events(state)
 
     summary = (
         f"Landed in {profile.city_name}! Deducted {profile.currency_symbol}{upfront_local:,.0f} "
@@ -778,13 +835,64 @@ def start_simulation(req: StartSimulationRequest) -> TurnResponse:
 
 def step_simulation(req: StepSimulationRequest) -> TurnResponse:
     """
-    Deterministically applies the user's chosen reaction, deducts monthly fixed burn,
-    adds monthly net income, checks win/loss conditions, and generates next month's shock.
+    Deterministically applies the player's chosen reaction, handles multi-event
+    intra-month progression without double-counting fixed rent/burn, settles
+    active recurring effects & monthly cashflow at month-end, checks win/loss
+    conditions, and schedules next month's events.
     """
     state = req.state.model_copy(deep=True)
+    curr = state.currency_code
 
-    if state.status != "active" or state.current_event is None:
+    if state.status != "active":
         return TurnResponse(state=state, last_step_summary="Simulation has already concluded.")
+
+    # Quiet month (0 scheduled events): settle fixed cashflow & active recurring effects cleanly
+    if state.current_event is None:
+        if state.month_events:
+            return TurnResponse(state=state, last_step_summary="Simulation has already concluded.")
+        extra_rec_inc, extra_rec_exp, active_recs = apply_active_recurring_effects(state)
+        state.active_recurring_effects = active_recs
+        fixed_net_local = round_currency_amount(
+            (state.monthly_income_local + extra_rec_inc) - (state.monthly_burn_local + extra_rec_exp),
+            curr,
+        )
+        state.balance_local = round_currency_amount(state.balance_local + fixed_net_local, curr)
+        state.balance_naira = round(state.balance_local * state.fx_rate, 2)
+
+        fixed_parts = _split_fixed_burn(state.monthly_breakdown)
+        for cat_name, cat_amt in fixed_parts.items():
+            state.drain_by_category[cat_name] = round_currency_amount(
+                state.drain_by_category.get(cat_name, 0.0) + cat_amt, curr
+            )
+        if extra_rec_exp > 0:
+            state.drain_by_category["Recurring Commitments"] = round_currency_amount(
+                state.drain_by_category.get("Recurring Commitments", 0.0) + extra_rec_exp, curr
+            )
+
+        state.history.append(
+            MonthSnapshot(
+                month=state.month,
+                label=f"M{state.month}",
+                balance_local=state.balance_local,
+                balance_naira=state.balance_naira,
+                stress=state.stress,
+                event_title="Quiet Month — Routine Living",
+                choice_label="Routine Budget",
+                net_delta_local=fixed_net_local,
+            )
+        )
+        if state.balance_local <= 0:
+            state.status = "game_over_broke"
+            return TurnResponse(state=state, last_step_summary="Quiet month living costs depleted your remaining balance.")
+        if state.stress >= 100:
+            state.status = "game_over_burnout"
+            return TurnResponse(state=state, last_step_summary="Burnout threshold reached.")
+        if state.month >= 12:
+            state.status = "survived"
+            return TurnResponse(state=state, last_step_summary="Completed Month 12 cleanly.")
+        state.month += 1
+        _schedule_month_events(state)
+        return TurnResponse(state=state, last_step_summary="Quiet month settled with no major shocks.")
 
     event = state.current_event
     selected: Optional[ChoiceOption] = next(
@@ -794,34 +902,96 @@ def step_simulation(req: StepSimulationRequest) -> TurnResponse:
     if selected is None:
         selected = event.choices[0]
 
-    # 1. Apply any permanent recurring monthly income change from this choice
-    if selected.recurring_income_delta != 0:
-        state.monthly_income_local = round(
-            max(0.0, state.monthly_income_local + selected.recurring_income_delta), 2
+    # Detect whether caller is stepping through the scheduled Stage 7B multi-event queue
+    in_multi_event_queue = (
+        event.event_id is not None
+        and len(state.month_events) >= 1
+        and state.current_event_index < len(state.month_events)
+        and state.month_events[state.current_event_index].event_id == event.event_id
+    )
+    has_more_events_this_month = in_multi_event_queue and (
+        state.current_event_index + 1 < len(state.month_events)
+    )
+
+    # 1. Apply permanent recurring monthly income change directly when recurring_months is None
+    if selected.recurring_income_delta != 0 and selected.recurring_months is None:
+        state.monthly_income_local = round_currency_amount(
+            max(0.0, state.monthly_income_local + selected.recurring_income_delta), curr
         )
 
-    # 2. Exact deterministic monthly cashflow arithmetic
-    fixed_net_local = round(state.monthly_income_local - state.monthly_burn_local, 2)
-    total_month_delta = round(fixed_net_local + selected.cost_delta, 2)
-    state.balance_local = round(state.balance_local + total_month_delta, 2)
-    state.balance_naira = round(state.balance_local * state.fx_rate, 2)
+    # 2. Apply active recurring effects from PRIOR months only when settling month-end
+    #    (register_choice_consequences starts new recurring effects at month + 1, never retroactive!)
+    extra_rec_inc = 0.0
+    extra_rec_exp = 0.0
+    if not has_more_events_this_month:
+        extra_rec_inc, extra_rec_exp, active_recs = apply_active_recurring_effects(state)
+        state.active_recurring_effects = active_recs
 
-    # 3. Attribute spending across granular categories for post-mortem accuracy
-    fixed_parts = _split_fixed_burn(state.monthly_breakdown)
-    for cat_name, cat_amt in fixed_parts.items():
-        state.drain_by_category[cat_name] = round(
-            state.drain_by_category.get(cat_name, 0.0) + cat_amt, 2
-        )
+    # 3. Register state flags, refundable deposits, follow-ups, and future recurring effects
+    register_choice_consequences(state, event, selected)
+
+    # 4. Immediate shock cash & stress update
+    immediate_delta = round_currency_amount(selected.cost_delta, curr)
+    state.month_event_delta_local = round_currency_amount(
+        state.month_event_delta_local + immediate_delta, curr
+    )
     if selected.cost_delta < 0:
         shock_bucket = f"Shocks: {event.category}"
-        state.drain_by_category[shock_bucket] = round(
-            state.drain_by_category.get(shock_bucket, 0.0) + abs(selected.cost_delta), 2
+        state.drain_by_category[shock_bucket] = round_currency_amount(
+            state.drain_by_category.get(shock_bucket, 0.0) + abs(immediate_delta), curr
         )
 
-    # 4. Exact deterministic stress update clamped to [0, 100]
     state.stress = max(0, min(100, state.stress + selected.stress_delta))
+    state.month_event_summaries.append(f"{event.title} -> {selected.id}: {selected.label}")
 
-    # 5. Append MonthSnapshot for Recharts trajectory & survival ledger
+    if has_more_events_this_month:
+        # Apply ONLY this event's immediate cash delta now; fixed monthly burn settles after last event
+        state.balance_local = round_currency_amount(state.balance_local + immediate_delta, curr)
+        state.balance_naira = round(state.balance_local * state.fx_rate, 2)
+
+        if state.balance_local <= 0 or state.stress >= 100:
+            state.history.append(
+                MonthSnapshot(
+                    month=state.month,
+                    label=f"M{state.month}",
+                    balance_local=state.balance_local,
+                    balance_naira=state.balance_naira,
+                    stress=state.stress,
+                    event_title=event.title,
+                    choice_label=f"{selected.id}: {selected.label}",
+                    net_delta_local=state.month_event_delta_local,
+                )
+            )
+            state.status = "game_over_broke" if state.balance_local <= 0 else "game_over_burnout"
+            state.current_event = None
+            state.month_events = []
+            return TurnResponse(state=state, last_step_summary=selected.outcome_note)
+
+        state.current_event_index += 1
+        state.current_event = state.month_events[state.current_event_index]
+        return TurnResponse(state=state, last_step_summary=selected.outcome_note)
+
+    # 5. Final event of the month: settle fixed monthly income/burn + active recurring effects ONCE
+    fixed_net_local = round_currency_amount(
+        (state.monthly_income_local + extra_rec_inc) - (state.monthly_burn_local + extra_rec_exp),
+        curr,
+    )
+    balance_step_delta = round_currency_amount(fixed_net_local + immediate_delta, curr)
+    total_month_delta = round_currency_amount(fixed_net_local + state.month_event_delta_local, curr)
+    state.balance_local = round_currency_amount(state.balance_local + balance_step_delta, curr)
+    state.balance_naira = round(state.balance_local * state.fx_rate, 2)
+
+    fixed_parts = _split_fixed_burn(state.monthly_breakdown)
+    for cat_name, cat_amt in fixed_parts.items():
+        state.drain_by_category[cat_name] = round_currency_amount(
+            state.drain_by_category.get(cat_name, 0.0) + cat_amt, curr
+        )
+    if extra_rec_exp > 0:
+        state.drain_by_category["Recurring Commitments"] = round_currency_amount(
+            state.drain_by_category.get("Recurring Commitments", 0.0) + extra_rec_exp, curr
+        )
+
+    # 6. Append MonthSnapshot for Recharts trajectory & survival ledger
     snapshot = MonthSnapshot(
         month=state.month,
         label=f"M{state.month}",
@@ -833,29 +1003,40 @@ def step_simulation(req: StepSimulationRequest) -> TurnResponse:
         net_delta_local=total_month_delta,
     )
     state.history.append(snapshot)
+    state.month_event_delta_local = 0.0
+    state.month_event_summaries = []
 
-    # 6. Check Game Over or Month 12 Victory
+    # 7. Check Game Over or Month 12 Victory
     if state.balance_local <= 0:
         state.status = "game_over_broke"
         state.current_event = None
+        state.month_events = []
         return TurnResponse(state=state, last_step_summary=selected.outcome_note)
 
     if state.stress >= 100:
         state.status = "game_over_burnout"
         state.current_event = None
+        state.month_events = []
         return TurnResponse(state=state, last_step_summary=selected.outcome_note)
 
     if state.month >= 12:
         state.status = "survived"
         state.current_event = None
+        state.month_events = []
         return TurnResponse(state=state, last_step_summary=selected.outcome_note)
 
-    # 7. Advance to next month & generate next country-specific shock event
+    # 8. Advance to next month & schedule next month's country-specific events
     state.month += 1
-    next_event = generate_shock_event(state)
-    state.current_event = next_event
-    if next_event.title not in state.seen_event_titles:
-        state.seen_event_titles.append(next_event.title)
+    if in_multi_event_queue:
+        _schedule_month_events(state)
+    else:
+        # Caller injected a custom single-event override; preserve single-event continuation
+        next_evt = generate_shock_event(state)
+        state.month_events = [next_evt]
+        state.current_event_index = 0
+        state.current_event = next_evt
+        if next_evt.title not in state.seen_event_titles and len(state.seen_event_titles) < 48:
+            state.seen_event_titles.append(next_evt.title)
 
     return TurnResponse(state=state, last_step_summary=selected.outcome_note)
 
@@ -909,7 +1090,7 @@ def generate_verdict(state: SimulationState) -> VerdictResponse:
     else:
         top_label, top_local = "Upfront Flight & Deposit", state.upfront_cost_local
 
-    top_local = round(top_local, 2)
+    top_local = round_currency_amount(top_local, state.currency_code)
     top_naira = round(top_local * state.fx_rate, 2)
 
     # Compute exact extra Naira buffer needed to finish Month 12 with a 3-month emergency cushion

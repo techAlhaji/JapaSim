@@ -247,6 +247,23 @@ DESTINATION_CURRENCY_LOCALE_OVERRIDES: Dict[str, Dict[str, str]] = {
 }
 
 
+def get_currency_precision(iso_code: str) -> int:
+    """Return ISO 4217 decimal precision for a currency code (e.g. 0 for RWF, 2 for GBP/USD/EUR)."""
+    spec = CURRENCY_BY_CODE.get(iso_code.upper())
+    return spec.decimal_precision if spec is not None else 2
+
+
+def round_currency_amount(amount: float, iso_code: str) -> float:
+    """
+    Deterministic currency-precision rounding rule.
+    Preserves 0-decimal integrity for RWF while keeping 2-decimal precision for GBP/CAD/EUR/USD/AED/AUD/NGN.
+    """
+    precision = get_currency_precision(iso_code)
+    if precision == 0:
+        return float(round(amount))
+    return round(float(amount), precision)
+
+
 def format_currency_amount(
     amount: float,
     iso_code: str,
