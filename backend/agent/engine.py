@@ -1031,15 +1031,26 @@ def generate_verdict(state: SimulationState) -> VerdictResponse:
                     f"Adding an extra ₦{recommended_extra_naira:,.0f} pre-departure buffer would turn bare-knuckle survival into a comfortable landing."
                 )
         elif verdict_status == "game_over_burnout":
-            verdict_text = (
-                f"Money still remain small ({state.currency_symbol}{state.balance_local:,.0f}), but {state.city_name} hustle nearly wound you! "
-                f"Your stress hit 100% for Month {max(1, months_completed)} because you carry every shock for head instead of buying peace of mind. "
-                f"Pack extra ₦{recommended_extra_naira:,.0f} before japa so you no go work yourself enter hospital."
-                if is_pg
-                else f"You didn't run out of cash first—you ran out of nervous system. Hitting 100% stress in Month {max(1, months_completed)} "
-                f"shows how {state.city_name}'s relentless grind punishes thin financial margins. "
-                f"An extra ₦{recommended_extra_naira:,.0f} cushion lets you buy back sleep and sanity during Year 1."
-            )
+            if recommended_extra_naira <= 0:
+                verdict_text = (
+                    f"Money still remain ({state.currency_symbol}{state.balance_local:,.0f}), but {state.city_name} hustle nearly wound you! "
+                    f"Your stress hit 100% for Month {max(1, months_completed)} because you carry every shock for head instead of buying peace of mind. "
+                    f"Your cash reserve still dey above 3 months, so no be sapa finish you—na overwork and stress! Use your runway buy rest next time."
+                    if is_pg
+                    else f"You didn't run out of cash first—you ran out of nervous system. Hitting 100% stress in Month {max(1, months_completed)} "
+                    f"in {state.city_name} happened even while your cash remained above the 3-month reserve target. "
+                    f"Use that financial runway to buy back sleep, pacing, and sanity during Year 1."
+                )
+            else:
+                verdict_text = (
+                    f"Money still remain small ({state.currency_symbol}{state.balance_local:,.0f}), but {state.city_name} hustle nearly wound you! "
+                    f"Your stress hit 100% for Month {max(1, months_completed)} because you carry every shock for head instead of buying peace of mind. "
+                    f"Pack extra ₦{recommended_extra_naira:,.0f} before japa so you no go work yourself enter hospital."
+                    if is_pg
+                    else f"You didn't run out of cash first—you ran out of nervous system. Hitting 100% stress in Month {max(1, months_completed)} "
+                    f"shows how {state.city_name}'s relentless grind punishes thin financial margins. "
+                    f"An extra ₦{recommended_extra_naira:,.0f} cushion lets you buy back sleep and sanity during Year 1."
+                )
         else:
             verdict_text = (
                 f"Chai! {state.city_name} billing no get joy at all. Between Day-1 deposit and {top_label} "

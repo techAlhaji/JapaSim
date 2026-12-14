@@ -582,6 +582,24 @@ class TestAIReliability(unittest.TestCase):
         self.assertNotIn("```", prompt_sent)
         self.assertNotIn("<script>", prompt_sent)
 
+    # 28. Burnout fallback verdict with ₦0 extra buffer never prints "₦0"
+    def test_28_burnout_zero_reserve_verdict_wording(self) -> None:
+        for lang in ("english", "pidgin"):
+            state = _make_active_state()
+            state.language = lang
+            state.status = "game_over_burnout"
+            state.month = 6
+            state.stress = 100
+            state.balance_local = state.monthly_burn_local * 15.0
+            state.balance_naira = round(state.balance_local * state.fx_rate, 2)
+
+            with patch.object(engine, "_get_genai_client", return_value=None):
+                verdict = engine.generate_verdict(state)
+
+            self.assertEqual(verdict.status, "game_over_burnout")
+            self.assertEqual(verdict.recommended_extra_naira_buffer, 0.0)
+            self.assertNotIn("₦0", verdict.verdict_text)
+
 
 if __name__ == "__main__":
     unittest.main()
