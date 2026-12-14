@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #0B0F17;
+  color: #F1F5F9;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    linear-gradient(180deg, rgba(17, 24, 38, 0.65) 0%, rgba(11, 15, 23, 1) 360px),
+    radial-gradient(rgba(37, 49, 71, 0.35) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision Avionics Fuel Slider */
+input[type="range"].telemetry-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  background: #1C2536;
+  border: 1px solid #253147;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].telemetry-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #10A35B;
+  border: 2px solid #F1F5F9;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+input[type="range"].telemetry-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+  background: #19C370;
+}
+
+input[type="range"].telemetry-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #10A35B;
+  border: 2px solid #F1F5F9;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+}
+
+/* Machined Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0F17;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #253147;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #10A35B;
+}

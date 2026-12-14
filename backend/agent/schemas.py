@@ -1,0 +1,218 @@
+from __future__ import annotations
+
+from typing import Dict, List, Literal, Optional
+from pydantic import BaseModel, Field
+
+PathwayType = Literal["student", "job_hunter", "relocating_with_job"]
+LanguageType = Literal["english", "pidgin"]
+SimulationStatus = Literal["active", "survived", "game_over_broke", "game_over_burnout"]
+SeverityType = Literal["moderate", "high", "critical"]
+
+
+class BreakdownItem(BaseModel):
+    label: str
+    amount: float
+
+
+class LLMResolvedDestination(BaseModel):
+    """Structured schema returned by Gemini when profiling any custom city/country."""
+
+    city_name: str = Field(description="Clean city name, e.g. 'Lisbon' or 'Doha'")
+    country: str = Field(description="Clean country name, e.g. 'Portugal' or 'Qatar'")
+    airport_code: str = Field(description="3-letter IATA airport code for the city, e.g. 'LIS', 'DOH', 'NRT'")
+    flag_emoji: str = Field(description="Country flag emoji, e.g. '🇵🇹'")
+    currency_code: str = Field(description="3-letter ISO currency code, e.g. 'EUR', 'QAR', 'JPY'")
+    currency_symbol: str = Field(description="Short currency symbol, e.g. '€', 'QR ', '¥'")
+    fx_rate_to_ngn: float = Field(description="Realistic Nigerian Naira (NGN) equivalent for 1 unit of local currency")
+    upfront_items: List[BreakdownItem] = Field(
+        description="3 realistic upfront Day-1 landing costs in local currency: flight from Lagos, local rent deposit/bond, and visa/winter/arrival setup"
+    )
+    monthly_items: List[BreakdownItem] = Field(
+        description="4 to 5 realistic lean immigrant monthly living expenses in local currency: shared/modest rent, utilities/internet, groceries, transit, healthcare/statutory"
+    )
+    student_monthly_income: float = Field(
+        description="Realistic net monthly part-time student earnings under local visa work-hour limits in local currency"
+    )
+    job_hunter_survival_income: float = Field(
+        description="Realistic net monthly gig/survival income while hunting for full-time work in local currency"
+    )
+    skilled_worker_net_income: float = Field(
+        description="Realistic net monthly take-home salary after tax for a newly relocated mid-level professional in local currency"
+    )
+    visa_notes: str = Field(
+        description="1 concise sentence highlighting local visa, deposit, tax, or cost-of-living reality for Nigerians relocating there"
+    )
+
+
+class DestinationProfile(BaseModel):
+    id: str
+    city_name: str
+    country: str
+    airport_code: str
+    flag_emoji: str
+    currency_code: str
+    currency_symbol: str
+    fx_rate: float
+    upfront_cost_local: float
+    upfront_breakdown: Dict[str, float]
+    monthly_burn_local: float
+    monthly_breakdown: Dict[str, float]
+    pathway_income: Dict[str, float]
+    visa_notes: str
+    is_custom: bool = False
+
+
+class DemoPreset(BaseModel):
+    id: str
+    badge: str
+    title: str
+    subtitle: str
+    destination: str
+    starting_naira: float
+    pathway: PathwayType
+    language: LanguageType = "english"
+
+
+class CitiesCatalogResponse(BaseModel):
+    featured_cities: List[DestinationProfile]
+    presets: List[DemoPreset]
+    supports_custom_destination: bool = True
+
+
+class ResolveDestinationRequest(BaseModel):
+    destination: str = Field(..., min_length=2, max_length=120)
+
+
+class ChoiceOption(BaseModel):
+    id: Literal["A", "B", "C"]
+    label: str
+    description: str
+    cost_delta: float = Field(
+        description="Immediate cash impact in local currency. Negative means expense/loss, positive means extra cash earned."
+    )
+    recurring_income_delta: float = Field(
+        default=0.0,
+        description="Permanent change to monthly recurring net income in local currency starting from this month (usually 0, positive if landing a shift/job, negative if losing hours).",
+    )
+    stress_delta: int = Field(
+        description="Immediate change to stress meter (-25 to +35). Positive increases stress, negative relieves stress."
+    )
+    outcome_note: str = Field(
+        description="Short 1-sentence outcome log shown after user picks this option."
+    )
+
+
+class LLMShockPayload(BaseModel):
+    """Structured schema requested from Gemini for each monthly shock event."""
+
+    title: str
+    category: Literal[
+        "Housing & Bills",
+        "Visa & Bureaucracy",
+        "FX & Black Tax",
+        "Work & Hustle",
+        "Weather & Health",
+        "Social & Survival",
+    ]
+    severity: SeverityType
+    narrative: str
+    agent_brain_context: str
+    choices: List[ChoiceOption]
+
+
+class ShockEvent(BaseModel):
+    month: int
+    title: str
+    category: str
+    severity: SeverityType
+    narrative: str
+    agent_brain_context: str
+    choices: List[ChoiceOption]
+
+
+class MonthSnapshot(BaseModel):
+    month: int
+    label: str
+    balance_local: float
+    balance_naira: float
+    stress: int
+    event_title: str
+    choice_label: str
+    net_delta_local: float
+
+
+class SimulationState(BaseModel):
+    city_id: str
+    city_name: str
+    country: str
+    airport_code: str
+    flag_emoji: str
+    currency_code: str
+    currency_symbol: str
+    fx_rate: float
+    visa_notes: str = ""
+    pathway: PathwayType
+    language: LanguageType
+    month: int
+    starting_naira: float
+    starting_local: float
+    upfront_cost_local: float
+    upfront_breakdown: Dict[str, float]
+    balance_local: float
+    balance_naira: float
+    monthly_burn_local: float
+    monthly_breakdown: Dict[str, float]
+    monthly_income_local: float
+    stress: int
+    status: SimulationStatus
+    drain_by_category: Dict[str, float]
+    seen_event_titles: List[str] = Field(default_factory=list)
+    history: List[MonthSnapshot] = Field(default_factory=list)
+    current_event: Optional[ShockEvent] = None
+
+
+class StartSimulationRequest(BaseModel):
+    destination: str = Field(..., min_length=2, max_length=120)
+    starting_naira: float = Field(..., gt=500_000, le=500_000_000)
+    pathway: PathwayType
+    language: LanguageType = "english"
+    resolved_profile: Optional[DestinationProfile] = None
+
+
+class StepSimulationRequest(BaseModel):
+    state: SimulationState
+    choice_id: Literal["A", "B", "C"]
+
+
+class TurnResponse(BaseModel):
+    state: SimulationState
+    last_step_summary: Optional[str] = None
+
+
+class LLMVerdictPayload(BaseModel):
+    verdict_text: str = Field(
+        description="2 to 4 punchy, brutally honest, culturally resonant sentences analyzing why the user survived or wiped out, in the requested language (Plain English or authentic Nigerian Pidgin)."
+    )
+    survival_tips: List[str] = Field(
+        description="Exactly 3 sharp, specific financial relocation takeaways tailored to this destination city/country and visa pathway."
+    )
+
+
+class VerdictRequest(BaseModel):
+    state: SimulationState
+
+
+class VerdictResponse(BaseModel):
+    status: Literal["survived", "game_over_broke", "game_over_burnout"]
+    headline: str
+    subheadline: str
+    months_completed: int
+    final_balance_local: float
+    final_balance_naira: float
+    final_stress: int
+    biggest_money_drain_label: str
+    biggest_money_drain_local: float
+    biggest_money_drain_naira: float
+    verdict_text: str
+    survival_tips: List[str]
+    recommended_extra_naira_buffer: float
