@@ -210,6 +210,11 @@ def _generate_structured(
         if remaining <= 0.5:
             raise TimeoutError("Total AI wall-clock deadline exceeded")
 
+        attempt_timeout_ms = max(
+            500,
+            min(_PER_CALL_TIMEOUT_MS, int(remaining * 1000)),
+        )
+
         try:
             response = client.models.generate_content(
                 model=model_id,
@@ -219,6 +224,7 @@ def _generate_structured(
                     response_mime_type="application/json",
                     response_schema=schema,
                     temperature=temperature,
+                    http_options=types.HttpOptions(timeout=attempt_timeout_ms),
                 ),
             )
 
@@ -947,6 +953,7 @@ def generate_verdict(state: SimulationState) -> VerdictResponse:
         )
         safe_city = _sanitize_prompt_text(state.city_name, max_len=60)
         safe_country = _sanitize_prompt_text(state.country, max_len=60)
+        safe_top_label = _sanitize_prompt_text(top_label, max_len=80) or "Upfront Flight & Deposit"
         safe_history = [
             _sanitize_prompt_text(f"{h.label}: {h.event_title} -> {h.choice_label}", max_len=120)
             for h in state.history[-5:]
@@ -963,7 +970,7 @@ def generate_verdict(state: SimulationState) -> VerdictResponse:
             f"- Starting Savings: ₦{state.starting_naira:,.0f} ({state.currency_symbol}{state.starting_local:,.0f})\n"
             f"- Final Balance: {state.currency_symbol}{state.balance_local:,.2f} (₦{state.balance_naira:,.0f})\n"
             f"- Final Stress: {state.stress}%\n"
-            f"- Biggest Money Drain: {top_label} ({state.currency_symbol}{top_local:,.0f})\n"
+            f"- Biggest Money Drain: <drain>{safe_top_label}</drain> ({state.currency_symbol}{top_local:,.0f})\n"
             f"- Reserve Assessment: {buffer_line}\n"
             f"- Key History: <history>{safe_history}</history>\n\n"
             f"Write `verdict_text` (2-3 vivid sentences aligned strictly with the outcome above) and `survival_tips` (3 actionable tips specific to {safe_city}, {safe_country}) in {tone}."
