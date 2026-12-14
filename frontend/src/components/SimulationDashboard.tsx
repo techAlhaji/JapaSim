@@ -825,8 +825,8 @@ export default function SimulationDashboard({
                 </div>
               </div>
 
-              <div className="h-56 w-full">
-                <ResponsiveContainer width="100%" height="100%">
+              <div className="h-56 w-full min-w-0">
+                <ResponsiveContainer width="100%" height={224} minWidth={0}>
                   <ComposedChart
                     data={state.history}
                     margin={{ top: 8, right: 6, left: -10, bottom: 0 }}
@@ -914,6 +914,9 @@ export default function SimulationDashboard({
                       stroke="#19C370"
                       strokeWidth={2.5}
                       fill="url(#runwayGreenGrad)"
+                      dot={{ r: 3, fill: "#19C370", strokeWidth: 0 }}
+                      activeDot={{ r: 5, fill: "#19C370" }}
+                      isAnimationActive={false}
                     />
                     <Line
                       yAxisId="right"
@@ -922,6 +925,8 @@ export default function SimulationDashboard({
                       stroke="#F59E0B"
                       strokeWidth={2}
                       dot={{ r: 3, fill: "#F59E0B" }}
+                      activeDot={{ r: 5, fill: "#F59E0B" }}
+                      isAnimationActive={false}
                     />
                   </ComposedChart>
                 </ResponsiveContainer>

@@ -1182,7 +1182,7 @@ export default function HomePage() {
                   <>
                     {/* Accessible Day-1 Fuel Bite Gauge */}
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between text-xs font-mono font-bold">
+                      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-mono font-bold">
                         <span className="uppercase tracking-wider text-ticket-muted">
                           Day-1 Landing Burn
                         </span>
@@ -1215,7 +1215,7 @@ export default function HomePage() {
                         />
                       </div>
 
-                      <div className="flex justify-between font-mono text-[11px] font-semibold">
+                      <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 font-mono text-[11px] font-semibold">
                         <span className="text-red-700">
                           ■ Day-1 Costs (-
                           {formatCurrency(
