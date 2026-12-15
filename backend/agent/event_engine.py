@@ -14,6 +14,7 @@ from agent.schemas import (
 )
 from data.currencies import round_currency_amount
 from data.realism_schemas import ScenarioCandidate, ScenarioChoice
+from data.scenario_pidgin import SCENARIO_PIDGIN
 from data.scenarios import SCENARIOS_BY_DESTINATION, SCENARIOS_BY_ID
 
 # Configurable simulation pacing weights for likelihood classes.
@@ -751,14 +752,20 @@ def materialize_scenario_event(
 
         stress_delta = _choice_stress_delta(ch, scenario)
 
+        pg_entry = SCENARIO_PIDGIN.get(scenario.id) if state.language == "pidgin" else None
+        pg_choice = pg_entry["choices"].get(ch.id) if pg_entry else None
+        display_label = pg_choice["label"] if pg_choice else ch.label
+        display_summary = pg_choice["summary"] if pg_choice else ch.summary
+        est_suffix = " (rough estimate)" if state.language == "pidgin" else " (estimated impact)"
+
         choices.append(
             ChoiceOption(
                 id=ch.id,
-                label=ch.label,
+                label=display_label,
                 description=(
-                    f"{ch.summary} (estimated impact)"
+                    f"{display_summary}{est_suffix}"
                     if is_estimate and (cost_delta != 0 or rec_expense_delta != 0 or rec_income_delta != 0)
-                    else ch.summary
+                    else display_summary
                 ),
                 cost_delta=cost_delta,
                 recurring_income_delta=rec_income_delta,
@@ -766,25 +773,39 @@ def materialize_scenario_event(
                 recurring_months=choice_rec_months,
                 is_refundable_deposit=choice_is_deposit,
                 stress_delta=stress_delta,
-                outcome_note=f"{ch.label}: {ch.summary}",
+                outcome_note=f"{display_label}: {display_summary}",
                 follow_up_ids=list(ch.follow_up_ids),
                 triggers_flag=ch.triggers_flag,
             )
         )
 
     authorities = ", ".join(sorted({r.authority for r in scenario.source_references}))
-    brain_ctx = (
-        f"Country Realism • {state.city_name}, {state.country} • "
-        f"{scenario.category.replace('_', ' ').title()} ({scenario.likelihood_class}) • Ref: {authorities}"
-    )
+    pg_event = SCENARIO_PIDGIN.get(scenario.id) if state.language == "pidgin" else None
+    cat_pg_map = {
+        "administrative": "Paperwork & Visa",
+        "financial": "Money & House",
+        "employment_education": "Work & School",
+        "social_personal": "Life & People",
+        "positive_opportunity": "Better Opportunity",
+    }
+    if state.language == "pidgin":
+        brain_ctx = (
+            f"Real Country Matter • {state.city_name}, {state.country} • "
+            f"{cat_pg_map.get(scenario.category, scenario.category)} • Ref: {authorities}"
+        )
+    else:
+        brain_ctx = (
+            f"Country Realism • {state.city_name}, {state.country} • "
+            f"{scenario.category.replace('_', ' ').title()} ({scenario.likelihood_class}) • Ref: {authorities}"
+        )
 
     return ShockEvent(
         event_id=scenario.id,
         month=state.month,
-        title=scenario.title,
+        title=pg_event["title"] if pg_event else scenario.title,
         category=_DISPLAY_CATEGORY_MAP.get(scenario.category, "Social & Survival"),
         severity=_SEVERITY_TO_SHOCK.get(scenario.severity, "moderate"),
-        narrative=scenario.description,
+        narrative=pg_event["description"] if pg_event else scenario.description,
         agent_brain_context=brain_ctx,
         choices=choices,
         source_authorities=[r.authority for r in scenario.source_references],

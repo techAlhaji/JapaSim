@@ -870,7 +870,8 @@ def get_fallback_shock_event(
             "title_pg": f"{city} Paperwork & Tax Number Wahala",
             "category": "Visa & Bureaucracy",
             "severity": "high",
-            "brain": f"Factoring {country} Arrival Bureaucracy • Month {month} Onboarding • Cash Liquidity",
+            "brain_en": f"Factoring {country} Arrival Bureaucracy • Month {month} Onboarding • Cash Liquidity",
+            "brain_pg": f"Real {country} Paperwork Matter • Month {month} Settling • Cash Balance",
             "nar_en": (
                 f"Welcome to {city}! Your local address registration and tax/social number appointment is backed up for 5 weeks. "
                 f"Without it, banks freeze full account perks and employers withhold emergency deductions."
@@ -887,6 +888,14 @@ def get_fallback_shock_event(
                 ("C", "Wait Out the Queue", "Risk emergency deductions next cycle", -amt(0.16), 0.0, 11,
                  "Waited in queue and absorbed temporary administrative fees."),
             ],
+            "choices_pg": [
+                ("A", "Pay Express Paperwork Agent", "Fast-track appointment sharply", -amt(0.24), 0.0, 4,
+                 f"You pay {fmt(amt(0.24))} clear {city} paperwork sharply."),
+                ("B", "Wake 5 AM Refresh Govt Portal", "Almost free, heavy sleepless nights", -amt(0.04), 0.0, 18,
+                 "You catch cancellation slot 5:14 AM after strong eye-red nights."),
+                ("C", "Wait Out the Normal Queue", "Risk temporary payroll tax cut next cycle", -amt(0.16), 0.0, 11,
+                 "You wait inside queue and carry small temporary admin fees."),
+            ],
         },
         # Month 2: Black Tax / Naira Dip Emergency
         {
@@ -894,7 +903,8 @@ def get_fallback_shock_event(
             "title_pg": "Urgent Billing From Naija + Naira Drop",
             "category": "FX & Black Tax",
             "severity": "high",
-            "brain": f"Factoring NGN/{profile.currency_code} Volatility • Diaspora Remittance Pressure • Month {month}",
+            "brain_en": f"Factoring NGN/{profile.currency_code} Volatility • Diaspora Remittance Pressure • Month {month}",
+            "brain_pg": f"NGN/{profile.currency_code} FX Swing • Home Support Pressure • Month {month}",
             "nar_en": (
                 f"Your WhatsApp rings at 2 AM — an urgent family hospital deposit is needed back in Nigeria. "
                 f"Everyone assumes that because you just landed in {country}, you're already printing {profile.currency_code}."
@@ -911,6 +921,14 @@ def get_fallback_shock_event(
                 ("C", "Say You're Flat Broke Right Now", "Zero cash out, heavy emotional toll", 0.0, 0.0, 23,
                  "Held onto your cash buffer, but guilt spiked your stress."),
             ],
+            "choices_pg": [
+                ("A", "Send Everything Dem Ask", "Ease home sharply, reduce your cash buffer", -amt(0.34), 0.0, -4,
+                 f"You send {fmt(amt(0.34))} go home; family happy, bank balance drop."),
+                ("B", "Send Half & Explain Your Real Situation", "Set firm diaspora boundary", -amt(0.17), 0.0, 12,
+                 "You send half and manage family group-chat pressure gently."),
+                ("C", "Tell Dem Cash Never Balance Right Now", "Save full money, carry heavy chest guilt", 0.0, 0.0, 23,
+                 "You protect your cash buffer, though emotional worry push stress up."),
+            ],
         },
         # Month 3: Severe Weather / Utility Surge
         {
@@ -918,7 +936,8 @@ def get_fallback_shock_event(
             "title_pg": f"{city} Light & Weather Bill Shock",
             "category": "Weather & Health",
             "severity": "moderate",
-            "brain": f"Factoring {city} Seasonal Tariff Spike • Energy Meter Reconciliation • Health Risk",
+            "brain_en": f"Factoring {city} Seasonal Tariff Spike • Energy Meter Reconciliation • Health Risk",
+            "brain_pg": f"{city} Weather Bill Jump • Meter Reading Matter • Health Balance",
             "nar_en": (
                 f"The temperature shift in {city} hit hard, and your utility provider just sent an estimated bill adjustment "
                 f"of {fmt(amt(0.30))}. Cutting power usage risks getting sick before work/classes."
@@ -935,6 +954,14 @@ def get_fallback_shock_event(
                 ("C", "Dispute Meter & Delay Payment", "Risk late surcharge", -amt(0.08), 0.0, 19,
                  "Disputed the estimate; saved cash now at high anxiety cost."),
             ],
+            "choices_pg": [
+                ("A", "Pay the Utility Bill Complete", "Stay warm/cool and protect health", -amt(0.30), 0.0, -5,
+                 "You settle utility adjustment completely and sleep comfortably."),
+                ("B", "Time Heater/AC Hours & Wear Layers", "Cut bill half, manage tough nights", -amt(0.14), 0.0, 14,
+                 "You ration power strictly to guard your remaining savings."),
+                ("C", "Contest Meter Bill & Delay Small", "Risk small late fee with high anxiety", -amt(0.08), 0.0, 19,
+                 "You challenge the estimate; save cash today with heavy mind stress."),
+            ],
         },
         # Month 4: Work / Hustle Opportunity vs Burnout
         {
@@ -950,7 +977,8 @@ def get_fallback_shock_event(
             ),
             "category": "Work & Hustle",
             "severity": "high",
-            "brain": f"Factoring {country} Labor Rules • Pathway: {pathway.replace('_', ' ').title()} • Burnout Threshold",
+            "brain_en": f"Factoring {country} Labor Rules • Pathway: {pathway.replace('_', ' ').title()} • Burnout Threshold",
+            "brain_pg": f"{country} Work Rules • Hustle & Burnout Balance",
             "nar_en": (
                 f"A contact in {city} offers extra legal shifts that boost monthly income by {fmt(amt(0.26))}/mo, "
                 f"but the commute is brutal and you'll barely sleep 5 hours a night."
@@ -958,7 +986,7 @@ def get_fallback_shock_event(
                 else f"Your manager hints that clearing probation smoothly requires getting a local certification ({fmt(amt(0.28))}) and pulling late sprints."
             ),
             "nar_pg": (
-                f"One Naija connect for {city} plug you extra shift wey go add {fmt(amt(0.26))} every month, "
+                f"One Naija connect for {city} plug you extra legal shift wey go add {fmt(amt(0.26))} every month, "
                 f"but na night waka and sleep go scarce well-well."
                 if pathway != "relocating_with_job"
                 else f"Your oga for office give signal say to pass probation clean, you need local certification ({fmt(amt(0.28))}) plus overtime."
@@ -982,6 +1010,25 @@ def get_fallback_shock_event(
                      "Maintained boundaries, though office politics stayed tense."),
                 ]
             ),
+            "choices_pg": (
+                [
+                    ("A", "Grab the Extra Night Shifts", f"Add +{fmt(amt(0.26))}/mo steady pay, heavy tiredness", amt(0.12), amt(0.26), 22,
+                     f"You lock +{fmt(amt(0.26))}/mo extra income, though sleep scarce well."),
+                    ("B", "Do Weekend Cover Shifts Only", "One-time cash boost, moderate stress", amt(0.22), 0.0, 10,
+                     f"You collect weekend cover shift for quick {fmt(amt(0.22))} boost."),
+                    ("C", "Guard Your Sleep & School/Job Focus", "Zero extra pay, preserve head peace", 0.0, 0.0, -7,
+                     "You turn down overload to protect health and main goals."),
+                ]
+                if pathway != "relocating_with_job"
+                else [
+                    ("A", "Pay Fast-Track Local Certification", "Secure probation & bonus raise", -amt(0.28), amt(0.12), 10,
+                     "You invest inside local certification and impress management."),
+                    ("B", "Night Self-Study & Heavy Overtime", "Save money now, high burnout risk", -amt(0.05), 0.0, 24,
+                     "You grind 65-hour weeks pass probation without dropping big cash."),
+                    ("C", "Set Boundary on Unpaid Overtime", "Guard health, small office tension", 0.0, 0.0, 8,
+                     "You hold work-life balance firm despite small office grumbling."),
+                ]
+            ),
         },
         # Month 5: Housing / Landlord / Municipal Levy Shock
         {
@@ -989,7 +1036,8 @@ def get_fallback_shock_event(
             "title_pg": f"Landlord & Local Council Bill Jam You",
             "category": "Housing & Bills",
             "severity": "critical",
-            "brain": f"Factoring {city} Tenancy Laws • Municipal Tax Rules • Emergency Cash Ratio",
+            "brain_en": f"Factoring {city} Tenancy Laws • Municipal Tax Rules • Emergency Cash Ratio",
+            "brain_pg": f"{city} Tenancy Rules • Council Charge • Emergency Buffer",
             "nar_en": (
                 f"A flatmate suddenly moves out AND an official municipal/service charge letter lands demanding "
                 f"{fmt(amt(0.38))} within 14 days to avoid debt collection."
@@ -1006,6 +1054,14 @@ def get_fallback_shock_event(
                 ("C", "Move to a Cheaper Farther Suburb", "Moving hassle now, lower stress later", -amt(0.26), amt(0.08), 20,
                  "Relocated farther out; exhausting move but freed up monthly margin."),
             ],
+            "choices_pg": [
+                ("A", "Pay Share & Cover Gap Cleanly", "Protect credit and house record cleanly", -amt(0.38), 0.0, 6,
+                 "You settle the house shortfall fast so record stay spotless."),
+                ("B", "Find Fast Replacement Flatmate", "Cut bill sharply through quick vetting", -amt(0.16), 0.0, 17,
+                 "You replace departed flatmate sharply after rushed viewings."),
+                ("C", "Pack Move Go Cheaper Far Suburb", "Tough move now, more monthly breathing space", -amt(0.26), amt(0.08), 20,
+                 "Exhausting move out of town, though monthly margin ease up."),
+            ],
         },
         # Month 6: Mid-Year Dental / Medical Out-of-Pocket
         {
@@ -1013,7 +1069,8 @@ def get_fallback_shock_event(
             "title_pg": f"Toothache & {city} Hospital Deposit Wahala",
             "category": "Weather & Health",
             "severity": "high",
-            "brain": f"Factoring {country} Healthcare Copays • Mid-Year Fatigue • Month {month} Resilience",
+            "brain_en": f"Factoring {country} Healthcare Copays • Mid-Year Fatigue • Month {month} Resilience",
+            "brain_pg": f"{country} Clinic Out-of-Pocket • Mid-Year Strength • Month {month}",
             "nar_en": (
                 f"Halfway through Year 1, acute dental pain strikes. Public waitlists in {city} take months, "
                 f"while a private urgent clinic quotes {fmt(amt(0.32))} upfront."
@@ -1030,6 +1087,14 @@ def get_fallback_shock_event(
                 ("C", "Endure Pain & Tough It Out", "Dangerous gamble on your health", -amt(0.03), 0.0, 26,
                  "Survived on pharmacy painkillers, pushing stress toward redline."),
             ],
+            "choices_pg": [
+                ("A", "Pay Private Clinic Sharp-Sharp", "Pain disappear fast, wallet feel am", -amt(0.32), 0.0, -8,
+                 "You get same-day private dental care; pain vanish and stress drop."),
+                ("B", "Use University Dental Clinic & Painkillers", "Cheaper bill, tough two-week queue", -amt(0.11), 0.0, 16,
+                 "You manage teaching hospital wait on painkillers for two weeks."),
+                ("C", "Bear Pain Manage Pharmacy Drugs", "Dangerous health gamble to save money", -amt(0.03), 0.0, 26,
+                 "You tough am out on painkillers while stress near danger zone."),
+            ],
         },
         # Month 7: Career Breakthrough / Visa Compliance Audit
         {
@@ -1045,7 +1110,8 @@ def get_fallback_shock_event(
             ),
             "category": "Work & Hustle" if pathway == "job_hunter" else "Visa & Bureaucracy",
             "severity": "high",
-            "brain": f"Factoring {country} Visa Compliance • Month {month} Career Pivot • Cash vs Upside",
+            "brain_en": f"Factoring {country} Visa Compliance • Month {month} Career Pivot • Cash vs Upside",
+            "brain_pg": f"{country} Visa / Job Turning Point • Month {month} Cash vs Reward",
             "nar_en": (
                 f"You finally land a final-stage interview in {city}! Acing it requires crisp interview attire, "
                 f"credential attestation ({fmt(amt(0.25))}), and pausing survival shifts for prep."
@@ -1077,6 +1143,25 @@ def get_fallback_shock_event(
                      "Scrambled before deadline with late administrative surcharges."),
                 ]
             ),
+            "choices_pg": (
+                [
+                    ("A", "Prepare Proper With Attestation & Suit", f"Win role (+{fmt(amt(0.75))}/mo permanent salary!)", -amt(0.25), amt(0.75), 10,
+                     f"You smash the interview! Steady income jump +{fmt(amt(0.75))}/mo."),
+                    ("B", "Do Light Prep While Keeping Shifts", f"Win junior contract (+{fmt(amt(0.42))}/mo)", -amt(0.08), amt(0.42), 18,
+                     f"You land contract role wey add +{fmt(amt(0.42))}/mo."),
+                    ("C", "Enter Interview Without Spending Cash", "Save upfront cash, miss full-time offer", 0.0, amt(0.12), 15,
+                     "You keep cash upfront, collect only small freelance hours."),
+                ]
+                if pathway == "job_hunter"
+                else [
+                    ("A", "Pay Priority Verified Filing", "Clear visa mind sharply", -amt(0.27), 0.0, -4,
+                     "Permit compliance settle clean with priority tracking."),
+                    ("B", "Do Standard DIY Filing", "Lower fee, anxious daily waiting", -amt(0.16), 0.0, 13,
+                     "You file paper yourself and refresh portal every morning."),
+                    ("C", "Ask Extension & Pay Late Surcharge", "Push part of bill, heavy stress", -amt(0.20), 0.0, 21,
+                     "You rush deadline with painful extra admin penalty."),
+                ]
+            ),
         },
         # Month 8: Transit Breakdown / Fine
         {
@@ -1084,7 +1169,8 @@ def get_fallback_shock_event(
             "title_pg": f"{city} Transport Strike & Ticket Fine",
             "category": "Social & Survival",
             "severity": "moderate",
-            "brain": f"Factoring {city} Commute Disruption • Fine Enforcement • Attendance Risk",
+            "brain_en": f"Factoring {city} Commute Disruption • Fine Enforcement • Attendance Risk",
+            "brain_pg": f"{city} Transport Wahala • Ticket Penalty • Work Attendance",
             "nar_en": (
                 f"A transit disruption in {city} forces expensive rideshares all week, and an inspector slaps you "
                 f"with an accidental zone-boundary penalty of {fmt(amt(0.18))}."
@@ -1101,14 +1187,23 @@ def get_fallback_shock_event(
                 ("C", "Buy Second-Hand Bike / Pass Upgrade", "Upfront spend, smoother commute", -amt(0.20), 0.0, -3,
                  "Picked up a used commuter bike and dodged strike chaos."),
             ],
+            "choices_pg": [
+                ("A", "Pay Early-Settlement Fine & Take Rideshare", "Keep attendance clean all week", -amt(0.24), 0.0, 5,
+                 "You settle discounted fine and reach work/class on time."),
+                ("B", "Appeal Ticket & Trek/Cycle 90 Mins", "Protect cash, heavy leg stress", -amt(0.07), 0.0, 16,
+                 "You trek and cycle inside rough weather while appealing ticket."),
+                ("C", "Buy Fairly Used Bicycle / Pass Upgrade", "Pay once now, escape future strike stress", -amt(0.20), 0.0, -3,
+                 "You grab solid used bicycle and bypass transport chaos."),
+            ],
         },
         # Month 9: Isolation & Diaspora Burnout Crisis
         {
             "title_en": f"Month 9 Homesickness & Isolation Wall",
-            "title_pg": f"Month 9 Loneliness & Japa Depression Wall",
+            "title_pg": f"Month 9 Loneliness & Japa Stress Wall",
             "category": "Social & Survival",
             "severity": "high",
-            "brain": f"Factoring Diaspora Mental Health • 9-Month Grind Fatigue • Stress Meter Alert",
+            "brain_en": f"Factoring Diaspora Mental Health • 9-Month Grind Fatigue • Stress Meter Alert",
+            "brain_pg": f"Diaspora Mental Strength • 9-Month Hustle Fatigue",
             "nar_en": (
                 f"Nine months away from home with non-stop hustle is catching up. Nigerian friends in {city} invite you "
                 f"to a weekend gathering & Afro-grill recharge ({fmt(amt(0.19))}), or you can lock yourself indoors."
@@ -1125,6 +1220,14 @@ def get_fallback_shock_event(
                 ("C", "Isolate & Pick Up Extra Gig Hours", "Earn cash, dangerous stress spike", amt(0.16), 0.0, 21,
                  "Earned extra cash alone, pushing mental fatigue dangerously high."),
             ],
+            "choices_pg": [
+                ("A", "Show Face at Naija Link-Up & Unwind", "Heavy stress drop (-18% stress)", -amt(0.19), 0.0, -18,
+                 "Proper food, laughter, and community clear 18% stress from your head!"),
+                ("B", "Cook Small Potluck Jollof With Friends", "Budget recharge (-9% stress)", -amt(0.08), 0.0, -9,
+                 "You share home potluck jollof with two paddies and relax small."),
+                ("C", "Lock Indoors Grind Extra Gig Hours", "Collect cash, dangerous stress jump", amt(0.16), 0.0, 21,
+                 "You make extra cash solo while mental fatigue climb redline."),
+            ],
         },
         # Month 10: Laptop / Phone Breakdown
         {
@@ -1132,7 +1235,8 @@ def get_fallback_shock_event(
             "title_pg": "Your Laptop Screen & Phone Battery Quench",
             "category": "Work & Hustle",
             "severity": "high",
-            "brain": f"Factoring Digital Livelihood Dependency • {city} Repair Costs • Month {month}",
+            "brain_en": f"Factoring Digital Livelihood Dependency • {city} Repair Costs • Month {month}",
+            "brain_pg": f"Work Tools Matter • {city} Repair Cost • Month {month}",
             "nar_en": (
                 f"Your main laptop refuses to boot right before critical deadlines in {city}. "
                 f"Authorized repair/refurb replacement costs {fmt(amt(0.33))}."
@@ -1149,6 +1253,14 @@ def get_fallback_shock_event(
                 ("C", "Use Public Library PCs at Night", "Nearly free, exhausting commute", -amt(0.03), 0.0, 23,
                  "Worked late evenings on public computers to protect your last cash."),
             ],
+            "choices_pg": [
+                ("A", "Buy Certified Refurb Laptop Sharp-Sharp", "Zero work stoppage, full speed", -amt(0.33), 0.0, 2,
+                 "You back online inside 3 hours with reliable refurb machine."),
+                ("B", "Do Quick Small-Shop Motherboard Patch", "Half price, mind no fully settle", -amt(0.15), 0.0, 14,
+                 "Technician patch am; e dey work even though screen flicker small."),
+                ("C", "Run Night Shifts on Public Library PCs", "Almost free, heavy evening stress", -amt(0.03), 0.0, 23,
+                 "You manage library computers till closing to guard last cash."),
+            ],
         },
         # Month 11: Rent Renewal / Lease Hike Notice
         {
@@ -1156,7 +1268,8 @@ def get_fallback_shock_event(
             "title_pg": f"Landlord Increase {city} Rent Before Year End",
             "category": "Housing & Bills",
             "severity": "critical",
-            "brain": f"Factoring {city} Rental Inflation • Month 11 Endgame Runway • Final Stretch",
+            "brain_en": f"Factoring {city} Rental Inflation • Month 11 Endgame Runway • Final Stretch",
+            "brain_pg": f"{city} Rent Increase • Month 11 Final Lap Pressure",
             "nar_en": (
                 f"With 60 days left on your initial tenancy, your landlord proposes a steep renewal increase "
                 f"plus an immediate {fmt(amt(0.28))} deposit/admin reconciliation."
@@ -1173,6 +1286,14 @@ def get_fallback_shock_event(
                 ("C", "Crash in Temporary Sublet for Final Month", "Cheap but chaotic packing", -amt(0.09), 0.0, 22,
                  "Packed bags into a short-term sublet to guard your bank balance."),
             ],
+            "choices_pg": [
+                ("A", "Pay Top-Up & Lock Peace Till Month 12", "Zero packing drama at finishing line", -amt(0.28), 0.0, 4,
+                 "You secure housing stability cleanly for Year-1 final sprint."),
+                ("B", "Quote Local Tenancy Rule & Negotiate Down", "Cut increase sharply after tense talk", -amt(0.13), 0.0, 15,
+                 "You stand firm on local tenancy law and slash the top-up."),
+                ("C", "Move Into Short-Term Sublet Final Month", "Cheap cash exit, tough box packing", -amt(0.09), 0.0, 22,
+                 "You carry luggage enter temporary room to protect bank balance."),
+            ],
         },
         # Month 12: Final Month Tax / Permit Reconciliation
         {
@@ -1180,7 +1301,8 @@ def get_fallback_shock_event(
             "title_pg": f"Month 12 Final Tax/Visa Check & December Billing",
             "category": "FX & Black Tax",
             "severity": "high",
-            "brain": f"Factoring Month 12 Finish Line • {country} Year-1 Audit • Detty December FOMO",
+            "brain_en": f"Factoring Month 12 Finish Line • {country} Year-1 Audit • Detty December FOMO",
+            "brain_pg": f"Month 12 Finish Line • {country} Year-1 Clearance • Holiday Billing",
             "nar_en": (
                 f"Final hurdle of Year 1 in {city}! Annual account/permit reconciliation lands alongside "
                 f"heavy holiday gift expectations from family back in Nigeria ({fmt(amt(0.30))})."
@@ -1197,6 +1319,14 @@ def get_fallback_shock_event(
                 ("C", "Pick Up Holiday Overtime Double-Pay", "Earn final bonus, push stress limit", amt(0.25), 0.0, 19,
                  f"Worked holiday double-shifts for +{fmt(amt(0.25))} to finish in the green!"),
             ],
+            "choices_pg": [
+                ("A", "Clear Local Fees & Send Modest Home Gift", "Cross Month 12 finish line with pride", -amt(0.26), 0.0, -6,
+                 "You clear Year-1 papers cleanly and still bless home small!"),
+                ("B", "Pay Compulsory Local Bills Only", "Strict discipline to survive Month 12", -amt(0.12), 0.0, 10,
+                 "You lock mandatory compliance bills first to finish strong."),
+                ("C", "Work Holiday Double-Pay Overtime", "Grab final bonus, push stress near cap", amt(0.25), 0.0, 19,
+                 f"You run holiday overtime for +{fmt(amt(0.25))} to close Year 1 positive!"),
+            ],
         },
     ]
 
@@ -1212,6 +1342,8 @@ def get_fallback_shock_event(
 
     title = chosen["title_pg"] if is_pidgin else chosen["title_en"]
     narrative = chosen["nar_pg"] if is_pidgin else chosen["nar_en"]
+    brain_ctx = chosen["brain_pg"] if is_pidgin else chosen["brain_en"]
+    raw_choices = chosen["choices_pg"] if is_pidgin else chosen["choices"]
 
     choice_objs = [
         ChoiceOption(
@@ -1223,15 +1355,16 @@ def get_fallback_shock_event(
             stress_delta=int(s_delta),
             outcome_note=note,
         )
-        for (cid, label, desc, c_delta, r_delta, s_delta, note) in chosen["choices"]
+        for (cid, label, desc, c_delta, r_delta, s_delta, note) in raw_choices
     ]
 
     return ShockEvent(
+        event_id=f"fallback_m{templates.index(chosen) + 1}",
         month=month,
         title=title,
         category=chosen["category"],
         severity=chosen["severity"],
         narrative=narrative,
-        agent_brain_context=chosen["brain"],
+        agent_brain_context=brain_ctx,
         choices=choice_objs,
     )

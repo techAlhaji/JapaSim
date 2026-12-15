@@ -11,29 +11,30 @@ import {
   Download,
   Flame,
   Plane,
+  PlaneTakeoff,
   RotateCcw,
   Skull,
 } from "lucide-react";
-import { SimulationState, VerdictResponse } from "@/lib/types";
+import { LanguageType, SimulationState, VerdictResponse } from "@/lib/types";
 import { formatCurrency, formatNaira } from "@/lib/api";
+import PreferencesControls from "@/components/PreferencesControls";
+import { useAppPreferences } from "@/components/AppPreferencesContext";
+import { localizeDrainLabel } from "@/lib/i18n";
 
 interface VerdictCardProps {
   state: SimulationState;
   verdict: VerdictResponse;
   onPlayAgain: () => void;
+  onLanguageChange?: (lang: LanguageType) => void;
 }
-
-const PATHWAY_NAMES: Record<SimulationState["pathway"], string> = {
-  student: "Study Visa",
-  job_hunter: "Job Hunter",
-  relocating_with_job: "Sponsored Job",
-};
 
 export default function VerdictCard({
   state,
   verdict,
   onPlayAgain,
+  onLanguageChange,
 }: VerdictCardProps) {
+  const { language, t } = useAppPreferences();
   const exportFrameRef = useRef<HTMLDivElement>(null);
   const [isDownloading, setIsDownloading] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
@@ -48,6 +49,12 @@ export default function VerdictCard({
   };
   const fmtLocal = (val: number) =>
     formatCurrency(val, state.currency_symbol, false, currencyOpts);
+
+  const pathwayLabel = t.pathways[state.pathway].label;
+  const localizedDrainLabel = localizeDrainLabel(
+    verdict.biggest_money_drain_label,
+    language
+  );
 
   const handleDownloadPng = async () => {
     if (!exportFrameRef.current || isDownloading) return;
@@ -66,9 +73,7 @@ export default function VerdictCard({
       link.click();
     } catch (err) {
       console.error("Failed to generate PNG:", err);
-      setExportError(
-        "Could not render PNG image in this browser. You can still copy the X post summary or take a screenshot."
-      );
+      setExportError(t.pngExportError);
     } finally {
       setIsDownloading(false);
     }
@@ -77,22 +82,15 @@ export default function VerdictCard({
   const handleCopyShareText = async () => {
     const emoji = isVictory ? "🟢" : "🔴";
     const bufferLine = bufferMet
-      ? "Safety Buffer: 3-Month Reserve Target Met ✓"
-      : `Extra Naira Buffer Needed: +${formatNaira(
+      ? `${t.recommendedBufferLabelUpper}: ${t.noExtraBufferVal}`
+      : `${t.recommendedBufferLabelUpper}: +${formatNaira(
           verdict.recommended_extra_naira_buffer
         )}`;
 
-    const text = `${emoji} ${verdict.headline} — ${state.city_name}, ${
-      state.country
-    } ${state.flag_emoji}\n\nRoute: LOS ✈ ${
-      state.airport_code
-    } (${PATHWAY_NAMES[state.pathway]})\nDeparture Naira: ${formatNaira(
-      state.starting_naira
-    )}\nClosing Balance: ${fmtLocal(
-      verdict.final_balance_local
-    )} (${formatNaira(verdict.final_balance_naira)})\nLargest Drain: ${
-      verdict.biggest_money_drain_label
-    }\n${bufferLine}\n\nTested my 12-month relocation runway on JapaSim!`;
+    const text =
+      language === "pidgin"
+        ? `${emoji} ${verdict.headline} — ${state.city_name}, ${state.country} ${state.flag_emoji}\n\nRoute: LOS ✈ ${state.airport_code} (${pathwayLabel})\nNaira Start: ${formatNaira(state.starting_naira)}\nClosing Balance: ${fmtLocal(verdict.final_balance_local)} (${formatNaira(verdict.final_balance_naira)})\n${t.topDrainLabelUpper}: ${localizedDrainLabel}\n${bufferLine}\n\nI test my 12-month japa survival runway for JapaSim!`
+        : `${emoji} ${verdict.headline} — ${state.city_name}, ${state.country} ${state.flag_emoji}\n\nRoute: LOS ✈ ${state.airport_code} (${pathwayLabel})\nDeparture Naira: ${formatNaira(state.starting_naira)}\nClosing Balance: ${fmtLocal(verdict.final_balance_local)} (${formatNaira(verdict.final_balance_naira)})\n${t.topDrainLabelUpper}: ${localizedDrainLabel}\n${bufferLine}\n\nTested my 12-month relocation runway on JapaSim!`;
 
     try {
       await navigator.clipboard.writeText(text);
@@ -109,66 +107,108 @@ export default function VerdictCard({
   );
 
   return (
-    <div className="min-h-screen bg-cockpit text-telemetry-bright py-7 sm:py-10 px-4 sm:px-6">
-      <div className="max-w-4xl mx-auto space-y-6">
-        {/* Exportable Dark-Framed Ivory Die-Cut Boarding Pass */}
+    <div className="min-h-screen bg-cockpit text-telemetry-bright pb-12">
+      {/* Sticky Top Masthead for Post-Flight Controls (Language & Theme always accessible) */}
+      <header className="bg-cockpit-bay/95 backdrop-blur-md border-b border-cockpit-bezel sticky top-0 z-30">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-lg bg-signal-naija border border-signal-green-bright/40 flex items-center justify-center text-white shrink-0">
+              <PlaneTakeoff className="w-4 h-4" />
+            </div>
+            <span className="font-mono text-xs uppercase tracking-wider text-telemetry-muted truncate">
+              {t.missionSummaryTag}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <PreferencesControls compact onLanguageChange={onLanguageChange} />
+            <button
+              type="button"
+              onClick={onPlayAgain}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cockpit-elevated hover:bg-cockpit-hover border border-cockpit-bezel text-telemetry-bright font-semibold text-xs sm:text-sm transition shrink-0"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">{t.reconfigureMission}</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-6">
+        {/* Exportable Dark-Framed Ivory Die-Cut Boarding Pass (Intentional Print/Export Theme) */}
         <div
           ref={exportFrameRef}
-          style={{ backgroundColor: "#0B0F17" }}
-          className="p-3 sm:p-6 rounded-3xl border border-cockpit-bezel"
+          style={{ backgroundColor: "#0B0F17", borderColor: "#253147" }}
+          className="p-3 sm:p-6 rounded-3xl border"
         >
           <div className="bg-ticket text-ticket-ink rounded-2xl overflow-hidden shadow-ticket border border-ticket-rule">
             {/* Top Signal Bar */}
             <div
               className={`h-2 w-full ${
-                isVictory ? "bg-signal-naija" : "bg-signal-red"
+                isVictory ? "bg-signal-naija" : "bg-red-600"
               }`}
             />
 
-            {/* Dark Avionics Boarding Crown */}
+            {/* Dark Avionics Boarding Crown (fixed high-contrast print colors) */}
             <div className="bg-ticket-ink text-white px-5 sm:px-8 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-mono text-[11px] uppercase tracking-widest text-signal-green-bright font-bold">
-                    JapaSim · Black-Box Flight Debrief
+                  <span
+                    style={{ color: "#19C370" }}
+                    className="font-mono text-[11px] uppercase tracking-widest font-bold"
+                  >
+                    {t.routePassHeader}
                   </span>
-                  <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-white/10 text-telemetry-secondary">
-                    {PATHWAY_NAMES[state.pathway]}
+                  <span
+                    style={{ color: "#CBD5E1" }}
+                    className="font-mono text-[11px] px-2 py-0.5 rounded bg-white/10"
+                  >
+                    {pathwayLabel}
                   </span>
                 </div>
-                <h2 className="font-display text-xl sm:text-2xl font-bold mt-1.5">
+                <h2 className="font-display text-xl sm:text-2xl font-bold mt-1.5 text-white">
                   {state.flag_emoji} {state.city_name}, {state.country}
                 </h2>
-                <p className="font-mono text-xs text-telemetry-muted mt-0.5">
-                  Departure Capital: {formatNaira(state.starting_naira, false)}{" "}
+                <p
+                  style={{ color: "#94A3B8" }}
+                  className="font-mono text-xs mt-0.5"
+                >
+                  {t.startingCapitalLabel}: {formatNaira(state.starting_naira, false)}{" "}
                   ({fmtLocal(state.starting_local)})
                 </p>
               </div>
 
               {/* Airport Vector Pill */}
-              <div className="bg-cockpit border border-cockpit-bezel rounded-xl px-4 py-3 flex items-center justify-between sm:justify-end gap-4 shrink-0">
+              <div
+                style={{ backgroundColor: "#0B0F17", borderColor: "#253147" }}
+                className="border rounded-xl px-4 py-3 flex items-center justify-between sm:justify-end gap-4 shrink-0"
+              >
                 <div>
                   <p className="font-display text-2xl font-bold leading-none text-white">
                     LOS
                   </p>
-                  <p className="font-mono text-[10px] uppercase text-telemetry-muted mt-1">
+                  <p
+                    style={{ color: "#94A3B8" }}
+                    className="font-mono text-[10px] uppercase mt-1"
+                  >
                     Lagos, NG
                   </p>
                 </div>
                 <Plane
-                  className={`w-5 h-5 shrink-0 ${
-                    isVictory ? "text-signal-green-bright" : "text-signal-red"
-                  }`}
+                  style={{ color: isVictory ? "#19C370" : "#EF4444" }}
+                  className="w-5 h-5 shrink-0"
                 />
                 <div className="text-right">
                   <p
-                    className={`font-display text-2xl font-bold leading-none ${
-                      isVictory ? "text-signal-green-bright" : "text-signal-red"
-                    }`}
+                    style={{ color: isVictory ? "#19C370" : "#EF4444" }}
+                    className="font-display text-2xl font-bold leading-none"
                   >
                     {state.airport_code}
                   </p>
-                  <p className="font-mono text-[10px] uppercase text-telemetry-muted mt-1 truncate max-w-[110px]">
+                  <p
+                    style={{ color: "#94A3B8" }}
+                    className="font-mono text-[10px] uppercase mt-1 truncate max-w-[110px]"
+                  >
                     {state.city_name}
                   </p>
                 </div>
@@ -208,8 +248,10 @@ export default function VerdictCard({
                       <Skull className="w-4 h-4" />
                     )}
                     {isVictory
-                      ? "TOUCHDOWN · 12 / 12 MONTHS CLEARED"
-                      : "MAYDAY · RUNWAY EXHAUSTED"}
+                      ? t.outcomeBadgeSurvived
+                      : isBurnout
+                      ? t.outcomeBadgeBurnout
+                      : t.outcomeBadgeBroke}
                   </div>
 
                   <h1
@@ -227,7 +269,7 @@ export default function VerdictCard({
                 {/* 12-Month Altitude Spark Bars */}
                 <div className="bg-ticket-surface border border-ticket-rule rounded-xl px-4 py-3 shrink-0 self-start md:self-auto">
                   <p className="font-mono text-[10px] uppercase tracking-wider text-ticket-muted font-bold mb-2">
-                    12-Month Cash Altitude (M0–M12)
+                    {t.altitudeProfileTitle}
                   </p>
                   <div className="flex items-end gap-1.5 h-11">
                     {Array.from({ length: 13 }).map((_, idx) => {
@@ -267,7 +309,7 @@ export default function VerdictCard({
                 {/* 1. Closing Balance */}
                 <div className="bg-ticket-surface border border-ticket-rule rounded-xl p-4">
                   <p className="font-mono text-[11px] uppercase tracking-wider text-ticket-muted font-bold">
-                    Closing Balance
+                    {t.finalBalanceLabelUpper}
                   </p>
                   <p
                     className={`font-mono text-2xl font-bold tabular-nums mt-1 ${
@@ -283,26 +325,26 @@ export default function VerdictCard({
                   </p>
                 </div>
 
-                {/* 2. Closing Strain */}
+                {/* 2. Closing Stress */}
                 <div className="bg-ticket-surface border border-ticket-rule rounded-xl p-4">
                   <p className="font-mono text-[11px] uppercase tracking-wider text-ticket-muted font-bold">
-                    Final Strain / BP
+                    {t.finalStressLabelUpper}
                   </p>
                   <p className="font-mono text-2xl font-bold tabular-nums text-ticket-ink mt-1">
                     {verdict.final_stress}%
                   </p>
                   <p className="font-mono text-xs text-ticket-muted mt-0.5">
-                    {verdict.months_completed} of 12 months completed
+                    {t.monthsSurvivedValue(verdict.months_completed)}
                   </p>
                 </div>
 
                 {/* 3. Biggest Money Drain */}
                 <div className="bg-red-50/80 border border-red-200 rounded-xl p-4">
                   <p className="font-mono text-[11px] uppercase tracking-wider text-red-800 font-bold">
-                    Largest Cash Drain
+                    {t.topDrainLabelUpper}
                   </p>
                   <p className="font-display text-sm sm:text-base font-bold text-ticket-ink mt-1 truncate">
-                    {verdict.biggest_money_drain_label}
+                    {localizedDrainLabel}
                   </p>
                   <p className="font-mono text-xs font-bold text-red-700 mt-0.5 tabular-nums">
                     -{fmtLocal(verdict.biggest_money_drain_local)}{" "}
@@ -314,38 +356,44 @@ export default function VerdictCard({
                 {bufferMet ? (
                   <div className="bg-emerald-50 border border-emerald-300 rounded-xl p-4">
                     <p className="font-mono text-[11px] uppercase tracking-wider text-signal-naija font-bold">
-                      Safety Reserve
+                      {t.recommendedBufferLabelUpper}
                     </p>
                     <p className="font-display text-lg font-bold text-signal-naija mt-1 inline-flex items-center gap-1.5">
                       <CheckCircle2 className="w-5 h-5 shrink-0" />
-                      Reserve Met
+                      {t.noExtraBufferVal}
                     </p>
                     <p className="text-xs text-emerald-900/80 mt-0.5">
-                      3-month post-Year-1 cushion covered
+                      {t.reserveTargetMetSub}
                     </p>
                   </div>
                 ) : (
                   <div className="bg-amber-50 border border-amber-300 rounded-xl p-4">
                     <p className="font-mono text-[11px] uppercase tracking-wider text-amber-900 font-bold">
-                      Extra Naira Buffer
+                      {t.recommendedBufferLabelUpper}
                     </p>
                     <p className="font-mono text-2xl font-bold tabular-nums text-amber-900 mt-1">
                       +{formatNaira(verdict.recommended_extra_naira_buffer)}
                     </p>
                     <p className="text-xs text-amber-900/80 mt-0.5">
-                      Needed for safe 3-mo reserve
+                      {t.extraReserveSub}
                     </p>
                   </div>
                 )}
               </div>
 
-              {/* Brutally Honest AI Post-Mortem */}
+              {(state.refundable_deposits_local ?? 0) > 0 && (
+                <p className="text-xs font-mono text-ticket-muted bg-ticket-surface border border-ticket-rule rounded-lg px-3.5 py-2">
+                  {t.escrowProtectedNote(fmtLocal(state.refundable_deposits_local ?? 0))}
+                </p>
+              )}
+
+              {/* Post-Mortem Narrative */}
               <div className="bg-ticket-surface border-l-4 border-l-signal-naija border border-ticket-rule rounded-xl p-5">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-signal-naija font-bold mb-2">
-                  Black-Box Assessment (
-                  {state.language === "pidgin"
-                    ? "🇳🇬 Nigerian Pidgin"
-                    : "🇬🇧 Plain English"}
+                  {t.aiAssessmentTitle} (
+                  {language === "pidgin"
+                    ? `🇳🇬 ${t.langPidgin}`
+                    : `🇬🇧 ${t.langEnglish}`}
                   )
                 </p>
                 <p className="text-base sm:text-lg font-medium text-ticket-ink leading-relaxed">
@@ -357,12 +405,12 @@ export default function VerdictCard({
               <div className="pt-4 border-t border-ticket-rule flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="font-mono text-[11px] text-ticket-muted space-y-0.5">
                   <p className="font-bold text-ticket-ink">
-                    JAPASIM · 12-MONTH RELOCATION RUNWAY SIMULATOR
+                    {t.verdictCardFooterRoute(state.city_name, state.country)}
                   </p>
                   <p>
                     FX: 1 {state.currency_code} = ₦
-                    {state.fx_rate.toLocaleString()} · ROUTE: LOS-
-                    {state.airport_code}
+                    {state.fx_rate.toLocaleString()} · LOS-{state.airport_code} ·{" "}
+                    {t.verdictCardFooterWatermark}
                   </p>
                 </div>
 
@@ -416,7 +464,7 @@ export default function VerdictCard({
         {exportError && (
           <div
             role="alert"
-            className="bg-signal-amber-tint border border-signal-amber-border text-amber-200 rounded-xl px-4 py-3 text-xs sm:text-sm flex items-center gap-2.5"
+            className="bg-signal-amber-tint border border-signal-amber-border text-signal-amber-text rounded-xl px-4 py-3 text-xs sm:text-sm flex items-center gap-2.5"
           >
             <AlertCircle className="w-4 h-4 text-signal-amber shrink-0" />
             <span>{exportError}</span>
@@ -432,25 +480,23 @@ export default function VerdictCard({
             className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-signal-naija hover:bg-signal-green text-white font-display font-bold text-base transition disabled:opacity-60"
           >
             <Download className="w-5 h-5" />
-            {isDownloading
-              ? "Rendering Boarding Pass PNG..."
-              : "Download Boarding Pass for X"}
+            {isDownloading ? t.renderingPngButton : t.downloadPngButton}
           </button>
 
           <button
             type="button"
             onClick={handleCopyShareText}
-            className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-cockpit-bay hover:bg-cockpit-elevated text-white border border-cockpit-bezel font-semibold text-sm sm:text-base transition"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-cockpit-bay hover:bg-cockpit-elevated text-telemetry-bright border border-cockpit-bezel font-semibold text-sm sm:text-base transition"
           >
             {copiedCaption ? (
               <>
                 <Check className="w-4 h-4 text-signal-green-bright" />
-                Copied X Post!
+                {language === "pidgin" ? "Don Copy!" : "Copied!"}
               </>
             ) : (
               <>
                 <Copy className="w-4 h-4 text-telemetry-muted" />
-                Copy X Caption
+                {t.shareOnXButton}
               </>
             )}
           </button>
@@ -461,19 +507,16 @@ export default function VerdictCard({
             className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-cockpit-elevated hover:bg-cockpit-hover text-telemetry-bright border border-cockpit-bezel font-semibold text-sm sm:text-base transition"
           >
             <RotateCcw className="w-4 h-4" />
-            File Another Flight Plan
+            {t.runAnotherFlightButton}
           </button>
         </div>
 
         {/* 3 Pre-Flight Survival Takeaways */}
         <div className="bg-cockpit-bay border border-cockpit-bezel rounded-2xl p-6 sm:p-7 shadow-bay space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="font-display text-lg font-bold text-white">
-              Pre-Departure Survival Playbook · {state.city_name}
+            <h3 className="font-display text-lg font-bold text-telemetry-bright">
+              {t.survivalPlaybookTitle} · {state.city_name}
             </h3>
-            <span className="font-mono text-xs text-telemetry-muted hidden sm:inline">
-              Illustrative planning takeaways
-            </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

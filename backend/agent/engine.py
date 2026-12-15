@@ -763,13 +763,18 @@ def start_simulation(req: StartSimulationRequest) -> TurnResponse:
         max(0.0, float(profile.pathway_income.get(req.pathway, 0.0))), curr
     )
 
+    is_pg = req.language == "pidgin"
     landing_snapshot = MonthSnapshot(
         month=0,
         label="Landing",
         balance_local=landing_balance_local,
         balance_naira=landing_balance_naira,
         stress=initial_stress,
-        event_title=f"Landed in {profile.city_name} (Flight + Deposit Deducted)",
+        event_title=(
+            f"Don Land {profile.city_name} (Flight + Deposit Commot)"
+            if is_pg
+            else f"Landed in {profile.city_name} (Flight + Deposit Deducted)"
+        ),
         choice_label="Day-1 Arrival",
         net_delta_local=round_currency_amount(-upfront_local, curr),
     )
@@ -822,7 +827,11 @@ def start_simulation(req: StartSimulationRequest) -> TurnResponse:
     if landing_balance_local <= 0:
         state.status = "game_over_broke"
         msg = (
-            f"Wiped out on arrival in {profile.city_name}! Your ₦{req.starting_naira:,.0f} "
+            f"Cash finish sharply as you land {profile.city_name}! Your ₦{req.starting_naira:,.0f} "
+            f"({profile.currency_symbol}{starting_local:,.0f}) no reach cover Day-1 flight & deposit "
+            f"({profile.currency_symbol}{upfront_local:,.0f})."
+            if is_pg
+            else f"Wiped out on arrival in {profile.city_name}! Your ₦{req.starting_naira:,.0f} "
             f"({profile.currency_symbol}{starting_local:,.0f}) couldn't cover Day-1 flight & deposit "
             f"({profile.currency_symbol}{upfront_local:,.0f})."
         )
@@ -831,7 +840,10 @@ def start_simulation(req: StartSimulationRequest) -> TurnResponse:
     _schedule_month_events(state)
 
     summary = (
-        f"Landed in {profile.city_name}! Deducted {profile.currency_symbol}{upfront_local:,.0f} "
+        f"You don land {profile.city_name}! Dem commot {profile.currency_symbol}{upfront_local:,.0f} "
+        f"for flight, house deposit & Day-1 setup."
+        if is_pg
+        else f"Landed in {profile.city_name}! Deducted {profile.currency_symbol}{upfront_local:,.0f} "
         f"for flight, housing deposit & setup."
     )
     return TurnResponse(state=state, last_step_summary=summary)
@@ -846,14 +858,21 @@ def step_simulation(req: StepSimulationRequest) -> TurnResponse:
     """
     state = req.state.model_copy(deep=True)
     curr = state.currency_code
+    is_pg = state.language == "pidgin"
 
     if state.status != "active":
-        return TurnResponse(state=state, last_step_summary="Simulation has already concluded.")
+        return TurnResponse(
+            state=state,
+            last_step_summary="Simulation don finish already." if is_pg else "Simulation has already concluded.",
+        )
 
     # Quiet month (0 scheduled events): settle fixed cashflow & active recurring effects cleanly
     if state.current_event is None:
         if state.month_events:
-            return TurnResponse(state=state, last_step_summary="Simulation has already concluded.")
+            return TurnResponse(
+                state=state,
+                last_step_summary="Simulation don finish already." if is_pg else "Simulation has already concluded.",
+            )
         extra_rec_inc, extra_rec_exp, active_recs = apply_active_recurring_effects(state)
         state.active_recurring_effects = active_recs
         fixed_net_local = round_currency_amount(
@@ -880,23 +899,43 @@ def step_simulation(req: StepSimulationRequest) -> TurnResponse:
                 balance_local=state.balance_local,
                 balance_naira=state.balance_naira,
                 stress=state.stress,
-                event_title="Quiet Month — Routine Living",
-                choice_label="Routine Budget",
+                event_title="Quiet Month — Normal Living" if is_pg else "Quiet Month — Routine Living",
+                choice_label="Normal Budget" if is_pg else "Routine Budget",
                 net_delta_local=fixed_net_local,
             )
         )
         if state.balance_local <= 0:
             state.status = "game_over_broke"
-            return TurnResponse(state=state, last_step_summary="Quiet month living costs depleted your remaining balance.")
+            return TurnResponse(
+                state=state,
+                last_step_summary=(
+                    "Quiet month normal bills chop finish your remaining cash."
+                    if is_pg
+                    else "Quiet month living costs depleted your remaining balance."
+                ),
+            )
         if state.stress >= 100:
             state.status = "game_over_burnout"
-            return TurnResponse(state=state, last_step_summary="Burnout threshold reached.")
+            return TurnResponse(
+                state=state,
+                last_step_summary="Burnout meter don reach 100%." if is_pg else "Burnout threshold reached.",
+            )
         if state.month >= 12:
             state.status = "survived"
-            return TurnResponse(state=state, last_step_summary="Completed Month 12 cleanly.")
+            return TurnResponse(
+                state=state,
+                last_step_summary="You complete Month 12 clean-clean." if is_pg else "Completed Month 12 cleanly.",
+            )
         state.month += 1
         _schedule_month_events(state)
-        return TurnResponse(state=state, last_step_summary="Quiet month settled with no major shocks.")
+        return TurnResponse(
+            state=state,
+            last_step_summary=(
+                "Quiet month pass clean without major wahala."
+                if is_pg
+                else "Quiet month settled with no major shocks."
+            ),
+        )
 
     event = state.current_event
     selected: Optional[ChoiceOption] = next(
@@ -1143,19 +1182,36 @@ def generate_verdict(state: SimulationState) -> VerdictResponse:
         else 0.0
     )
 
+    is_pg = state.language == "pidgin"
     if state.status == "survived":
-        headline = "SURVIVED YEAR 1"
-        subheadline = f"Conquered 12 brutal months in {state.city_name}, {state.country}"
+        headline = "YOU SURVIVE YEAR 1" if is_pg else "SURVIVED YEAR 1"
+        subheadline = (
+            f"You conquer 12 tough months for {state.city_name}, {state.country}"
+            if is_pg
+            else f"Conquered 12 brutal months in {state.city_name}, {state.country}"
+        )
         verdict_status = "survived"
     elif state.status == "game_over_burnout":
         m_fail = max(1, months_completed)
-        headline = f"BURNED OUT IN MONTH {m_fail}"
-        subheadline = f"Stress hit 100% in {state.city_name} — the hustle broke your health"
+        headline = f"BURNOUT HIT FOR MONTH {m_fail}" if is_pg else f"BURNED OUT IN MONTH {m_fail}"
+        subheadline = (
+            f"Stress reach 100% for {state.city_name} — the hustle break your body"
+            if is_pg
+            else f"Stress hit 100% in {state.city_name} — the hustle broke your health"
+        )
         verdict_status = "game_over_burnout"
     else:
         m_fail = max(1, months_completed)
-        headline = "WIPED OUT ON ARRIVAL" if months_completed == 0 else f"WIPED OUT IN MONTH {m_fail}"
-        subheadline = f"Bank balance hit zero in {state.city_name}, {state.country}"
+        headline = (
+            ("MONEY FINISH ON ARRIVAL" if months_completed == 0 else f"MONEY FINISH FOR MONTH {m_fail}")
+            if is_pg
+            else ("WIPED OUT ON ARRIVAL" if months_completed == 0 else f"WIPED OUT IN MONTH {m_fail}")
+        )
+        subheadline = (
+            f"Bank balance touch zero for {state.city_name}, {state.country}"
+            if is_pg
+            else f"Bank balance hit zero in {state.city_name}, {state.country}"
+        )
         verdict_status = "game_over_broke"
 
     verdict_text = ""
@@ -1280,11 +1336,19 @@ def generate_verdict(state: SimulationState) -> VerdictResponse:
             )
 
     # Pad partial AI tips to 3 instead of discarding valid AI tips
-    fallback_tips = [
-        f"Ring-fence {state.currency_symbol}{state.upfront_cost_local:,.0f} strictly for {state.city_name} flight, deposit & arrival setup—never count deposit money as living runway.",
-        f"Keep at least 3 months of {state.city_name} fixed burn ({state.currency_symbol}{state.monthly_burn_local * 3:,.0f}) untouched before promising diaspora remittances home.",
-        f"Set a strict monthly 'Black Tax' & emergency cap in {state.currency_code} so Naira FX swings don't derail your visa compliance.",
-    ]
+    fallback_tips = (
+        [
+            f"Lock {state.currency_symbol}{state.upfront_cost_local:,.0f} strictly for {state.city_name} flight, deposit & setup—never count deposit as monthly chop money.",
+            f"Guard at least 3 months of {state.city_name} fixed expenses ({state.currency_symbol}{state.monthly_burn_local * 3:,.0f}) untouched before promising big billing back home.",
+            f"Set strict monthly 'Black Tax' & emergency limit inside {state.currency_code} so Naira FX drop no scatter your visa stay.",
+        ]
+        if is_pg
+        else [
+            f"Ring-fence {state.currency_symbol}{state.upfront_cost_local:,.0f} strictly for {state.city_name} flight, deposit & arrival setup—never count deposit money as living runway.",
+            f"Keep at least 3 months of {state.city_name} fixed burn ({state.currency_symbol}{state.monthly_burn_local * 3:,.0f}) untouched before promising diaspora remittances home.",
+            f"Set a strict monthly 'Black Tax' & emergency cap in {state.currency_code} so Naira FX swings don't derail your visa compliance.",
+        ]
+    )
     for tip in fallback_tips:
         if len(survival_tips) >= 3:
             break

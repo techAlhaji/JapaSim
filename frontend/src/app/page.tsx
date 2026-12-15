@@ -20,6 +20,9 @@ import {
 import SimulationDashboard from "@/components/SimulationDashboard";
 import VerdictCard from "@/components/VerdictCard";
 import SafeImage from "@/components/SafeImage";
+import PreferencesControls from "@/components/PreferencesControls";
+import { useAppPreferences } from "@/components/AppPreferencesContext";
+import { localizePreset } from "@/lib/i18n";
 import {
   DemoPreset,
   DestinationProfile,
@@ -105,6 +108,8 @@ const CITY_IMAGE_MAP: Record<string, string> = {
 };
 
 export default function HomePage() {
+  const { language, setLanguage, t } = useAppPreferences();
+
   const [phase, setPhase] = useState<
     "setup" | "playing" | "verdict" | "verdict_error"
   >("setup");
@@ -120,7 +125,6 @@ export default function HomePage() {
 
   const [startingNaira, setStartingNaira] = useState<number>(18_000_000);
   const [pathway, setPathway] = useState<PathwayType>("student");
-  const [language, setLanguage] = useState<LanguageType>("english");
 
   const [simState, setSimState] = useState<SimulationState | null>(null);
   const [lastStepSummary, setLastStepSummary] = useState<string | null>(null);
@@ -202,16 +206,19 @@ export default function HomePage() {
     featuredCities,
   ]);
 
-  // Inline Naira validation
+  // Inline localized Naira validation
   const nairaValidationError = useMemo(() => {
-    if (!Number.isFinite(startingNaira) || startingNaira <= MIN_NAIRA_EXCLUSIVE) {
-      return "Enter more than ₦500,000 (e.g. ₦1,000,000+) to file a valid flight plan.";
+    if (!Number.isFinite(startingNaira) || startingNaira <= 0) {
+      return t.capitalErrorRequired;
+    }
+    if (startingNaira <= MIN_NAIRA_EXCLUSIVE) {
+      return t.capitalErrorLow;
     }
     if (startingNaira > MAX_NAIRA_INCLUSIVE) {
-      return "Maximum supported capital for a single simulation run is ₦500,000,000.";
+      return t.capitalErrorHigh;
     }
     return null;
-  }, [startingNaira]);
+  }, [startingNaira, t]);
 
   const handleResolveCustom = async (queryOverride?: string) => {
     const target = (queryOverride ?? customQuery).trim();
@@ -225,9 +232,7 @@ export default function HomePage() {
       setCustomQuery(`${resolved.city_name}, ${resolved.country}`);
     } catch (err) {
       setErrorMsg(
-        err instanceof Error
-          ? err.message
-          : "Could not resolve destination corridor. Verify backend is running on port 8000."
+        err instanceof Error ? err.message : t.apiUnreachableError
       );
     } finally {
       setIsResolvingCustom(false);
@@ -243,9 +248,7 @@ export default function HomePage() {
       setPhase("verdict");
     } catch (err) {
       setErrorMsg(
-        err instanceof Error
-          ? err.message
-          : "Failed to compile final black-box debrief."
+        err instanceof Error ? err.message : t.apiUnreachableError
       );
       setPhase("verdict_error");
     } finally {
@@ -307,9 +310,7 @@ export default function HomePage() {
       await transitionToEndOrPlay(turn.state, turn.last_step_summary);
     } catch (err) {
       setErrorMsg(
-        err instanceof Error
-          ? err.message
-          : "Could not reach JapaSim backend on http://localhost:8000."
+        err instanceof Error ? err.message : t.apiUnreachableError
       );
     } finally {
       setIsStarting(false);
@@ -319,6 +320,8 @@ export default function HomePage() {
   const handleLaunchPreset = (preset: DemoPreset) => {
     setStartingNaira(preset.starting_naira);
     setPathway(preset.pathway);
+    // Keep the user's current language choice unless they selected the Berlin Pidgin preset intentionally,
+    // or apply preset language while updating preferences smoothly:
     setLanguage(preset.language);
     setSelectedCityId(preset.destination);
     setCustomQuery("");
@@ -338,17 +341,41 @@ export default function HomePage() {
     setErrorMsg(null);
     setIsStepping(true);
     try {
+      // Ensure state always carries the user's latest selected language
+      const payloadState: SimulationState = {
+        ...simState,
+        language,
+      };
       const turn = await stepSimulation({
-        state: simState,
+        state: payloadState,
         choice_id: choiceId,
       });
       await transitionToEndOrPlay(turn.state, turn.last_step_summary);
     } catch (err) {
       setErrorMsg(
-        err instanceof Error ? err.message : "Failed to process month maneuver."
+        err instanceof Error ? err.message : t.apiUnreachableError
       );
     } finally {
       setIsStepping(false);
+    }
+  };
+
+  const handleInRunLanguageChange = (nextLang: LanguageType) => {
+    if (!simState) return;
+    const updatedState: SimulationState = {
+      ...simState,
+      language: nextLang,
+    };
+    setSimState(updatedState);
+    if (phase === "verdict") {
+      // Refresh AI/deterministic narrative in the newly chosen language without resetting numbers
+      void fetchVerdict(updatedState)
+        .then((nextVerdict) => {
+          setVerdict(nextVerdict);
+        })
+        .catch(() => {
+          // Keep existing verdict safely on screen if network temporarily fails
+        });
     }
   };
 
@@ -362,6 +389,8 @@ export default function HomePage() {
 
   // Loading state while generating final Verdict
   if (isGeneratingVerdict) {
+    const cityLabel = simState?.city_name || "";
+    const countryLabel = simState?.country || "";
     return (
       <div className="min-h-screen bg-cockpit flex flex-col items-center justify-center px-4">
         <div className="bg-cockpit-bay border border-cockpit-bezel shadow-bay rounded-2xl p-8 max-w-md w-full text-center space-y-4">
@@ -369,21 +398,20 @@ export default function HomePage() {
             <Loader2 className="w-6 h-6 text-signal-green-bright animate-spin" />
           </div>
           <p className="font-mono text-xs uppercase tracking-widest text-signal-green-bright">
-            Black-Box Flight Recorder
+            {t.verdictPreparingStep}
           </p>
           <h2 className="font-display text-2xl font-bold text-telemetry-bright">
-            Compiling Year-1 Debrief...
+            {t.verdictGeneratingTitle}
           </h2>
           <p className="text-sm text-telemetry-muted leading-relaxed">
-            Auditing largest cash drains, strain telemetry, and calculating the
-            exact Naira reserve buffer required for this corridor.
+            {t.verdictGeneratingDesc(cityLabel, countryLabel)}
           </p>
         </div>
       </div>
     );
   }
 
-  // Dedicated Recovery Screen if Verdict API call fails (prevents end-of-run soft-lock)
+  // Dedicated Recovery Screen if Verdict API call fails
   if (phase === "verdict_error" && simState) {
     const monthsDone = simState.history.filter((h) => h.month >= 1).length;
     const survived = simState.status === "survived";
@@ -396,37 +424,46 @@ export default function HomePage() {
             </div>
             <div>
               <p className="font-mono text-xs uppercase tracking-wider text-signal-amber">
-                Debrief Link Interrupted
+                {t.verdictErrorBadge}
               </p>
               <h2 className="font-display text-xl font-bold text-telemetry-bright mt-0.5">
-                Your 12-Month Run Is Saved Locally
+                {t.verdictErrorTitle}
               </h2>
               <p className="text-sm text-telemetry-muted mt-1">
-                {errorMsg ||
-                  "The final verdict request timed out, but none of your simulation progress was lost."}
+                {t.verdictErrorSummary(
+                  simState.city_name,
+                  simState.country,
+                  monthsDone,
+                  simState.currency_code
+                )}
               </p>
+              {errorMsg && (
+                <p className="text-xs font-mono text-signal-amber-text mt-2">
+                  {t.verdictFailedFallbackPrefix} {errorMsg}
+                </p>
+              )}
             </div>
           </div>
 
           <div className="bg-cockpit border border-cockpit-bezel rounded-xl p-4 grid grid-cols-3 gap-3 font-mono text-xs">
             <div>
-              <p className="text-telemetry-muted">STATUS</p>
+              <p className="text-telemetry-muted uppercase">{t.finalStressLabelUpper}</p>
               <p
                 className={`font-bold mt-1 ${
-                  survived ? "text-signal-green-bright" : "text-signal-red"
+                  survived ? "text-signal-green-bright" : "text-signal-red-text"
                 }`}
               >
-                {survived ? "SURVIVED" : "TERMINATED"}
+                {simState.stress}%
               </p>
             </div>
             <div>
-              <p className="text-telemetry-muted">MONTHS</p>
+              <p className="text-telemetry-muted uppercase">{t.monthsSurvivedLabelUpper}</p>
               <p className="font-bold text-telemetry-bright mt-1">
                 {monthsDone} / 12
               </p>
             </div>
             <div>
-              <p className="text-telemetry-muted">CLOSING CASH</p>
+              <p className="text-telemetry-muted uppercase">{t.finalBalanceLabelUpper}</p>
               <p className="font-bold text-telemetry-bright mt-1">
                 {formatCurrency(
                   simState.balance_local,
@@ -444,11 +481,11 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row gap-3">
             <button
               type="button"
-              onClick={() => loadVerdictForState(simState)}
-              className="flex-1 py-3 px-4 rounded-xl bg-signal-green hover:bg-signal-green-bright text-cockpit font-bold text-sm transition inline-flex items-center justify-center gap-2"
+              onClick={() => loadVerdictForState({ ...simState, language })}
+              className="flex-1 py-3 px-4 rounded-xl bg-signal-naija hover:bg-signal-green text-white font-bold text-sm transition inline-flex items-center justify-center gap-2"
             >
               <RefreshCw className="w-4 h-4" />
-              Retry Verdict Debrief
+              {t.verdictRetryButton}
             </button>
             <button
               type="button"
@@ -456,7 +493,7 @@ export default function HomePage() {
               className="py-3 px-4 rounded-xl bg-cockpit-elevated hover:bg-cockpit-hover border border-cockpit-bezel text-telemetry-bright font-semibold text-sm transition inline-flex items-center justify-center gap-2"
             >
               <RotateCcw className="w-4 h-4" />
-              New Flight Plan
+              {t.newSimulationButton}
             </button>
           </div>
         </div>
@@ -470,6 +507,7 @@ export default function HomePage() {
         state={simState}
         verdict={verdict}
         onPlayAgain={handleReset}
+        onLanguageChange={handleInRunLanguageChange}
       />
     );
   }
@@ -479,7 +517,7 @@ export default function HomePage() {
       <>
         {errorMsg && (
           <div className="max-w-7xl mx-auto px-4 pt-4">
-            <div className="bg-signal-red-tint border border-signal-red-border text-red-200 rounded-xl px-4 py-3 text-sm font-medium flex items-center justify-between gap-3">
+            <div className="bg-signal-red-tint border border-signal-red-border text-signal-red-text rounded-xl px-4 py-3 text-sm font-medium flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 <AlertCircle className="w-4 h-4 text-signal-red shrink-0" />
                 <span>{errorMsg}</span>
@@ -487,9 +525,9 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setErrorMsg(null)}
-                className="text-xs font-mono underline text-red-300 hover:text-white shrink-0"
+                className="text-xs font-mono underline hover:opacity-80 shrink-0"
               >
-                Dismiss
+                ×
               </button>
             </div>
           </div>
@@ -500,6 +538,7 @@ export default function HomePage() {
           isStepping={isStepping}
           onSelectChoice={handleSelectChoice}
           onReset={handleReset}
+          onLanguageChange={handleInRunLanguageChange}
         />
       </>
     );
@@ -538,91 +577,56 @@ export default function HomePage() {
       {/* Top Avionics Masthead */}
       <header className="bg-cockpit-bay/95 backdrop-blur-sm border-b border-cockpit-bezel sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-signal-naija border border-signal-green-bright/40 flex items-center justify-center text-white">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-lg bg-signal-naija border border-signal-green-bright/40 flex items-center justify-center text-white shrink-0">
               <PlaneTakeoff className="w-4 h-4" />
             </div>
-            <div>
-              <div className="flex items-center gap-2.5">
-                <span className="font-display font-bold text-lg sm:text-xl tracking-tight text-white">
-                  JapaSim
-                </span>
-                <span className="hidden md:inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-cockpit-elevated border border-cockpit-bezel text-telemetry-muted">
-                  <span className="w-1.5 h-1.5 rounded-full bg-signal-green-bright" />
-                  DNMM · LAGOS DEPARTURE
-                </span>
-              </div>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="font-display font-bold text-lg sm:text-xl tracking-tight text-telemetry-bright">
+                JapaSim
+              </span>
+              <span className="hidden md:inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-cockpit-elevated border border-cockpit-bezel text-telemetry-muted">
+                <span className="w-1.5 h-1.5 rounded-full bg-signal-green-bright" />
+                {t.departureRoutePill}
+              </span>
             </div>
           </div>
 
-          {/* Language Comms Mode Switch */}
-          <div
-            role="group"
-            aria-label="Simulation narrative language"
-            className="inline-flex items-center bg-cockpit border border-cockpit-bezel rounded-lg p-1"
-          >
-            <button
-              type="button"
-              aria-pressed={language === "english"}
-              onClick={() => setLanguage("english")}
-              className={`px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition ${
-                language === "english"
-                  ? "bg-cockpit-elevated text-white border border-cockpit-bezel"
-                  : "text-telemetry-muted hover:text-white"
-              }`}
-            >
-              🇬🇧 English
-            </button>
-            <button
-              type="button"
-              aria-pressed={language === "pidgin"}
-              onClick={() => setLanguage("pidgin")}
-              className={`px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition ${
-                language === "pidgin"
-                  ? "bg-signal-naija text-white"
-                  : "text-telemetry-muted hover:text-white"
-              }`}
-            >
-              🇳🇬 Pidgin
-            </button>
-          </div>
+          <PreferencesControls />
         </div>
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-7 sm:pt-9 space-y-8">
-        {/* Mission Brief Hero with Cinematic Lagos Departure Runway Backdrop */}
+        {/* Mission Brief Hero with Cinematic Runway Backdrop (fixed dark photo scrim keeps text sharp in both themes) */}
         <section className="space-y-6">
-          <div className="relative overflow-hidden rounded-2xl border border-cockpit-bezel bg-cockpit-bay shadow-bay p-6 sm:p-9">
+          <div className="relative overflow-hidden rounded-2xl border border-cockpit-bezel bg-[#0B0F17] shadow-bay p-6 sm:p-9">
             <SafeImage
               src="/images/hero-runway-los.webp"
-              alt="Lagos international airport departure runway at nightfall"
+              alt={t.heroBadge}
               sizes="(max-width: 1280px) 100vw, 1280px"
               priority
-              className="object-cover object-center opacity-50"
+              className="object-cover object-center opacity-55"
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-cockpit via-cockpit/85 to-cockpit/35"
+              className="absolute inset-0 bg-gradient-to-r from-[#0B0F17] via-[#0B0F17]/80 to-[#0B0F17]/30"
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-cockpit/90 via-transparent to-cockpit/30"
+              className="absolute inset-0 bg-gradient-to-t from-[#0B0F17]/90 via-transparent to-[#0B0F17]/30"
             />
 
             <div className="relative z-10 max-w-2xl space-y-3">
-              <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest px-2.5 py-1 rounded bg-cockpit/85 border border-signal-green-border text-signal-green-bright font-semibold">
-                <span className="w-1.5 h-1.5 rounded-full bg-signal-green-bright" />
-                DNMM · LAGOS DEPARTURE · 12-MONTH RUNWAY TELEMETRY
+              <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest px-2.5 py-1 rounded bg-[#0B0F17]/85 border border-[#17593B] text-[#19C370] font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#19C370]" />
+                {t.heroBadge}
               </div>
               <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.1]">
-                How many months can your{" "}
-                <span className="text-signal-green-bright">Naira</span> keep you
-                airborne abroad?
+                {t.heroTitleStart}{" "}
+                <span className="text-[#19C370]">{t.heroTitleAccent}</span>
               </h1>
-              <p className="text-base sm:text-lg text-telemetry-secondary leading-relaxed">
-                Convert your Naira bankroll, absorb Day-1 flights and tenancy
-                deposits, and navigate 12 months of visa work caps, winter
-                tariffs, tax shocks, and urgent 2 AM remittances back to Lagos.
+              <p className="text-base sm:text-lg text-slate-200 leading-relaxed">
+                {t.heroSubtitle}
               </p>
             </div>
           </div>
@@ -631,40 +635,40 @@ export default function HomePage() {
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
               <h2 className="font-mono text-xs uppercase tracking-widest text-telemetry-muted font-semibold">
-                Pre-Filed Flight Plans · 1-Click Launch
+                {t.presetsHeading}
               </h2>
-              <span className="hidden sm:inline font-mono text-xs text-telemetry-dim">
-                Select a benchmark manifest to launch immediately
-              </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-              {presets.map((preset, idx) => (
-                <button
-                  key={preset.id}
-                  type="button"
-                  onClick={() => handleLaunchPreset(preset)}
-                  disabled={isStarting}
-                  className="group text-left bg-cockpit-bay hover:bg-cockpit-elevated border border-cockpit-bezel hover:border-signal-green rounded-xl p-4 sm:p-5 shadow-bay transition-all flex flex-col justify-between disabled:opacity-50"
-                >
-                  <div className="w-full">
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded bg-cockpit border border-cockpit-bezel text-telemetry-secondary">
-                        PLAN 0{idx + 1} · {preset.badge}
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-signal-green-bright group-hover:translate-x-0.5 transition">
-                        LAUNCH <ArrowRight className="w-3.5 h-3.5" />
-                      </span>
+              {presets.map((preset, idx) => {
+                const loc = localizePreset(preset, language);
+                return (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => handleLaunchPreset(preset)}
+                    disabled={isStarting}
+                    className="group text-left bg-cockpit-bay hover:bg-cockpit-elevated border border-cockpit-bezel hover:border-signal-green rounded-xl p-4 sm:p-5 shadow-bay transition-all flex flex-col justify-between disabled:opacity-50"
+                  >
+                    <div className="w-full">
+                      <div className="flex items-center justify-between gap-2 mb-3">
+                        <span className="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded bg-cockpit border border-cockpit-bezel text-telemetry-secondary">
+                          0{idx + 1} · {loc.badge}
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-signal-green-bright group-hover:translate-x-0.5 transition">
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+                      <h3 className="font-display text-lg font-bold text-telemetry-bright group-hover:text-signal-green-bright transition">
+                        {loc.title}
+                      </h3>
+                      <p className="text-sm text-telemetry-muted mt-1 leading-snug">
+                        {loc.subtitle}
+                      </p>
                     </div>
-                    <h3 className="font-display text-lg font-bold text-white group-hover:text-signal-green-bright transition">
-                      {preset.title}
-                    </h3>
-                    <p className="text-sm text-telemetry-muted mt-1 leading-snug">
-                      {preset.subtitle}
-                    </p>
-                  </div>
-                </button>
-              ))}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -672,31 +676,31 @@ export default function HomePage() {
         {errorMsg && (
           <div
             role="alert"
-            className="bg-signal-red-tint border border-signal-red-border text-red-200 rounded-xl px-4 py-3.5 text-sm font-medium flex items-center gap-3"
+            className="bg-signal-red-tint border border-signal-red-border text-signal-red-text rounded-xl px-4 py-3.5 text-sm font-medium flex items-center gap-3"
           >
             <AlertCircle className="w-5 h-5 text-signal-red shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
 
-        {/* Main Split Desk: Flight Configurator (Left 7) + Ivory Boarding Pass (Right 5) */}
+        {/* Main Split Desk: Configurator (Left 7) + Ivory Boarding Pass (Right 5) */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-          {/* Left 7 Cols: Flight Plan Configurator */}
+          {/* Left 7 Cols */}
           <div className="lg:col-span-7 bg-cockpit-bay border border-cockpit-bezel rounded-2xl shadow-bay divide-y divide-cockpit-bezel">
-            {/* 01. Destination Vector */}
+            {/* 01. Destination Corridor */}
             <div className="p-5 sm:p-7 space-y-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <label
                   htmlFor="destination-search"
-                  className="font-display text-lg font-bold text-white flex items-center gap-2"
+                  className="font-display text-lg font-bold text-telemetry-bright flex items-center gap-2"
                 >
                   <span className="font-mono text-xs px-2 py-0.5 rounded bg-cockpit border border-cockpit-bezel text-signal-green-bright">
                     01
                   </span>
-                  Destination Corridor
+                  {t.featuredCorridorsTitle}
                 </label>
                 <span className="font-mono text-xs text-telemetry-muted">
-                  Any city or country worldwide
+                  {t.featuredCorridorsHint}
                 </span>
               </div>
 
@@ -715,25 +719,25 @@ export default function HomePage() {
                         handleResolveCustom();
                       }
                     }}
-                    placeholder="Search any city or country (e.g. Doha, Lisbon, Warsaw, Calgary, Tokyo)..."
-                    className="w-full bg-cockpit border border-cockpit-bezel focus:border-signal-green rounded-xl pl-10 pr-4 py-3 text-sm sm:text-base text-white placeholder:text-telemetry-dim outline-none transition"
+                    placeholder={t.customDestinationPlaceholder}
+                    className="w-full bg-cockpit border border-cockpit-bezel focus:border-signal-green rounded-xl pl-10 pr-4 py-3 text-sm sm:text-base text-telemetry-bright placeholder:text-telemetry-dim outline-none transition"
                   />
                 </div>
                 <button
                   type="button"
                   onClick={() => handleResolveCustom()}
                   disabled={isResolvingCustom || !typedCustom}
-                  className="px-4 py-3 rounded-xl bg-cockpit-elevated hover:bg-cockpit-hover border border-cockpit-bezel hover:border-signal-green text-white text-sm font-semibold transition disabled:opacity-40 shrink-0 inline-flex items-center justify-center gap-2"
+                  className="px-4 py-3 rounded-xl bg-cockpit-elevated hover:bg-cockpit-hover border border-cockpit-bezel hover:border-signal-green text-telemetry-bright text-sm font-semibold transition disabled:opacity-40 shrink-0 inline-flex items-center justify-center gap-2"
                 >
                   {isResolvingCustom ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin text-signal-green-bright" />
-                      Profiling...
+                      {t.resolvingButton}
                     </>
                   ) : (
                     <>
                       <Radar className="w-4 h-4 text-signal-green-bright" />
-                      Resolve Corridor
+                      {t.resolveButton}
                     </>
                   )}
                 </button>
@@ -742,7 +746,7 @@ export default function HomePage() {
               {/* Sample Global Coordinates */}
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="font-mono text-xs text-telemetry-dim mr-1">
-                  Custom coordinates:
+                  {t.customDestinationHeading}:
                 </span>
                 {GLOBAL_COORDINATE_SAMPLES.map((place) => (
                   <button
@@ -759,7 +763,7 @@ export default function HomePage() {
                 ))}
               </div>
 
-              {/* Accessible Custom Resolved Corridor Button (Graceful Radar Fallback Visual) */}
+              {/* Custom Resolved Corridor Card */}
               {customProfile &&
                 !featuredCities.some((c) => c.id === customProfile.id) && (
                   <button
@@ -776,8 +780,7 @@ export default function HomePage() {
                         : "bg-cockpit border-cockpit-bezel hover:border-telemetry-dim"
                     }`}
                   >
-                    {/* Purposeful Custom Corridor Avionics Banner */}
-                    <div className="relative h-12 w-full bg-gradient-to-r from-cockpit-elevated via-cockpit-bay to-cockpit border-b border-cockpit-bezel/80 px-4 flex items-center justify-between overflow-hidden">
+                    <div className="relative h-12 w-full bg-cockpit-elevated border-b border-cockpit-bezel/80 px-4 flex items-center justify-between overflow-hidden">
                       <svg
                         aria-hidden="true"
                         viewBox="0 0 400 48"
@@ -787,15 +790,15 @@ export default function HomePage() {
                         <path
                           d="M 10 42 Q 200 -8 390 42"
                           fill="none"
-                          stroke="#19C370"
+                          stroke="#10A35B"
                           strokeWidth="1.2"
                           strokeDasharray="4 4"
                         />
-                        <circle cx="10" cy="42" r="2.5" fill="#19C370" />
+                        <circle cx="10" cy="42" r="2.5" fill="#10A35B" />
                         <circle cx="390" cy="42" r="2.5" fill="#F59E0B" />
                       </svg>
                       <span className="relative font-mono text-[11px] uppercase tracking-wider text-signal-amber font-semibold">
-                        AI-ESTIMATED CORRIDOR · NO STATIC PHOTO REQUIRED
+                        {t.estimateChip} · {customProfile.currency_code}
                       </span>
                       <span className="relative font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-cockpit/90 border border-cockpit-bezel text-signal-green-bright">
                         LOS ✈ {customProfile.airport_code}
@@ -808,7 +811,7 @@ export default function HomePage() {
                           {customProfile.flag_emoji}
                         </span>
                         <div>
-                          <span className="font-display font-bold text-base text-white block">
+                          <span className="font-display font-bold text-base text-telemetry-bright block">
                             {customProfile.city_name}, {customProfile.country}
                           </span>
                           <p className="text-xs text-telemetry-muted mt-0.5">
@@ -818,11 +821,13 @@ export default function HomePage() {
                       </div>
                       <div className="text-right font-mono text-xs">
                         <p className="font-bold text-signal-green-bright">
-                          1 {customProfile.currency_code} = ₦
-                          {customProfile.fx_rate.toLocaleString()}
+                          {t.fxBenchmarkValue(
+                            customProfile.currency_code,
+                            `₦${customProfile.fx_rate.toLocaleString()}`
+                          )}
                         </p>
                         <p className="text-telemetry-muted mt-0.5">
-                          Burn:{" "}
+                          {t.localMonthLabel}:{" "}
                           {formatCurrency(
                             customProfile.monthly_burn_local,
                             customProfile.currency_symbol,
@@ -832,18 +837,15 @@ export default function HomePage() {
                               destinationId: customProfile.id,
                             }
                           )}
-                          /mo
+                          {t.perMonthShort}
                         </p>
                       </div>
                     </div>
                   </button>
                 )}
 
-              {/* 8 Curated Corridor Tiles with Recognizable Dusk Cityscapes */}
+              {/* 8 Curated Corridor Tiles */}
               <div className="space-y-2 pt-1">
-                <div className="flex items-center justify-between text-xs text-telemetry-muted">
-                  <span>Pre-indexed Japa corridors (Curated Benchmarks):</span>
-                </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   {featuredCities.map((city) => {
                     const selected =
@@ -866,17 +868,17 @@ export default function HomePage() {
                             : "bg-cockpit hover:bg-cockpit-elevated border-cockpit-bezel hover:border-telemetry-dim"
                         }`}
                       >
-                        {/* City Landmark Photo Strip */}
-                        <div className="relative h-24 w-full bg-cockpit-elevated overflow-hidden">
+                        {/* City Landmark Photo Strip (fixed dark gradient scrim behind badge) */}
+                        <div className="relative h-24 w-full bg-[#0B0F17] overflow-hidden">
                           <SafeImage
                             src={cityImg}
-                            alt={`${city.city_name}, ${city.country} dusk skyline`}
+                            alt={`${city.city_name}, ${city.country}`}
                             sizes="(max-width: 640px) 50vw, 200px"
                             className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
                           />
                           <div
                             aria-hidden="true"
-                            className="absolute inset-0 bg-gradient-to-t from-cockpit via-cockpit/35 to-cockpit/15"
+                            className="absolute inset-0 bg-gradient-to-t from-[#0B0F17]/85 via-[#0B0F17]/25 to-[#0B0F17]/15"
                           />
                           <div className="absolute top-2 inset-x-2 flex items-center justify-between">
                             <span className="text-base drop-shadow">
@@ -885,8 +887,8 @@ export default function HomePage() {
                             <span
                               className={`font-mono text-[10px] font-bold px-1.5 py-0.5 rounded backdrop-blur-sm ${
                                 selected
-                                  ? "bg-signal-green text-cockpit"
-                                  : "bg-cockpit/80 text-telemetry-bright border border-white/15"
+                                  ? "bg-signal-naija text-white"
+                                  : "bg-[#0B0F17]/85 text-white border border-white/20"
                               }`}
                             >
                               {city.airport_code}
@@ -894,9 +896,9 @@ export default function HomePage() {
                           </div>
                         </div>
 
-                        {/* Solid High-Contrast Financial Footer */}
+                        {/* Solid High-Contrast Footer */}
                         <div className="p-2.5">
-                          <p className="font-display font-bold text-sm text-white truncate">
+                          <p className="font-display font-bold text-sm text-telemetry-bright truncate">
                             {city.city_name}
                           </p>
                           <p className="text-[11px] text-telemetry-muted truncate">
@@ -917,7 +919,7 @@ export default function HomePage() {
                                   includeDecimals: false,
                                 }
                               )}
-                              /m
+                              {t.moSuffix}
                             </span>
                           </div>
                         </div>
@@ -928,17 +930,17 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* 02. Pre-Departure Naira Fuel */}
+            {/* 02. Pre-Departure Naira Savings */}
             <div className="p-5 sm:p-7 space-y-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <label
                   htmlFor="naira-capital-input"
-                  className="font-display text-lg font-bold text-white flex items-center gap-2"
+                  className="font-display text-lg font-bold text-telemetry-bright flex items-center gap-2"
                 >
                   <span className="font-mono text-xs px-2 py-0.5 rounded bg-cockpit border border-cockpit-bezel text-signal-green-bright">
                     02
                   </span>
-                  Pre-Departure Naira Savings
+                  {t.capitalSectionTitle}
                 </label>
                 <span className="font-mono text-2xl font-bold text-signal-green-bright tabular-nums">
                   {Number.isFinite(startingNaira)
@@ -950,7 +952,7 @@ export default function HomePage() {
               <input
                 id="naira-capital-slider"
                 type="range"
-                aria-label="Starting Naira savings slider"
+                aria-label={t.capitalInputAria}
                 min={5_000_000}
                 max={60_000_000}
                 step={500_000}
@@ -973,7 +975,7 @@ export default function HomePage() {
                         onClick={() => setStartingNaira(stack.value)}
                         className={`px-3 py-2 rounded-lg font-mono text-xs font-bold border transition ${
                           active
-                            ? "bg-signal-green text-cockpit border-signal-green-bright"
+                            ? "bg-signal-naija text-white border-signal-green-bright"
                             : "bg-cockpit hover:bg-cockpit-elevated text-telemetry-secondary border-cockpit-bezel"
                         }`}
                       >
@@ -990,6 +992,7 @@ export default function HomePage() {
                   <input
                     id="naira-capital-input"
                     type="number"
+                    aria-label={t.capitalInputAria}
                     min={500_000}
                     max={500_000_000}
                     step="any"
@@ -1000,7 +1003,7 @@ export default function HomePage() {
                         e.target.value === "" ? 0 : Number(e.target.value);
                       setStartingNaira(Math.max(0, val));
                     }}
-                    className={`w-full bg-cockpit border rounded-xl pl-8 pr-3 py-2.5 font-mono text-sm font-bold text-white tabular-nums outline-none transition ${
+                    className={`w-full bg-cockpit border rounded-xl pl-8 pr-3 py-2.5 font-mono text-sm font-bold text-telemetry-bright tabular-nums outline-none transition ${
                       nairaValidationError
                         ? "border-signal-red focus:border-signal-red"
                         : "border-cockpit-bezel focus:border-signal-green"
@@ -1009,23 +1012,18 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Inline Validation & High-Capital Feedback */}
-              {nairaValidationError ? (
+              {nairaValidationError && (
                 <p
                   role="alert"
-                  className="text-xs font-medium text-red-300 bg-signal-red-tint border border-signal-red-border rounded-lg px-3 py-2 flex items-center gap-2"
+                  className="text-xs font-medium text-signal-red-text bg-signal-red-tint border border-signal-red-border rounded-lg px-3 py-2 flex items-center gap-2"
                 >
                   <AlertCircle className="w-4 h-4 text-signal-red shrink-0" />
                   <span>{nairaValidationError}</span>
                 </p>
-              ) : startingNaira > 60_000_000 ? (
-                <p className="text-xs font-mono text-signal-amber">
-                  Custom high-capital bankroll active ({formatNaira(startingNaira, false)} · slider range ends at ₦60M).
-                </p>
-              ) : null}
+              )}
             </div>
 
-            {/* 03. Relocation Visa Pathway */}
+            {/* 03. Relocation Pathway */}
             <div
               role="group"
               aria-labelledby="pathway-group-heading"
@@ -1033,37 +1031,23 @@ export default function HomePage() {
             >
               <h3
                 id="pathway-group-heading"
-                className="font-display text-lg font-bold text-white flex items-center gap-2"
+                className="font-display text-lg font-bold text-telemetry-bright flex items-center gap-2"
               >
                 <span className="font-mono text-xs px-2 py-0.5 rounded bg-cockpit border border-cockpit-bezel text-signal-green-bright">
                   03
                 </span>
-                Visa Clearance Pathway
+                {t.pathwaySectionTitle}
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {[
-                  {
-                    id: "student" as PathwayType,
-                    title: "Study Visa",
-                    desc: "Strict term-time work-hour cap + campus pressure",
-                    icon: GraduationCap,
-                  },
-                  {
-                    id: "job_hunter" as PathwayType,
-                    title: "Job Hunter",
-                    desc: "Survival gigs until landing a full-time role",
-                    icon: Compass,
-                  },
-                  {
-                    id: "relocating_with_job" as PathwayType,
-                    title: "Sponsored Job",
-                    desc: "Salaried, heavy onboarding tax & remittance pressure",
-                    icon: Briefcase,
-                  },
+                  { id: "student" as PathwayType, icon: GraduationCap },
+                  { id: "job_hunter" as PathwayType, icon: Compass },
+                  { id: "relocating_with_job" as PathwayType, icon: Briefcase },
                 ].map((item) => {
                   const Icon = item.icon;
                   const active = pathway === item.id;
+                  const pText = t.pathways[item.id];
                   return (
                     <button
                       key={item.id}
@@ -1079,17 +1063,17 @@ export default function HomePage() {
                       <div
                         className={`w-8 h-8 rounded-lg flex items-center justify-center mb-2.5 ${
                           active
-                            ? "bg-signal-green text-cockpit"
+                            ? "bg-signal-naija text-white"
                             : "bg-cockpit-elevated text-telemetry-muted"
                         }`}
                       >
                         <Icon className="w-4 h-4" />
                       </div>
-                      <p className="font-display font-bold text-sm sm:text-base text-white">
-                        {item.title}
+                      <p className="font-display font-bold text-sm sm:text-base text-telemetry-bright">
+                        {pText.label}
                       </p>
                       <p className="text-xs text-telemetry-muted mt-1 leading-relaxed">
-                        {item.desc}
+                        {pText.desc}
                       </p>
                     </button>
                   );
@@ -1098,58 +1082,58 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Right 5 Cols: Physical Ivory Boarding Pass & Pre-Flight Fuel Manifest */}
+          {/* Right 5 Cols: Physical Ivory Boarding Pass & Pre-Flight Manifest */}
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-3">
             <div className="bg-ticket text-ticket-ink rounded-2xl overflow-hidden shadow-ticket border border-ticket-rule">
               {/* Dark Avionics Crown */}
               <div className="bg-ticket-ink text-white px-6 py-5">
-                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-telemetry-muted mb-3">
-                  <span>BOARDING &amp; RUNWAY MANIFEST</span>
-                  <span className="text-signal-green-bright">
+                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-slate-400 mb-3">
+                  <span>{t.manifestHeaderTag}</span>
+                  <span style={{ color: "#19C370" }}>
                     {isUnprofiledCustom
-                      ? "UNPROFILED CORRIDOR"
+                      ? t.estimateChip
                       : activeProfile?.is_custom
-                      ? "AI-ESTIMATED"
-                      : "BENCHMARK"}
+                      ? t.estimateChip
+                      : t.manifestSubheader}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="font-display text-3xl font-bold leading-none tracking-tight">
+                    <p className="font-display text-3xl font-bold leading-none tracking-tight text-white">
                       LOS
                     </p>
-                    <p className="font-mono text-xs text-telemetry-muted mt-1">
-                      Lagos, Nigeria
+                    <p className="font-mono text-xs text-slate-400 mt-1">
+                      Lagos, NG
                     </p>
                   </div>
 
                   <div className="flex-1 flex items-center justify-center gap-2 px-2">
-                    <div className="h-px flex-1 bg-cockpit-bezel" />
-                    <Plane className="w-4 h-4 text-signal-green-bright shrink-0" />
-                    <div className="h-px flex-1 bg-cockpit-bezel" />
+                    <div className="h-px flex-1 bg-slate-700" />
+                    <Plane className="w-4 h-4 text-[#19C370] shrink-0" />
+                    <div className="h-px flex-1 bg-slate-700" />
                   </div>
 
                   <div className="text-right">
-                    <p className="font-display text-3xl font-bold leading-none tracking-tight text-signal-green-bright">
+                    <p className="font-display text-3xl font-bold leading-none tracking-tight text-[#19C370]">
                       {isUnprofiledCustom
-                        ? "CUSTOM"
+                        ? "---"
                         : activeProfile
                         ? activeProfile.airport_code
                         : "---"}
                     </p>
-                    <p className="font-mono text-xs text-telemetry-secondary mt-1 truncate max-w-[150px]">
+                    <p className="font-mono text-xs text-slate-300 mt-1 truncate max-w-[150px]">
                       {isUnprofiledCustom
                         ? typedCustom
                         : activeProfile
                         ? `${activeProfile.flag_emoji} ${activeProfile.city_name}`
-                        : "Select destination"}
+                        : "..."}
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Die-Cut Ticket Perforation with Cockpit Notches */}
+              {/* Die-Cut Ticket Perforation with Theme-Matching Notches */}
               <div className="relative flex items-center bg-ticket">
                 <div className="w-5 h-5 rounded-full bg-cockpit -ml-2.5 border-r border-ticket-rule" />
                 <div className="flex-1 border-b-2 border-dashed border-ticket-rule mx-2" />
@@ -1164,12 +1148,10 @@ export default function HomePage() {
                       <Radar className="w-5 h-5 text-signal-naija shrink-0 mt-0.5" />
                       <div>
                         <p className="font-display font-bold text-base text-ticket-ink">
-                          Custom Destination: &ldquo;{typedCustom}&rdquo;
+                          {typedCustom}
                         </p>
                         <p className="text-xs text-ticket-muted mt-1 leading-relaxed">
-                          Preview exact local exchange rates and Day-1 rent
-                          deposit costs first, or launch directly to profile on
-                          takeoff.
+                          {t.visaFallbackNote}
                         </p>
                       </div>
                     </div>
@@ -1182,12 +1164,12 @@ export default function HomePage() {
                       {isResolvingCustom ? (
                         <>
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                          Calculating {typedCustom} FX &amp; Deposits...
+                          {t.resolvingButton}
                         </>
                       ) : (
                         <>
-                          <Radar className="w-3.5 h-3.5 text-signal-green-bright" />
-                          Preview FX &amp; Day-1 Costs Now
+                          <Radar className="w-3.5 h-3.5 text-[#19C370]" />
+                          {t.resolveButton}
                         </>
                       )}
                     </button>
@@ -1200,7 +1182,7 @@ export default function HomePage() {
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-mono font-bold">
                         <span className="uppercase tracking-wider text-ticket-muted">
-                          Day-1 Landing Burn
+                          {t.day1FlightDeposit}
                         </span>
                         <span
                           className={
@@ -1209,13 +1191,13 @@ export default function HomePage() {
                               : "text-signal-naija"
                           }
                         >
-                          {upfrontBitePercent}% of Naira Bankroll
+                          {upfrontBitePercent}%
                         </span>
                       </div>
 
                       <div
                         role="progressbar"
-                        aria-label="Percentage of starting savings consumed on Day 1"
+                        aria-label={t.day1FlightDeposit}
                         aria-valuenow={upfrontBitePercent}
                         aria-valuemin={0}
                         aria-valuemax={100}
@@ -1233,7 +1215,7 @@ export default function HomePage() {
 
                       <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 font-mono text-[11px] font-semibold">
                         <span className="text-red-700">
-                          ■ Day-1 Costs (-
+                          ■ -
                           {formatCurrency(
                             activeProfile.upfront_cost_local,
                             activeProfile.currency_symbol,
@@ -1243,10 +1225,9 @@ export default function HomePage() {
                               destinationId: activeProfile.id,
                             }
                           )}
-                          )
                         </span>
                         <span className="text-signal-naija">
-                          ■ Survival Cash (
+                          ■{" "}
                           {formatCurrency(
                             Math.max(0, previewOpeningBalance),
                             activeProfile.currency_symbol,
@@ -1256,7 +1237,6 @@ export default function HomePage() {
                               destinationId: activeProfile.id,
                             }
                           )}
-                          )
                         </span>
                       </div>
                     </div>
@@ -1265,9 +1245,9 @@ export default function HomePage() {
                     <div className="bg-ticket-surface border border-ticket-rule rounded-xl p-4 space-y-2 text-xs sm:text-sm">
                       <div className="flex justify-between items-baseline pb-2 border-b border-ticket-well">
                         <span className="text-ticket-muted font-medium">
-                          Naira Capital (@ ₦
-                          {activeProfile.fx_rate.toLocaleString()}/
-                          {activeProfile.currency_code})
+                          {t.convertedLocalLabel(activeProfile.currency_code)} (1{" "}
+                          {activeProfile.currency_code} = ₦
+                          {activeProfile.fx_rate.toLocaleString()})
                         </span>
                         <div className="text-right font-mono tabular-nums">
                           <span className="font-bold text-ticket-ink">
@@ -1313,10 +1293,10 @@ export default function HomePage() {
                       <div className="pt-2.5 border-t-2 border-ticket-ink/15 flex items-baseline justify-between">
                         <div>
                           <span className="font-display font-bold text-sm sm:text-base text-ticket-ink block">
-                            Month 01 Opening Runway
+                            {t.landingLiquidBalanceLabel}
                           </span>
                           <span className="font-mono text-[11px] text-ticket-muted">
-                            Naira eq:{" "}
+                            ≈{" "}
                             {formatNaira(
                               previewOpeningBalance * activeProfile.fx_rate,
                               false
@@ -1347,28 +1327,31 @@ export default function HomePage() {
                     <div className="bg-ticket-well/70 border border-ticket-rule rounded-xl px-4 py-3 flex items-center justify-between text-xs">
                       <div>
                         <span className="font-semibold text-ticket-ink block">
-                          Monthly Baseline Flow
+                          {t.estMonthlyCashflowTitle}
                         </span>
                         <span className="font-mono text-[11px] text-ticket-muted">
-                          In +
-                          {formatCurrency(
-                            estMonthlyIncome,
-                            activeProfile.currency_symbol,
-                            false,
-                            {
-                              currencyCode: activeProfile.currency_code,
-                              destinationId: activeProfile.id,
-                            }
+                          {t.incomeMonthlyLine(
+                            formatCurrency(
+                              estMonthlyIncome,
+                              activeProfile.currency_symbol,
+                              false,
+                              {
+                                currencyCode: activeProfile.currency_code,
+                                destinationId: activeProfile.id,
+                              }
+                            )
                           )}{" "}
-                          vs. Burn -
-                          {formatCurrency(
-                            activeProfile.monthly_burn_local,
-                            activeProfile.currency_symbol,
-                            false,
-                            {
-                              currencyCode: activeProfile.currency_code,
-                              destinationId: activeProfile.id,
-                            }
+                          ·{" "}
+                          {t.burnMonthlyLine(
+                            formatCurrency(
+                              activeProfile.monthly_burn_local,
+                              activeProfile.currency_symbol,
+                              false,
+                              {
+                                currencyCode: activeProfile.currency_code,
+                                destinationId: activeProfile.id,
+                              }
+                            )
                           )}
                         </span>
                       </div>
@@ -1389,7 +1372,7 @@ export default function HomePage() {
                             destinationId: activeProfile.id,
                           }
                         )}
-                        /mo
+                        {t.moSuffix}
                       </span>
                     </div>
 
@@ -1397,18 +1380,19 @@ export default function HomePage() {
                       <div className="bg-red-50 border border-red-300 text-red-800 rounded-xl px-3.5 py-2.5 text-xs font-semibold flex items-start gap-2">
                         <ShieldAlert className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
                         <span>
-                          {formatNaira(startingNaira)} does not cover Day-1
-                          flight and rent deposit in {activeProfile.city_name}.
-                          Increase Naira capital or launch to inspect the
-                          arrival wipeout debrief.
+                          {t.landingShortfallWarning(
+                            formatNaira(
+                              Math.abs(previewOpeningBalance) *
+                                activeProfile.fx_rate
+                            )
+                          )}
                         </span>
                       </div>
                     )}
                   </>
                 ) : (
                   <div className="py-6 text-center text-xs text-ticket-muted">
-                    Enter valid Naira savings above to compute pre-flight
-                    runway.
+                    {t.capitalErrorRequired}
                   </div>
                 )}
 
@@ -1422,12 +1406,14 @@ export default function HomePage() {
                   {isStarting ? (
                     <>
                       <Loader2 className="w-5 h-5 animate-spin" />
-                      Initiating Month 01 Telemetry...
+                      {t.launchingButton(
+                        activeProfile?.city_name || typedCustom || "..."
+                      )}
                     </>
                   ) : (
                     <>
                       <PlaneTakeoff className="w-5 h-5" />
-                      Commit Flight Plan · Launch Month 01
+                      {t.launchButton}
                     </>
                   )}
                 </button>
@@ -1437,17 +1423,13 @@ export default function HomePage() {
             {/* Data Provenance Disclaimer */}
             <p className="text-[11px] text-telemetry-dim flex items-start gap-1.5 px-1 leading-relaxed">
               <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-telemetry-muted" />
-              <span>
-                Figures represent benchmark immigrant budget estimates and
-                illustrative AI stress scenarios—not official financial or
-                immigration legal advice.
-              </span>
+              <span>{t.footerDisclaimer}</span>
             </p>
           </div>
         </section>
       </main>
 
-      {/* Deliberate Mobile Sticky Pre-Flight Dock (< lg screens) */}
+      {/* Mobile Sticky Pre-Flight Dock (< lg) */}
       <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-cockpit-bay/95 backdrop-blur-md border-t border-cockpit-bezel px-4 py-3">
         <div className="max-w-xl mx-auto flex items-center justify-between gap-3">
           <div className="min-w-0">
@@ -1459,9 +1441,9 @@ export default function HomePage() {
                 ? `${activeProfile.airport_code} (${activeProfile.city_name})`
                 : "---"}
             </p>
-            <p className="font-mono text-sm font-bold text-white truncate tabular-nums">
+            <p className="font-mono text-sm font-bold text-telemetry-bright truncate tabular-nums">
               {activeProfile && previewOpeningBalance !== null
-                ? `M1 Runway: ${formatCurrency(
+                ? `${t.landingStepShort}: ${formatCurrency(
                     previewOpeningBalance,
                     activeProfile.currency_symbol,
                     false,
@@ -1483,11 +1465,11 @@ export default function HomePage() {
             {isStarting ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                Starting...
+                {t.resolvingButton}
               </>
             ) : (
               <>
-                Launch <ArrowRight className="w-4 h-4" />
+                {t.launchButton} <ArrowRight className="w-4 h-4" />
               </>
             )}
           </button>

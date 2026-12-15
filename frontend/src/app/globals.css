@@ -2,21 +2,87 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+:root,
+html.dark {
   color-scheme: dark;
+  --cockpit-bg: 11 15 23;
+  --cockpit-bay: 17 24 38;
+  --cockpit-elevated: 23 32 50;
+  --cockpit-hover: 29 40 62;
+  --cockpit-bezel: 37 49 71;
+  --cockpit-subtle: 28 37 54;
+  --telemetry-bright: 241 245 249;
+  --telemetry-secondary: 203 213 225;
+  --telemetry-muted: 139 151 173;
+  --telemetry-dim: 93 107 130;
+  --signal-green: 16 163 91;
+  --signal-green-bright: 25 195 112;
+  --signal-green-tint: 12 41 29;
+  --signal-green-border: 23 89 59;
+  --signal-amber: 245 158 11;
+  --signal-amber-text: 252 211 77;
+  --signal-amber-tint: 43 31 9;
+  --signal-amber-border: 110 74 14;
+  --signal-orange: 249 115 22;
+  --signal-orange-text: 253 186 116;
+  --signal-orange-tint: 67 20 7;
+  --signal-orange-border: 154 52 18;
+  --signal-red: 239 68 68;
+  --signal-red-text: 252 165 165;
+  --signal-red-tint: 44 18 22;
+  --signal-red-border: 115 35 42;
+  --shadow-bay: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 12px 28px -8px rgba(0, 0, 0, 0.5);
+  --shadow-dispatch: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset, 0 20px 40px -15px rgba(0, 0, 0, 0.65);
+  --body-bg-grad: linear-gradient(180deg, rgba(17, 24, 38, 0.65) 0%, rgba(11, 15, 23, 1) 360px);
+  --body-dot-color: rgba(37, 49, 71, 0.35);
+}
+
+html.light {
+  color-scheme: light;
+  --cockpit-bg: 243 246 250;
+  --cockpit-bay: 255 255 255;
+  --cockpit-elevated: 238 242 247;
+  --cockpit-hover: 226 232 240;
+  --cockpit-bezel: 203 213 225;
+  --cockpit-subtle: 226 232 240;
+  --telemetry-bright: 15 23 42;
+  --telemetry-secondary: 51 65 85;
+  --telemetry-muted: 71 85 105;
+  --telemetry-dim: 100 116 139;
+  --signal-green: 5 122 69;
+  --signal-green-bright: 4 108 60;
+  --signal-green-tint: 236 253 245;
+  --signal-green-border: 167 243 208;
+  --signal-amber: 180 83 9;
+  --signal-amber-text: 146 64 14;
+  --signal-amber-tint: 255 251 235;
+  --signal-amber-border: 252 211 77;
+  --signal-orange: 194 65 12;
+  --signal-orange-text: 154 52 18;
+  --signal-orange-tint: 255 247 237;
+  --signal-orange-border: 253 186 116;
+  --signal-red: 185 28 28;
+  --signal-red-text: 185 28 28;
+  --signal-red-tint: 254 242 242;
+  --signal-red-border: 252 165 165;
+  --shadow-bay: 0 1px 0 0 rgba(255, 255, 255, 0.9) inset, 0 10px 26px -8px rgba(15, 23, 42, 0.08);
+  --shadow-dispatch: 0 1px 0 0 rgba(255, 255, 255, 0.95) inset, 0 14px 32px -10px rgba(15, 23, 42, 0.09);
+  --body-bg-grad: linear-gradient(180deg, rgba(226, 232, 240, 0.55) 0%, rgba(243, 246, 250, 1) 340px);
+  --body-dot-color: rgba(148, 163, 184, 0.35);
 }
 
 body {
-  background-color: #0B0F17;
-  color: #F1F5F9;
+  background-color: rgb(var(--cockpit-bg));
+  color: rgb(var(--telemetry-bright));
   font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   min-height: 100vh;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   background-image:
-    linear-gradient(180deg, rgba(17, 24, 38, 0.65) 0%, rgba(11, 15, 23, 1) 360px),
-    radial-gradient(rgba(37, 49, 71, 0.35) 1px, transparent 1px);
+    var(--body-bg-grad),
+    radial-gradient(var(--body-dot-color) 1px, transparent 1px);
   background-size: 100% 100%, 28px 28px;
+  transition: background-color 0.2s ease, color 0.15s ease;
 }
 
 .tabular-nums {
@@ -28,8 +94,8 @@ input[type="range"].telemetry-slider {
   -webkit-appearance: none;
   appearance: none;
   height: 8px;
-  background: #1C2536;
-  border: 1px solid #253147;
+  background: rgb(var(--cockpit-subtle));
+  border: 1px solid rgb(var(--cockpit-bezel));
   border-radius: 999px;
   outline: none;
 }
@@ -40,43 +106,43 @@ input[type="range"].telemetry-slider::-webkit-slider-thumb {
   width: 22px;
   height: 22px;
   border-radius: 6px;
-  background: #10A35B;
-  border: 2px solid #F1F5F9;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  background: rgb(var(--signal-green));
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   cursor: pointer;
   transition: transform 0.12s ease, background-color 0.12s ease;
 }
 
 input[type="range"].telemetry-slider::-webkit-slider-thumb:hover {
   transform: scale(1.08);
-  background: #19C370;
+  background: rgb(var(--signal-green-bright));
 }
 
 input[type="range"].telemetry-slider::-moz-range-thumb {
   width: 22px;
   height: 22px;
   border-radius: 6px;
-  background: #10A35B;
-  border: 2px solid #F1F5F9;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  background: rgb(var(--signal-green));
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   cursor: pointer;
 }
 
-/* Machined Dark Scrollbar */
+/* Theme-Aware Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B0F17;
+  background: rgb(var(--cockpit-bg));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #253147;
+  background: rgb(var(--cockpit-bezel));
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #10A35B;
+  background: rgb(var(--signal-green));
 }
