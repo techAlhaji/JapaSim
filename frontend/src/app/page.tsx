@@ -430,7 +430,12 @@ export default function HomePage() {
               <p className="font-bold text-telemetry-bright mt-1">
                 {formatCurrency(
                   simState.balance_local,
-                  simState.currency_symbol
+                  simState.currency_symbol,
+                  false,
+                  {
+                    currencyCode: simState.currency_code,
+                    destinationId: simState.city_id,
+                  }
                 )}
               </p>
             </div>
@@ -820,7 +825,12 @@ export default function HomePage() {
                           Burn:{" "}
                           {formatCurrency(
                             customProfile.monthly_burn_local,
-                            customProfile.currency_symbol
+                            customProfile.currency_symbol,
+                            false,
+                            {
+                              currencyCode: customProfile.currency_code,
+                              destinationId: customProfile.id,
+                            }
                           )}
                           /mo
                         </p>
@@ -899,7 +909,13 @@ export default function HomePage() {
                             <span className="text-telemetry-muted">
                               {formatCurrency(
                                 city.monthly_burn_local,
-                                city.currency_symbol
+                                city.currency_symbol,
+                                false,
+                                {
+                                  currencyCode: city.currency_code,
+                                  destinationId: city.id,
+                                  includeDecimals: false,
+                                }
                               )}
                               /m
                             </span>
@@ -1220,7 +1236,12 @@ export default function HomePage() {
                           ■ Day-1 Costs (-
                           {formatCurrency(
                             activeProfile.upfront_cost_local,
-                            activeProfile.currency_symbol
+                            activeProfile.currency_symbol,
+                            false,
+                            {
+                              currencyCode: activeProfile.currency_code,
+                              destinationId: activeProfile.id,
+                            }
                           )}
                           )
                         </span>
@@ -1228,7 +1249,12 @@ export default function HomePage() {
                           ■ Survival Cash (
                           {formatCurrency(
                             Math.max(0, previewOpeningBalance),
-                            activeProfile.currency_symbol
+                            activeProfile.currency_symbol,
+                            false,
+                            {
+                              currencyCode: activeProfile.currency_code,
+                              destinationId: activeProfile.id,
+                            }
                           )}
                           )
                         </span>
@@ -1247,7 +1273,12 @@ export default function HomePage() {
                           <span className="font-bold text-ticket-ink">
                             {formatCurrency(
                               previewConverted,
-                              activeProfile.currency_symbol
+                              activeProfile.currency_symbol,
+                              false,
+                              {
+                                currencyCode: activeProfile.currency_code,
+                                destinationId: activeProfile.id,
+                              }
                             )}
                           </span>
                           <span className="block text-[11px] text-ticket-muted">
@@ -1267,7 +1298,12 @@ export default function HomePage() {
                               -
                               {formatCurrency(
                                 cost,
-                                activeProfile.currency_symbol
+                                activeProfile.currency_symbol,
+                                false,
+                                {
+                                  currencyCode: activeProfile.currency_code,
+                                  destinationId: activeProfile.id,
+                                }
                               )}
                             </span>
                           </div>
@@ -1296,7 +1332,12 @@ export default function HomePage() {
                         >
                           {formatCurrency(
                             previewOpeningBalance,
-                            activeProfile.currency_symbol
+                            activeProfile.currency_symbol,
+                            false,
+                            {
+                              currencyCode: activeProfile.currency_code,
+                              destinationId: activeProfile.id,
+                            }
                           )}
                         </span>
                       </div>
@@ -1312,12 +1353,22 @@ export default function HomePage() {
                           In +
                           {formatCurrency(
                             estMonthlyIncome,
-                            activeProfile.currency_symbol
+                            activeProfile.currency_symbol,
+                            false,
+                            {
+                              currencyCode: activeProfile.currency_code,
+                              destinationId: activeProfile.id,
+                            }
                           )}{" "}
                           vs. Burn -
                           {formatCurrency(
                             activeProfile.monthly_burn_local,
-                            activeProfile.currency_symbol
+                            activeProfile.currency_symbol,
+                            false,
+                            {
+                              currencyCode: activeProfile.currency_code,
+                              destinationId: activeProfile.id,
+                            }
                           )}
                         </span>
                       </div>
@@ -1331,7 +1382,12 @@ export default function HomePage() {
                         {estNetMonthly >= 0 ? "+" : ""}
                         {formatCurrency(
                           estNetMonthly,
-                          activeProfile.currency_symbol
+                          activeProfile.currency_symbol,
+                          false,
+                          {
+                            currencyCode: activeProfile.currency_code,
+                            destinationId: activeProfile.id,
+                          }
                         )}
                         /mo
                       </span>
@@ -1407,7 +1463,12 @@ export default function HomePage() {
               {activeProfile && previewOpeningBalance !== null
                 ? `M1 Runway: ${formatCurrency(
                     previewOpeningBalance,
-                    activeProfile.currency_symbol
+                    activeProfile.currency_symbol,
+                    false,
+                    {
+                      currencyCode: activeProfile.currency_code,
+                      destinationId: activeProfile.id,
+                    }
                   )}`
                 : formatNaira(startingNaira)}
             </p>

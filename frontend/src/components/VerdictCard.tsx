@@ -42,6 +42,12 @@ export default function VerdictCard({
   const isVictory = verdict.status === "survived";
   const isBurnout = verdict.status === "game_over_burnout";
   const bufferMet = verdict.recommended_extra_naira_buffer <= 0;
+  const currencyOpts = {
+    currencyCode: state.currency_code,
+    destinationId: state.city_id,
+  };
+  const fmtLocal = (val: number) =>
+    formatCurrency(val, state.currency_symbol, false, currencyOpts);
 
   const handleDownloadPng = async () => {
     if (!exportFrameRef.current || isDownloading) return;
@@ -82,9 +88,8 @@ export default function VerdictCard({
       state.airport_code
     } (${PATHWAY_NAMES[state.pathway]})\nDeparture Naira: ${formatNaira(
       state.starting_naira
-    )}\nClosing Balance: ${formatCurrency(
-      verdict.final_balance_local,
-      state.currency_symbol
+    )}\nClosing Balance: ${fmtLocal(
+      verdict.final_balance_local
     )} (${formatNaira(verdict.final_balance_naira)})\nLargest Drain: ${
       verdict.biggest_money_drain_label
     }\n${bufferLine}\n\nTested my 12-month relocation runway on JapaSim!`;
@@ -136,7 +141,7 @@ export default function VerdictCard({
                 </h2>
                 <p className="font-mono text-xs text-telemetry-muted mt-0.5">
                   Departure Capital: {formatNaira(state.starting_naira, false)}{" "}
-                  ({formatCurrency(state.starting_local, state.currency_symbol)})
+                  ({fmtLocal(state.starting_local)})
                 </p>
               </div>
 
@@ -271,10 +276,7 @@ export default function VerdictCard({
                         : "text-red-700"
                     }`}
                   >
-                    {formatCurrency(
-                      verdict.final_balance_local,
-                      state.currency_symbol
-                    )}
+                    {fmtLocal(verdict.final_balance_local)}
                   </p>
                   <p className="font-mono text-xs text-ticket-muted mt-0.5 tabular-nums">
                     ≈ {formatNaira(verdict.final_balance_naira)}
@@ -303,11 +305,7 @@ export default function VerdictCard({
                     {verdict.biggest_money_drain_label}
                   </p>
                   <p className="font-mono text-xs font-bold text-red-700 mt-0.5 tabular-nums">
-                    -
-                    {formatCurrency(
-                      verdict.biggest_money_drain_local,
-                      state.currency_symbol
-                    )}{" "}
+                    -{fmtLocal(verdict.biggest_money_drain_local)}{" "}
                     ({formatNaira(verdict.biggest_money_drain_naira)})
                   </p>
                 </div>

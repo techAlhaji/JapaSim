@@ -119,9 +119,40 @@ export default function SimulationDashboard({
     return () => window.removeEventListener("keydown", onKeyDown);
   });
 
-  const netMonthly = state.monthly_income_local - state.monthly_burn_local;
+  const currencyOpts = {
+    currencyCode: state.currency_code,
+    destinationId: state.city_id,
+  };
+  const fmtLocal = (val: number, compact = false) =>
+    formatCurrency(val, state.currency_symbol, compact, currencyOpts);
+
+  const activeRecsForMonth = (state.active_recurring_effects ?? []).filter(
+    (e) =>
+      e.active &&
+      e.start_month <= state.month &&
+      (e.end_month == null || state.month <= e.end_month)
+  );
+  const activeRecIncome = activeRecsForMonth.reduce(
+    (sum, e) => (e.effect_type === "recurring_income" ? sum + e.amount_local : sum),
+    0
+  );
+  const activeRecExpenseDelta = activeRecsForMonth.reduce((sum, e) => {
+    if (e.effect_type === "recurring_expense") return sum + e.amount_local;
+    if (e.effect_type === "recurring_expense_reduction") return sum - e.amount_local;
+    return sum;
+  }, 0);
+
+  const effectiveMonthlyIncome = Math.max(
+    0,
+    state.monthly_income_local + activeRecIncome
+  );
+  const effectiveMonthlyBurn = Math.max(
+    0,
+    state.monthly_burn_local + activeRecExpenseDelta
+  );
+  const netMonthly = effectiveMonthlyIncome - effectiveMonthlyBurn;
   const runwayRatio =
-    state.balance_local / Math.max(1, state.monthly_burn_local);
+    state.balance_local / Math.max(1, effectiveMonthlyBurn || state.monthly_burn_local);
 
   const balanceColor =
     runwayRatio <= 1.0
@@ -222,7 +253,7 @@ export default function SimulationDashboard({
               RUNWAY CASH
             </span>
             <span className={`text-sm font-bold tabular-nums ${balanceColor}`}>
-              {formatCurrency(state.balance_local, state.currency_symbol)}
+              {fmtLocal(state.balance_local)}
             </span>
             <span className="text-[10px] text-telemetry-muted block tabular-nums">
               {formatNaira(state.balance_naira)}
@@ -241,7 +272,7 @@ export default function SimulationDashboard({
               }`}
             >
               {netMonthly >= 0 ? "+" : ""}
-              {formatCurrency(netMonthly, state.currency_symbol)}/m
+              {fmtLocal(netMonthly)}/m
             </span>
           </div>
           <div className="pl-1">
@@ -313,7 +344,7 @@ export default function SimulationDashboard({
               <Receipt className="w-3.5 h-3.5 text-signal-green-bright" />
               <span>
                 Day-1 Deductions (-
-                {formatCurrency(state.upfront_cost_local, state.currency_symbol)})
+                {fmtLocal(state.upfront_cost_local)})
               </span>
               {showReceipt ? (
                 <ChevronUp className="w-3.5 h-3.5" />
@@ -378,10 +409,7 @@ export default function SimulationDashboard({
                     </p>
                     <p className="font-bold text-white mt-1 tabular-nums">
                       {formatNaira(state.starting_naira)} →{" "}
-                      {formatCurrency(
-                        state.starting_local,
-                        state.currency_symbol
-                      )}
+                      {fmtLocal(state.starting_local)}
                     </p>
                   </div>
                   {Object.entries(state.upfront_breakdown).map(([k, v]) => (
@@ -393,7 +421,7 @@ export default function SimulationDashboard({
                         {k}
                       </p>
                       <p className="font-bold text-red-400 mt-1 tabular-nums">
-                        -{formatCurrency(v, state.currency_symbol)}{" "}
+                        -{fmtLocal(v)}{" "}
                         <span className="text-telemetry-dim font-normal">
                           ({formatNaira(v * state.fx_rate)})
                         </span>
@@ -427,7 +455,7 @@ export default function SimulationDashboard({
               transition={{ duration: 0.18 }}
               className={`font-mono text-3xl lg:text-4xl font-bold tabular-nums my-2 ${balanceColor}`}
             >
-              {formatCurrency(state.balance_local, state.currency_symbol)}
+              {fmtLocal(state.balance_local)}
             </motion.div>
 
             <div className="flex items-center justify-between font-mono text-xs">
@@ -460,7 +488,7 @@ export default function SimulationDashboard({
               }`}
             >
               {netMonthly >= 0 ? "+" : ""}
-              {formatCurrency(netMonthly, state.currency_symbol)}
+              {fmtLocal(netMonthly)}
               <span className="text-sm font-normal text-telemetry-muted">
                 /mo
               </span>
@@ -468,15 +496,10 @@ export default function SimulationDashboard({
 
             <div className="flex items-center justify-between font-mono text-xs tabular-nums">
               <span className="text-signal-green-bright">
-                In: +
-                {formatCurrency(
-                  state.monthly_income_local,
-                  state.currency_symbol
-                )}
+                In: +{fmtLocal(effectiveMonthlyIncome)}
               </span>
               <span className="text-red-400">
-                Fixed: -
-                {formatCurrency(state.monthly_burn_local, state.currency_symbol)}
+                Burn: -{fmtLocal(effectiveMonthlyBurn)}
               </span>
             </div>
           </div>
@@ -732,13 +755,14 @@ export default function SimulationDashboard({
                                   ) : null}
                                   <span>
                                     {choice.cost_delta > 0 ? "+" : ""}
-                                    {choice.cost_delta === 0
-                                      ? `${state.currency_symbol}0`
-                                      : formatCurrency(
-                                          choice.cost_delta,
-                                          state.currency_symbol
-                                        )}
+                                    {fmtLocal(choice.cost_delta)}
                                   </span>
+                                  {choice.is_refundable_deposit &&
+                                    choice.cost_delta < 0 && (
+                                      <span className="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-cockpit border border-cockpit-bezel text-telemetry-secondary">
+                                        Escrow
+                                      </span>
+                                    )}
                                   {choice.cost_delta !== 0 && (
                                     <span className="text-[11px] opacity-80 font-normal hidden xl:inline">
                                       ({nairaImpact > 0 ? "+" : ""}
@@ -759,23 +783,29 @@ export default function SimulationDashboard({
                                     {choice.recurring_income_delta > 0
                                       ? "+"
                                       : ""}
-                                    {formatCurrency(
-                                      choice.recurring_income_delta,
-                                      state.currency_symbol
-                                    )}
+                                    {fmtLocal(choice.recurring_income_delta)}
                                     /mo
                                   </span>
                                 )}
 
-                                {/* Recurring Monthly Expense Change */}
-                                {(choice.recurring_expense_delta ?? 0) > 0 && (
-                                  <span className="inline-flex items-center px-2.5 py-1.5 rounded-lg font-mono text-xs font-bold border tabular-nums bg-signal-red-tint text-red-300 border-signal-red-border">
-                                    -
-                                    {formatCurrency(
-                                      choice.recurring_expense_delta ?? 0,
-                                      state.currency_symbol
-                                    )}
-                                    /mo
+                                {/* Recurring Monthly Expense or Saving Modifier */}
+                                {(choice.recurring_expense_delta ?? 0) !== 0 && (
+                                  <span
+                                    className={`inline-flex items-center px-2.5 py-1.5 rounded-lg font-mono text-xs font-bold border tabular-nums ${
+                                      (choice.recurring_expense_delta ?? 0) < 0
+                                        ? "bg-signal-green-tint text-signal-green-bright border-signal-green-border"
+                                        : "bg-signal-red-tint text-red-300 border-signal-red-border"
+                                    }`}
+                                  >
+                                    {(choice.recurring_expense_delta ?? 0) < 0
+                                      ? `Save ${fmtLocal(
+                                          Math.abs(
+                                            choice.recurring_expense_delta ?? 0
+                                          )
+                                        )}/mo`
+                                      : `-${fmtLocal(
+                                          choice.recurring_expense_delta ?? 0
+                                        )}/mo`}
                                   </span>
                                 )}
 
@@ -912,9 +942,7 @@ export default function SimulationDashboard({
                       tick={{ fill: "#19C370", fontSize: 11 }}
                       axisLine={false}
                       tickLine={false}
-                      tickFormatter={(v) =>
-                        formatCurrency(Number(v), state.currency_symbol, true)
-                      }
+                      tickFormatter={(v) => fmtLocal(Number(v), true)}
                     />
                     <YAxis
                       yAxisId="right"
@@ -942,10 +970,9 @@ export default function SimulationDashboard({
                       formatter={(value: number, name: string) => {
                         if (name === "balance_local") {
                           return [
-                            `${formatCurrency(
-                              value,
-                              state.currency_symbol
-                            )} (${formatNaira(value * state.fx_rate)})`,
+                            `${fmtLocal(value)} (${formatNaira(
+                              value * state.fx_rate
+                            )})`,
                             "Runway Cash",
                           ];
                         }
@@ -1008,12 +1035,51 @@ export default function SimulationDashboard({
                           {snap.label}
                         </span>
                         <div className="min-w-0">
-                          <p className="font-semibold text-sm text-white truncate">
-                            {snap.event_title}
-                          </p>
-                          <p className="text-telemetry-muted truncate mt-0.5">
-                            {snap.choice_label}
-                          </p>
+                          {snap.events && snap.events.length > 0 ? (
+                            <div className="space-y-1.5">
+                              {snap.events.map((ev, evIdx) => (
+                                <div
+                                  key={`${snap.month}-${ev.event_id ?? evIdx}`}
+                                  className={
+                                    evIdx > 0
+                                      ? "pt-1.5 border-t border-cockpit-bezel/50"
+                                      : undefined
+                                  }
+                                >
+                                  <p className="font-semibold text-sm text-white truncate">
+                                    {ev.event_title}
+                                  </p>
+                                  <p className="text-telemetry-muted truncate mt-0.5">
+                                    {ev.choice_label}
+                                    {ev.cost_delta_local !== 0
+                                      ? ` (${ev.cost_delta_local > 0 ? "+" : ""}${fmtLocal(
+                                          ev.cost_delta_local
+                                        )}${
+                                          ev.is_refundable_deposit ? " Escrow" : ""
+                                        })`
+                                      : ev.recurring_expense_delta_local < 0
+                                      ? ` (Save ${fmtLocal(
+                                          Math.abs(ev.recurring_expense_delta_local)
+                                        )}/mo)`
+                                      : ev.recurring_expense_delta_local > 0
+                                      ? ` (-${fmtLocal(
+                                          ev.recurring_expense_delta_local
+                                        )}/mo)`
+                                      : ""}
+                                  </p>
+                                </div>
+                              ))}
+                            </div>
+                          ) : (
+                            <>
+                              <p className="font-semibold text-sm text-white truncate">
+                                {snap.event_title}
+                              </p>
+                              <p className="text-telemetry-muted truncate mt-0.5">
+                                {snap.choice_label}
+                              </p>
+                            </>
+                          )}
                         </div>
                       </div>
 
@@ -1026,17 +1092,10 @@ export default function SimulationDashboard({
                           }`}
                         >
                           {positive ? "+" : ""}
-                          {formatCurrency(
-                            snap.net_delta_local,
-                            state.currency_symbol
-                          )}
+                          {fmtLocal(snap.net_delta_local)}
                         </p>
                         <p className="text-[11px] text-telemetry-muted">
-                          Bal:{" "}
-                          {formatCurrency(
-                            snap.balance_local,
-                            state.currency_symbol
-                          )}
+                          Bal: {fmtLocal(snap.balance_local)}
                         </p>
                       </div>
                     </div>

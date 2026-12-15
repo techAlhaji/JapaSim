@@ -333,17 +333,27 @@ class TestStage7BFinancialsAndPrecision(unittest.TestCase):
             compute_percentage_amount(10.0, "monthly_burn", state),
             round_currency_amount(state.monthly_burn_local * 0.10, "CAD"),
         )
+        # Taxable spending is now DERIVED from itemized non-rent, non-statutory breakdown items (55% taxable share)
+        non_rent = sum(
+            v for k, v in state.monthly_breakdown.items()
+            if not any(ex in k.lower() for ex in ("rent", "housing", "council tax", "health", "insurance", "statutory", "tax"))
+        )
         self.assertEqual(
             compute_percentage_amount(13.0, "taxable_spending", state),
-            round_currency_amount(state.monthly_burn_local * 0.35 * 0.13, "CAD"),
+            round_currency_amount(non_rent * 0.55 * 0.13, "CAD"),
         )
         self.assertEqual(
             compute_percentage_amount(5.0, "upfront_costs", state),
             round_currency_amount(state.upfront_cost_local * 0.05, "CAD"),
         )
+        # Explicit transfer input is used verbatim; otherwise a clearly bounded 20%-of-burn estimate
+        self.assertEqual(
+            compute_percentage_amount(4.0, "fx_transfer_amount", state, explicit_transfer_amount=1000.0),
+            round_currency_amount(1000.0 * 0.04, "CAD"),
+        )
         self.assertEqual(
             compute_percentage_amount(4.0, "fx_transfer_amount", state),
-            round_currency_amount(state.monthly_burn_local * 0.25 * 0.04, "CAD"),
+            round_currency_amount(state.monthly_burn_local * 0.20 * 0.04, "CAD"),
         )
 
     def test_refundable_deposit_tracked_separately_and_rwf_stays_zero_decimal(self) -> None:
@@ -500,6 +510,292 @@ class TestStage7BFullPathwayRegressions(unittest.TestCase):
                     verdict = engine.generate_verdict(state)
                     self.assertEqual(verdict.status, state.status)
                     self.assertEqual(len(verdict.survival_tips), 3)
+
+
+class TestStage7BAuditCloseoutRegressions(unittest.TestCase):
+    def test_audit_7b_h1_no_inverted_choice_penalties(self) -> None:
+        # Compliant/frugal choices must never cost MORE than wasteful/delayed choices
+        cases = [
+            ("dubai", "relocating_with_job", "ae_dxb_10_summer_heat_and_vat_grocery_budget", "recurring_expense_delta"),
+            ("houston", "relocating_with_job", "us_hou_08_houston_sales_tax_and_tipping", "recurring_expense_delta"),
+            ("dublin", "relocating_with_job", "ie_dub_02_revenue_emergency_tax", "cost_delta"),
+            ("sydney", "relocating_with_job", "au_syd_01_tfn_top_rate_withholding", "cost_delta"),
+        ]
+        for city, pathway, sid, field in cases:
+            with self.subTest(sid=sid):
+                st = engine.start_simulation(
+                    StartSimulationRequest(destination=city, starting_naira=25_000_000, pathway=pathway)
+                ).state
+                evt = materialize_scenario_event(SCENARIOS_BY_ID[sid], st)
+                a_val = getattr(evt.choices[0], field)
+                c_val = getattr(evt.choices[2], field)
+                if field == "recurring_expense_delta":
+                    # Positive = expense added, negative = saving. A must be <= C (frugal <= wasteful).
+                    self.assertLessEqual(a_val, c_val, f"{sid}: A={a_val} > C={c_val}")
+                else:
+                    # cost_delta: negative = cash loss. A must be >= C (smaller loss or 0 vs bigger loss).
+                    self.assertGreaterEqual(a_val, c_val, f"{sid}: A={a_val} < C={c_val}")
+
+    def test_audit_7b_h2_baseline_living_costs_not_double_counted_and_savings_reduce_burn(self) -> None:
+        # Routine optimization scenarios must not charge extra recurring expenses on frugal options
+        for city, pathway, sid in [
+            ("manchester", "student", "uk_man_06_bee_network_commute_pass"),
+            ("kigali", "relocating_with_job", "rw_kgl_05_kigali_expat_vs_local_rent_pricing"),
+            ("kigali", "relocating_with_job", "rw_kgl_06_tap_and_go_and_moto_commute"),
+            ("kigali", "relocating_with_job", "rw_kgl_08_imported_groceries_vs_kimironko_market"),
+            ("manchester", "student", "uk_man_02_council_tax_student_exemption"),
+            ("berlin", "relocating_with_job", "de_ber_05_gkv_health_insurance_setup"),
+            ("dublin", "relocating_with_job", "ie_dub_04_paye_prsi_usc_gross_to_net"),
+            ("kigali", "relocating_with_job", "rw_kgl_03_rra_paye_and_rssb_deductions"),
+        ]:
+            st = engine.start_simulation(
+                StartSimulationRequest(destination=city, starting_naira=20_000_000, pathway=pathway)
+            ).state
+            evt = materialize_scenario_event(SCENARIOS_BY_ID[sid], st)
+            # Option A must never add a double-counted recurring expense on top of baseline
+            self.assertLessEqual(evt.choices[0].recurring_expense_delta, 0.0, sid)
+
+        # Verify recurring savings (negative recurring_expense_delta) lower net outflow in Month 2+
+        st = engine.start_simulation(
+            StartSimulationRequest(destination="kigali", starting_naira=15_000_000, pathway="relocating_with_job", max_events_per_month=0)
+        ).state
+        kimironko = materialize_scenario_event(SCENARIOS_BY_ID["rw_kgl_08_imported_groceries_vs_kimironko_market"], st)
+        self.assertLess(kimironko.choices[0].recurring_expense_delta, 0.0)
+        saving_amt = abs(kimironko.choices[0].recurring_expense_delta)
+        st.month_events = [kimironko]
+        st.current_event = kimironko
+        st.current_event_index = 0
+        after_m1 = engine.step_simulation(StepSimulationRequest(state=st, choice_id="A")).state
+        self.assertEqual(after_m1.active_recurring_effects[0].effect_type, "recurring_expense_reduction")
+
+        # Next month (quiet) saves `saving_amt` relative to base net flow
+        after_m2 = engine.step_simulation(StepSimulationRequest(state=after_m1, choice_id="A")).state
+        expected_m2 = round_currency_amount(
+            after_m1.balance_local + (after_m1.monthly_income_local - after_m1.monthly_burn_local + saving_amt),
+            "RWF",
+        )
+        self.assertEqual(after_m2.balance_local, expected_m2)
+
+    def test_audit_7b_h3_refundable_deposit_escrow_excluded_from_permanent_drain(self) -> None:
+        dubai = engine.start_simulation(
+            StartSimulationRequest(destination="dubai", starting_naira=30_000_000, pathway="relocating_with_job", max_events_per_month=0)
+        ).state
+        dewa_evt = materialize_scenario_event(SCENARIOS_BY_ID["ae_dxb_03_dewa_deposit_and_housing_fee"], dubai)
+        dubai.month_events = [dewa_evt]
+        dubai.current_event = dewa_evt
+        dubai.current_event_index = 0
+        opening_bal = dubai.balance_local
+
+        step1 = engine.step_simulation(StepSimulationRequest(state=dubai, choice_id="A")).state
+        # Cash decreased by AED 2,000 + net monthly flow, tracked in refundable_deposits_local
+        self.assertEqual(step1.refundable_deposits_local, 2000.0)
+        self.assertEqual(
+            step1.balance_local,
+            round_currency_amount(opening_bal + (step1.monthly_income_local - step1.monthly_burn_local) - 2000.0, "AED"),
+        )
+        # Permanent shock drain MUST NOT include refundable escrow
+        self.assertEqual(step1.drain_by_category.get("Shocks: Housing & Bills", 0.0), 0.0)
+
+        # Contrast: non-refundable statutory fee (Dublin IRP EUR 300) IS recorded in permanent drain
+        dublin = engine.start_simulation(
+            StartSimulationRequest(destination="dublin", starting_naira=30_000_000, pathway="relocating_with_job", max_events_per_month=0)
+        ).state
+        irp_evt = materialize_scenario_event(SCENARIOS_BY_ID["ie_dub_01_irp_burgh_quay_registration"], dublin)
+        dublin.month_events = [irp_evt]
+        dublin.current_event = irp_evt
+        dublin.current_event_index = 0
+        step_ie = engine.step_simulation(StepSimulationRequest(state=dublin, choice_id="A")).state
+        self.assertEqual(step_ie.refundable_deposits_local, 0.0)
+        self.assertEqual(step_ie.drain_by_category.get("Shocks: Visa & Bureaucracy", 0.0), 300.0)
+
+    def test_audit_7b_h4_verdict_includes_active_and_ignores_expired_recurring_effects(self) -> None:
+        base_state = engine.start_simulation(
+            StartSimulationRequest(destination="manchester", starting_naira=18_000_000, pathway="student", max_events_per_month=0)
+        ).state
+        base_state.month = 6
+        base_state.status = "survived"
+        with patch.object(engine, "_get_genai_client", return_value=None):
+            base_verdict = engine.generate_verdict(base_state)
+
+            # Adding an active recurring expense increases recommended buffer
+            with_exp = base_state.model_copy(deep=True)
+            with_exp.active_recurring_effects = [
+                ActiveRecurringEffect(
+                    id="exp1",
+                    source_event_id="uk_man_05",
+                    label="Heating",
+                    effect_type="recurring_expense",
+                    amount_local=300.0,
+                    start_month=5,
+                    end_month=8,
+                )
+            ]
+            exp_verdict = engine.generate_verdict(with_exp)
+            self.assertGreater(exp_verdict.recommended_extra_naira_buffer, base_verdict.recommended_extra_naira_buffer)
+
+            # Expired (end_month < month) or future (start_month > month) effects do NOT alter buffer
+            expired_state = base_state.model_copy(deep=True)
+            expired_state.active_recurring_effects = [
+                ActiveRecurringEffect(
+                    id="exp_old",
+                    source_event_id="uk_man_05",
+                    label="Expired",
+                    effect_type="recurring_expense",
+                    amount_local=500.0,
+                    start_month=1,
+                    end_month=5,
+                ),
+                ActiveRecurringEffect(
+                    id="exp_future",
+                    source_event_id="uk_man_05",
+                    label="Future",
+                    effect_type="recurring_expense",
+                    amount_local=500.0,
+                    start_month=7,
+                    end_month=10,
+                ),
+            ]
+            expired_verdict = engine.generate_verdict(expired_state)
+            self.assertEqual(expired_verdict.recommended_extra_naira_buffer, base_verdict.recommended_extra_naira_buffer)
+
+    def test_audit_7b_m1_snapshot_preserves_every_event_in_multi_event_month(self) -> None:
+        state = engine.start_simulation(
+            StartSimulationRequest(
+                destination="manchester",
+                starting_naira=28_000_000,
+                pathway="student",
+                simulation_seed=111,
+                max_events_per_month=2,
+            )
+        ).state
+        self.assertEqual(len(state.month_events), 2)
+        titles = [e.event_id for e in state.month_events]
+
+        mid = engine.step_simulation(StepSimulationRequest(state=state, choice_id="B")).state
+        end_m1 = engine.step_simulation(StepSimulationRequest(state=mid, choice_id="A")).state
+
+        m1_snap = end_m1.history[-1]
+        self.assertEqual(m1_snap.month, 1)
+        self.assertEqual(len(m1_snap.events), 2)
+        self.assertEqual([ev.event_id for ev in m1_snap.events], titles)
+        # Round-trip JSON serialization retains full event summaries
+        dumped = end_m1.model_dump(mode="json")
+        self.assertEqual(len(dumped["history"][-1]["events"]), 2)
+
+    def test_audit_7b_m2_pacing_spreads_events_into_later_months_across_seeds(self) -> None:
+        with patch.object(engine, "_get_genai_client", return_value=None):
+            for city, naira, pathway, seed in [
+                ("manchester", 28_000_000, "student", 111),
+                ("toronto", 38_000_000, "job_hunter", 222),
+                ("kigali", 15_000_000, "relocating_with_job", 333),
+            ]:
+                st = engine.start_simulation(
+                    StartSimulationRequest(destination=city, starting_naira=naira, pathway=pathway, simulation_seed=seed, max_events_per_month=2)
+                ).state
+                late_months_with_events = []
+                steps = 0
+                while st.status == "active" and steps < 30:
+                    if st.current_event is not None and st.month >= 5:
+                        late_months_with_events.append(st.month)
+                    cid = min(st.current_event.choices, key=lambda c: c.stress_delta).id if st.current_event else "A"
+                    st = engine.step_simulation(StepSimulationRequest(state=st, choice_id=cid)).state
+                    steps += 1
+                self.assertGreaterEqual(
+                    len(late_months_with_events),
+                    3,
+                    f"{city} ({pathway}) exhausted events too early: late_months={late_months_with_events}",
+                )
+
+    def test_audit_7b_l1_rwf_precision_and_frontend_localized_formatting(self) -> None:
+        # 1. Backend _split_fixed_burn respects 0-decimal RWF
+        split_rwf = engine._split_fixed_burn({"Utilities": 100001.0}, "RWF")
+        self.assertEqual(split_rwf["Rent & Housing"], float(int(split_rwf["Rent & Housing"])))
+        self.assertEqual(split_rwf["Utilities, Food & Transit"], float(int(split_rwf["Utilities, Food & Transit"])))
+
+        # 2. Frontend formatLocalizedCurrency & api.ts formatCurrency produce exact locale strings
+        #    for dashboard and boarding-pass PNG export (transpiled directly via TypeScript).
+        import json, subprocess
+        repo_root = BACKEND_DIR.parent
+        node_script = r"""
+const fs = require("fs");
+const path = require("path");
+const Module = require("module");
+const ts = require(path.resolve("frontend/node_modules/typescript"));
+
+function loadTs(relPath, mocks = {}) {
+  const full = path.resolve(relPath);
+  const src = fs.readFileSync(full, "utf8");
+  const { outputText } = ts.transpileModule(src, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+  });
+  const m = { exports: {} };
+  const customReq = (id) => (id in mocks ? mocks[id] : Module.createRequire(full)(id));
+  const fn = new Function("exports", "require", "module", outputText);
+  fn(m.exports, customReq, m);
+  return m.exports;
+}
+
+const currMod = loadTs("frontend/src/lib/currencies.ts");
+const apiMod = loadTs("frontend/src/lib/api.ts", { "./currencies": currMod });
+
+console.log(JSON.stringify({
+  localized: {
+    berlin: currMod.formatLocalizedCurrency(1234.56, "EUR", { destinationId: "berlin" }),
+    dublin: currMod.formatLocalizedCurrency(1234.56, "EUR", { destinationId: "dublin" }),
+    gbp: currMod.formatLocalizedCurrency(1234.56, "GBP"),
+    cad: currMod.formatLocalizedCurrency(1234.56, "CAD"),
+    usd: currMod.formatLocalizedCurrency(1234.56, "USD"),
+    aed: currMod.formatLocalizedCurrency(1234.5, "AED"),
+    aud: currMod.formatLocalizedCurrency(1234.56, "AUD"),
+    rwf: currMod.formatLocalizedCurrency(125000.4, "RWF"),
+    ngn: currMod.formatLocalizedCurrency(18000000, "NGN", { includeDecimals: false }),
+  },
+  dashboardApi: {
+    berlin: apiMod.formatCurrency(1234.56, "€", false, { currencyCode: "EUR", destinationId: "berlin" }),
+    berlinCompact: apiMod.formatCurrency(12500, "€", true, { currencyCode: "EUR", destinationId: "berlin" }),
+    dublin: apiMod.formatCurrency(1234.56, "€", false, { currencyCode: "EUR", destinationId: "dublin" }),
+    gbp: apiMod.formatCurrency(1234.56, "£", false, { currencyCode: "GBP", destinationId: "manchester" }),
+    cad: apiMod.formatCurrency(1234.56, "C$", false, { currencyCode: "CAD", destinationId: "toronto" }),
+    usd: apiMod.formatCurrency(1234.56, "$", false, { currencyCode: "USD", destinationId: "houston" }),
+    aed: apiMod.formatCurrency(1234.5, "AED ", false, { currencyCode: "AED", destinationId: "dubai" }),
+    aud: apiMod.formatCurrency(1234.56, "A$", false, { currencyCode: "AUD", destinationId: "sydney" }),
+    rwf: apiMod.formatCurrency(19460878, "RWF ", false, { currencyCode: "RWF", destinationId: "kigali" }),
+    rwfFracGuard: apiMod.formatCurrency(125000.4, "RWF ", false, { currencyCode: "RWF", destinationId: "kigali" }),
+    ngn: apiMod.formatNaira(18000000, false),
+  },
+}));
+"""
+        proc = subprocess.run(
+            ["node", "-e", node_script],
+            cwd=str(repo_root),
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        out = json.loads(proc.stdout)
+        loc = out["localized"]
+        self.assertEqual(loc["berlin"], "1.234,56 €")
+        self.assertEqual(loc["dublin"], "€1,234.56")
+        self.assertEqual(loc["gbp"], "£1,234.56")
+        self.assertEqual(loc["cad"], "C$1,234.56")
+        self.assertEqual(loc["usd"], "$1,234.56")
+        self.assertEqual(loc["aed"], "AED 1,234.50")
+        self.assertEqual(loc["aud"], "A$1,234.56")
+        self.assertEqual(loc["rwf"], "RWF 125,000")
+        self.assertEqual(loc["ngn"], "₦18,000,000")
+
+        api = out["dashboardApi"]
+        self.assertEqual(api["berlin"], "1.234,56 €")
+        self.assertEqual(api["berlinCompact"], "12,5k €")
+        self.assertEqual(api["dublin"], "€1,234.56")
+        self.assertEqual(api["gbp"], "£1,234.56")
+        self.assertEqual(api["cad"], "C$1,234.56")
+        self.assertEqual(api["usd"], "$1,234.56")
+        self.assertEqual(api["aed"], "AED 1,234.50")
+        self.assertEqual(api["aud"], "A$1,234.56")
+        self.assertEqual(api["rwf"], "RWF 19,460,878")
+        self.assertEqual(api["rwfFracGuard"], "RWF 125,000")
+        self.assertEqual(api["ngn"], "₦18,000,000")
 
 
 if __name__ == "__main__":

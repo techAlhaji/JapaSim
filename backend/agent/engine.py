@@ -22,6 +22,7 @@ from agent.event_engine import (
     select_scenarios_for_month,
 )
 from agent.schemas import (
+    MonthEventSummary,
     ChoiceOption,
     DestinationProfile,
     LLMResolvedDestination,
@@ -522,10 +523,11 @@ def _validate_and_normalize_shock(
         raise ValueError(f"Expected 3 shock choices, received {len(parsed.choices) if parsed.choices else 0}")
 
     burn = state.monthly_burn_local
-    max_neg_cost = round(burn * 0.55, 2)
-    max_pos_cost = round(burn * 0.25, 2)
-    max_rec_gain = round(burn * 0.65, 2)
-    max_rec_loss = round(burn * 0.25, 2)
+    _curr = state.currency_code
+    max_neg_cost = round_currency_amount(burn * 0.55, _curr)
+    max_pos_cost = round_currency_amount(burn * 0.25, _curr)
+    max_rec_gain = round_currency_amount(burn * 0.65, _curr)
+    max_rec_loss = round_currency_amount(burn * 0.25, _curr)
     allow_recurring = parsed.category == "Work & Hustle"
 
     ids = ("A", "B", "C")
@@ -558,8 +560,8 @@ def _validate_and_normalize_shock(
                 id=ids[idx],  # type: ignore[arg-type]
                 label=label,
                 description=description,
-                cost_delta=round(clamped_cost, 2),
-                recurring_income_delta=round(clamped_rec, 2),
+                cost_delta=round_currency_amount(clamped_cost, _curr),
+                recurring_income_delta=round_currency_amount(clamped_rec, _curr),
                 stress_delta=clamped_stress,
                 outcome_note=outcome_note,
             )
@@ -598,8 +600,8 @@ def generate_shock_event(state: SimulationState) -> ShockEvent:
             "relocating_with_job": "Sponsored Skilled Worker navigating probation, heavy taxes, housing deposits, and diaspora family pressure",
         }[state.pathway]
 
-        max_shock_cost = round(state.monthly_burn_local * 0.55, 2)
-        typ_shock_cost = round(state.monthly_burn_local * 0.25, 2)
+        max_shock_cost = round_currency_amount(state.monthly_burn_local * 0.55, state.currency_code)
+        typ_shock_cost = round_currency_amount(state.monthly_burn_local * 0.25, state.currency_code)
 
         safe_city = _sanitize_prompt_text(state.city_name, max_len=60)
         safe_country = _sanitize_prompt_text(state.country, max_len=60)
@@ -623,7 +625,7 @@ def generate_shock_event(state: SimulationState) -> ShockEvent:
             f"Rules for the 3 choices (IDs MUST be 'A', 'B', 'C'):\n"
             f"1. Make the dilemma hyper-specific to {safe_city}, {safe_country} (real local agencies, transit systems, tax codes, weather, housing laws, or diaspora 'Black Tax' dynamics).\n"
             f"2. `cost_delta` is in {state.currency_code}: negative for spending money (keep between -{max_shock_cost} and 0), positive ONLY if grinding extra shifts/gigs (up to +{typ_shock_cost}).\n"
-            f"3. `recurring_income_delta` MUST be 0 unless category is 'Work & Hustle' and represents a realistic permanent shift/job milestone (up to +{round(state.monthly_burn_local * 0.65, 2)}).\n"
+            f"3. `recurring_income_delta` MUST be 0 unless category is 'Work & Hustle' and represents a realistic permanent shift/job milestone (up to +{round_currency_amount(state.monthly_burn_local * 0.65, state.currency_code)}).\n"
             f"4. `stress_delta` must create genuine money-vs-sanity trade-offs (between -20 and +28).\n"
             f"5. `agent_brain_context` should be a 1-line live telemetry string like: 'Factoring {safe_city} Winter Tariff • Visa Rules • Month {state.month} Cash Runway'.\n"
             f"6. {tone_instruction}"
@@ -660,7 +662,9 @@ def generate_shock_event(state: SimulationState) -> ShockEvent:
     )
 
 
-def _split_fixed_burn(monthly_breakdown: Dict[str, float]) -> Dict[str, float]:
+def _split_fixed_burn(
+    monthly_breakdown: Dict[str, float], currency_code: str = "USD"
+) -> Dict[str, float]:
     """Splits monthly fixed burn into Housing vs Everyday Living for accurate drain attribution."""
     rent_part = 0.0
     other_part = 0.0
@@ -672,11 +676,11 @@ def _split_fixed_burn(monthly_breakdown: Dict[str, float]) -> Dict[str, float]:
             other_part += v
     if rent_part == 0.0:
         total = sum(monthly_breakdown.values())
-        rent_part = round(total * 0.55, 2)
-        other_part = round(total - rent_part, 2)
+        rent_part = round_currency_amount(total * 0.55, currency_code)
+        other_part = round_currency_amount(total - rent_part, currency_code)
     return {
-        "Rent & Housing": round(rent_part, 2),
-        "Utilities, Food & Transit": round(other_part, 2),
+        "Rent & Housing": round_currency_amount(rent_part, currency_code),
+        "Utilities, Food & Transit": round_currency_amount(other_part, currency_code),
     }
 
 
@@ -859,7 +863,7 @@ def step_simulation(req: StepSimulationRequest) -> TurnResponse:
         state.balance_local = round_currency_amount(state.balance_local + fixed_net_local, curr)
         state.balance_naira = round(state.balance_local * state.fx_rate, 2)
 
-        fixed_parts = _split_fixed_burn(state.monthly_breakdown)
+        fixed_parts = _split_fixed_burn(state.monthly_breakdown, curr)
         for cat_name, cat_amt in fixed_parts.items():
             state.drain_by_category[cat_name] = round_currency_amount(
                 state.drain_by_category.get(cat_name, 0.0) + cat_amt, curr
@@ -935,7 +939,11 @@ def step_simulation(req: StepSimulationRequest) -> TurnResponse:
     state.month_event_delta_local = round_currency_amount(
         state.month_event_delta_local + immediate_delta, curr
     )
-    if selected.cost_delta < 0:
+    # Refundable deposits are real cash outflows (balance is reduced) but are escrow,
+    # not permanent expenditure: they are tracked in refundable_deposits_local and
+    # excluded from permanent shock-drain totals used by the verdict.
+    is_escrow = bool(selected.is_refundable_deposit and selected.cost_delta < 0)
+    if selected.cost_delta < 0 and not is_escrow:
         shock_bucket = f"Shocks: {event.category}"
         state.drain_by_category[shock_bucket] = round_currency_amount(
             state.drain_by_category.get(shock_bucket, 0.0) + abs(immediate_delta), curr
@@ -943,6 +951,19 @@ def step_simulation(req: StepSimulationRequest) -> TurnResponse:
 
     state.stress = max(0, min(100, state.stress + selected.stress_delta))
     state.month_event_summaries.append(f"{event.title} -> {selected.id}: {selected.label}")
+    state.month_resolved_events.append(
+        MonthEventSummary(
+            event_id=event.event_id,
+            event_title=event.title,
+            category=event.category,
+            choice_label=f"{selected.id}: {selected.label}",
+            cost_delta_local=immediate_delta,
+            recurring_income_delta_local=round_currency_amount(selected.recurring_income_delta, curr),
+            recurring_expense_delta_local=round_currency_amount(selected.recurring_expense_delta, curr),
+            is_refundable_deposit=is_escrow,
+            stress_delta=selected.stress_delta,
+        )
+    )
 
     if has_more_events_this_month:
         # Apply ONLY this event's immediate cash delta now; fixed monthly burn settles after last event
@@ -960,8 +981,10 @@ def step_simulation(req: StepSimulationRequest) -> TurnResponse:
                     event_title=event.title,
                     choice_label=f"{selected.id}: {selected.label}",
                     net_delta_local=state.month_event_delta_local,
+                    events=list(state.month_resolved_events),
                 )
             )
+            state.month_resolved_events = []
             state.status = "game_over_broke" if state.balance_local <= 0 else "game_over_burnout"
             state.current_event = None
             state.month_events = []
@@ -981,7 +1004,7 @@ def step_simulation(req: StepSimulationRequest) -> TurnResponse:
     state.balance_local = round_currency_amount(state.balance_local + balance_step_delta, curr)
     state.balance_naira = round(state.balance_local * state.fx_rate, 2)
 
-    fixed_parts = _split_fixed_burn(state.monthly_breakdown)
+    fixed_parts = _split_fixed_burn(state.monthly_breakdown, curr)
     for cat_name, cat_amt in fixed_parts.items():
         state.drain_by_category[cat_name] = round_currency_amount(
             state.drain_by_category.get(cat_name, 0.0) + cat_amt, curr
@@ -991,20 +1014,27 @@ def step_simulation(req: StepSimulationRequest) -> TurnResponse:
             state.drain_by_category.get("Recurring Commitments", 0.0) + extra_rec_exp, curr
         )
 
-    # 6. Append MonthSnapshot for Recharts trajectory & survival ledger
+    # 6. Append MonthSnapshot for Recharts trajectory & survival ledger.
+    #    Legacy single-event fields describe the final event; `events` preserves EVERY resolved event.
+    resolved_titles = [e.event_title for e in state.month_resolved_events]
+    snapshot_title = (
+        " + ".join(resolved_titles) if len(resolved_titles) > 1 else event.title
+    )
     snapshot = MonthSnapshot(
         month=state.month,
         label=f"M{state.month}",
         balance_local=state.balance_local,
         balance_naira=state.balance_naira,
         stress=state.stress,
-        event_title=event.title,
+        event_title=snapshot_title,
         choice_label=f"{selected.id}: {selected.label}",
         net_delta_local=total_month_delta,
+        events=list(state.month_resolved_events),
     )
     state.history.append(snapshot)
     state.month_event_delta_local = 0.0
     state.month_event_summaries = []
+    state.month_resolved_events = []
 
     # 7. Check Game Over or Month 12 Victory
     if state.balance_local <= 0:
@@ -1093,11 +1123,17 @@ def generate_verdict(state: SimulationState) -> VerdictResponse:
     top_local = round_currency_amount(top_local, state.currency_code)
     top_naira = round(top_local * state.fx_rate, 2)
 
+    # Effective monthly position includes recurring effects active in state.month
+    # (respecting start/end months; expired and future effects are excluded).
+    eff_extra_income, eff_net_extra_expense, _ = apply_active_recurring_effects(state)
+    effective_income = max(0.0, state.monthly_income_local + eff_extra_income)
+    effective_burn = max(0.0, state.monthly_burn_local + eff_net_extra_expense)
+
     # Compute exact extra Naira buffer needed to finish Month 12 with a 3-month emergency cushion
-    safe_reserve_local = state.monthly_burn_local * 3.0
+    safe_reserve_local = effective_burn * 3.0
     remaining_months = max(0, 12 - months_completed)
-    monthly_deficit_local = max(0.0, state.monthly_burn_local - state.monthly_income_local)
-    projected_remaining_gap = remaining_months * (monthly_deficit_local + state.monthly_burn_local * 0.15)
+    monthly_deficit_local = max(0.0, effective_burn - effective_income)
+    projected_remaining_gap = remaining_months * (monthly_deficit_local + effective_burn * 0.15)
 
     shortfall_local = max(0.0, (safe_reserve_local + projected_remaining_gap) - state.balance_local)
     raw_extra_naira = shortfall_local * state.fx_rate

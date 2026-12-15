@@ -16,7 +16,7 @@ from data.currencies import round_currency_amount
 from data.realism_schemas import ScenarioCandidate, ScenarioChoice
 from data.scenarios import SCENARIOS_BY_DESTINATION, SCENARIOS_BY_ID
 
-# Configurable simulation weights for likelihood classes.
+# Configurable simulation pacing weights for likelihood classes.
 # IMPORTANT: These are simulation pacing weights, NOT real-world statistical probabilities.
 LIKELIHOOD_WEIGHTS: Dict[str, float] = {
     "common": 3.0,
@@ -47,6 +47,154 @@ _SEVERITY_TO_SHOCK: Dict[str, SeverityType] = {
     "high": "high",
     "critical": "critical",
 }
+
+# Scenarios whose choices optimize or inflate a living-cost category ALREADY
+# represented in baseline `monthly_breakdown` (rent, transit, groceries, retail).
+# Signed multipliers are applied to the incremental baseline magnitude:
+#   negative = recurring monthly expense REDUCTION (saving vs. baseline)
+#   0.0      = baseline unchanged (no double-counting!)
+#   positive = genuine ADDITIONAL monthly expense above baseline
+_BASELINE_OPTIMIZATION_DELTAS: Dict[str, Dict[str, float]] = {
+    # Commute optimization vs. baseline transit
+    "uk_man_06_bee_network_commute_pass": {"A": -0.35, "B": 0.0, "C": 0.0},
+    "ca_tor_07_ttc_presto_commute_budget": {"A": -0.35, "B": 0.0, "C": 1.25},
+    "de_ber_07_deutschlandticket_subscription": {"A": -0.30, "B": -0.45, "C": 0.80},
+    "ae_dxb_06_rta_nol_metro_commute": {"A": -0.35, "B": 0.0, "C": 1.40},
+    "ie_dub_06_tfi_leap_90min_and_student_card": {"A": -0.35, "B": -0.50, "C": 0.85},
+    "au_syd_04_opal_weekly_fare_cap": {"A": -0.30, "B": -0.45, "C": 1.30},
+    "rw_kgl_06_tap_and_go_and_moto_commute": {"A": -0.35, "B": 0.0, "C": 1.35},
+    # Housing & grocery optimization vs. baseline rent/groceries
+    "rw_kgl_05_kigali_expat_vs_local_rent_pricing": {"A": 0.0, "B": -0.45, "C": 1.50},
+    "rw_kgl_08_imported_groceries_vs_kimironko_market": {"A": -0.40, "B": 0.0, "C": 1.35},
+    # VAT / Sales-tax / Summer grocery & delivery choices
+    "ae_dxb_10_summer_heat_and_vat_grocery_budget": {"A": 0.0, "B": -0.30, "C": 1.50},
+    "us_hou_08_houston_sales_tax_and_tipping": {"A": 0.0, "B": 0.45, "C": 1.45},
+    "ca_tor_04_ontario_hst_checkout_shock": {"A": 0.0, "B": 0.50, "C": 1.10},
+    # Utility optimization vs. unmonitored usage
+    "uk_man_05_winter_energy_cap_spike": {"A": 1.0, "B": 0.60, "C": 0.0},
+    "ie_dub_09_winter_damp_and_electricity_bills": {"A": 0.45, "B": 0.70, "C": 1.35},
+    "us_hou_04_ercot_summer_ac_and_hurricane_prep": {"A": 0.55, "B": 0.35, "C": 1.35},
+    "rw_kgl_07_prepaid_cashpower_and_fibre_setup": {"A": -0.25, "B": 0.45, "C": 1.15},
+    "au_syd_10_sydney_cost_of_groceries_and_power": {"A": -0.30, "B": 0.35, "C": 1.25},
+}
+
+# Explicit multipliers for scenarios where choice ordering is NOT A=highest..C=lowest
+# (e.g., where Choice C is delaying compliance / suffering a worse penalty).
+_EXPLICIT_SCENARIO_CHOICE_SCALES: Dict[str, Dict[str, float]] = {
+    "ie_dub_02_revenue_emergency_tax": {"A": 0.0, "B": 0.60, "C": 1.25},
+    "au_syd_01_tfn_top_rate_withholding": {"A": 0.0, "B": 0.60, "C": 1.25},
+    "uk_man_03_hmrc_emergency_tax": {"A": 0.0, "B": 0.65, "C": 0.45},
+    "de_ber_02_steuerklasse_vi_payroll": {"A": 0.0, "B": 0.65, "C": 0.0},
+    "us_hou_05_fica_withholding_check_for_f1": {"A": 1.0, "B": 0.85, "C": 1.0},
+    "ie_dub_04_paye_prsi_usc_gross_to_net": {"A": 0.0, "B": 0.35, "C": 0.65},
+    "rw_kgl_03_rra_paye_and_rssb_deductions": {"A": 0.0, "B": 0.0, "C": 0.65},
+    "de_ber_03_rundfunkbeitrag_letter": {"A": 0.50, "B": 1.0, "C": 1.50},
+    "ae_dxb_04_iloe_mandatory_subscription": {"A": 1.0, "B": 1.0, "C": 4.0},
+}
+
+# Per-choice financial interpretation overrides (take precedence over every other rule).
+# Each entry: choice_id -> {"cost": x, "rec": y, "abs": 1.0 (optional)}
+#   cost = one-time cash flow (negative = expense, positive = income)
+#   rec  = recurring monthly EXPENSE change (negative = saving vs. baseline burn)
+#   abs  = present -> values are absolute statutory amounts in destination currency
+#          absent  -> values are factors of the scenario's baseline magnitude
+# Interpretation notes (why each exists):
+#  uk_man_02  Council Tax/Bills is already in Manchester baseline burn -> no extra charge; stress only.
+#  de_ber_03  Rundfunkbeitrag already in Berlin baseline; sharing the household fee saves half (EUR 18.36 verified).
+#  de_ber_05  GKV already in Berlin baseline ('Statutory Health / Buffer'); backdated premiums are unquantified.
+#  us_hou_02  Houston baseline already holds 'Car Note / Uber & Metro Transit'; only a car + insurance is extra.
+#  ae_dxb_04  ILOE is NOT in Dubai baseline. Assumes the AED 5/month salary tier (<= AED 16,000 basic); the
+#             statutory non-subscription fine is AED 400 (see Stage 7A basis note). Tier is an assumption.
+#  ie_dub_04 / rw_kgl_03  Gross-to-net deductions are already reflected in net take-home pay; planning from the
+#             gross figure is a budgeting mistake (stress), not an extra recurring charge.
+#  ie_dub_02 / au_syd_01  Statutory withholding is an ESTIMATE on net income (gross is not modelled); delaying
+#             compliance costs at most one full estimated month, never more than 100%.
+_CHOICE_OVERRIDES: Dict[str, Dict[str, Dict[str, float]]] = {
+    "uk_man_02_council_tax_student_exemption": {
+        "A": {"cost": 0.0, "rec": 0.0},
+        "B": {"cost": 0.0, "rec": 0.0},
+        "C": {"cost": 0.0, "rec": 0.0},
+    },
+    "de_ber_03_rundfunkbeitrag_letter": {
+        "A": {"cost": 0.0, "rec": -9.18, "abs": 1.0},
+        "B": {"cost": 0.0, "rec": 0.0},
+        "C": {"cost": 0.0, "rec": 0.0},
+    },
+    "de_ber_05_gkv_health_insurance_setup": {
+        "A": {"cost": 0.0, "rec": 0.0},
+        "B": {"cost": 0.0, "rec": 0.0},
+        "C": {"cost": 0.0, "rec": 0.0},
+    },
+    "us_hou_02_texas_car_and_auto_insurance": {
+        "A": {"cost": 0.0, "rec": 0.0},
+        "B": {"cost": 0.0, "rec": 1.0},
+        "C": {"cost": 0.0, "rec": 0.55},
+    },
+    "ae_dxb_04_iloe_mandatory_subscription": {
+        "A": {"cost": -60.0, "rec": 0.0, "abs": 1.0},
+        "B": {"cost": 0.0, "rec": 5.0, "abs": 1.0},
+        "C": {"cost": -400.0, "rec": 0.0, "abs": 1.0},
+    },
+    "ie_dub_04_paye_prsi_usc_gross_to_net": {
+        "A": {"cost": 0.0, "rec": 0.0},
+        "B": {"cost": 0.0, "rec": 0.0},
+        "C": {"cost": 0.0, "rec": 0.0},
+    },
+    "rw_kgl_03_rra_paye_and_rssb_deductions": {
+        "A": {"cost": 0.0, "rec": 0.0},
+        "B": {"cost": 0.0, "rec": 0.0},
+        "C": {"cost": 0.0, "rec": 0.0},
+    },
+    "ie_dub_02_revenue_emergency_tax": {
+        "A": {"cost": 0.0, "rec": 0.0},
+        "B": {"cost": -0.60, "rec": 0.0},
+        "C": {"cost": -1.00, "rec": 0.0},
+    },
+    "au_syd_01_tfn_top_rate_withholding": {
+        "A": {"cost": 0.0, "rec": 0.0},
+        "B": {"cost": -0.60, "rec": 0.0},
+        "C": {"cost": -1.00, "rec": 0.0},
+    },
+}
+
+_PENALTY_CHOICE_KEYWORDS = (
+    "ignore",
+    "delay",
+    "late",
+    "miss",
+    "overstay",
+    "unverified",
+    "scam",
+    "scams",
+    "luxury",
+    "delivery",
+    "variable rate",
+    "unmonitored",
+    "out-of-network",
+    "above asking",
+    "credit balance",
+    "cash-in-hand",
+    "below-award",
+    "gross offer",
+)
+
+_FRUGAL_CHOICE_KEYWORDS = (
+    "split",
+    "share",
+    "capped",
+    "budgeted",
+    "second-hand",
+    "outlet",
+    "subsidized",
+    "teaching hospital",
+    "university",
+    "student health",
+    "public",
+    "vhs",
+    "negotiate",
+    "fixed-rate",
+    "direct-billing",
+)
 
 
 def derive_simulation_seed(
@@ -109,7 +257,6 @@ def get_effective_flags(state: SimulationState) -> set[str]:
     """
     flags = set(state.state_flags)
 
-    # Dynamic lifecycle milestones derived from current month & pathway
     if state.month >= 2:
         flags.add("has_private_tenancy")
         if state.city_id == "berlin":
@@ -123,6 +270,10 @@ def get_effective_flags(state: SimulationState) -> set[str]:
         if state.pathway in ("relocating_with_job", "student"):
             flags.add("paye_tax_paid")
             flags.add("active_payroll")
+
+    if state.month >= 4 and state.pathway in ("job_hunter", "relocating_with_job"):
+        flags.add("active_job_search")
+        flags.add("consulting_eligible")
 
     if state.month >= 6 and state.pathway == "relocating_with_job":
         flags.add("merit_or_pr_milestone")
@@ -202,6 +353,35 @@ def is_scenario_eligible(
     return True
 
 
+def _compute_paced_month_target(
+    state: SimulationState,
+    *,
+    limit: int,
+    remaining_eligible_count: int,
+    has_pending_follow_ups: bool,
+) -> int:
+    """
+    Pace monthly event counts across the 12-month lifecycle so an ~8–12 scenario
+    pathway pool is distributed across the year instead of exhausted by Month 4.
+    - Respects `limit` (max_events_per_month) strictly.
+    - Never manufactures events when remaining_eligible_count == 0.
+    - Month 1 retains full arrival-month multi-event capacity (up to `limit`).
+    - Months 2–12 schedule 2 events when pool supply exceeds remaining months
+      (or when a follow-up is ready), otherwise pace at 1 event/month.
+    """
+    if limit <= 0 or remaining_eligible_count <= 0:
+        return 0
+    if limit == 1:
+        return 1
+    if state.month == 1:
+        return min(limit, remaining_eligible_count)
+
+    remaining_months = max(1, 13 - state.month)
+    if has_pending_follow_ups or remaining_eligible_count >= remaining_months + 2:
+        return min(limit, remaining_eligible_count)
+    return 1
+
+
 def select_scenarios_for_month(
     state: SimulationState,
     *,
@@ -211,6 +391,7 @@ def select_scenarios_for_month(
     """
     Deterministically select 0..max_events country-specific scenarios for the current month.
     - Honors queued follow-up scenarios first (when eligible).
+    - Paces pool consumption across Months 1–12 to avoid front-loaded exhaustion.
     - Enforces category diversity and caps simultaneous high/critical severity events.
     - Uses a local reproducible PRNG seeded from simulation_seed + month + history length.
     - Returns [] cleanly when no scenarios are eligible (never manufactures fake events).
@@ -219,6 +400,7 @@ def select_scenarios_for_month(
     if limit <= 0:
         return []
 
+    custom_pool_supplied = candidates is not None
     pool = list(
         SCENARIOS_BY_DESTINATION.get(state.city_id, [])
         if candidates is None
@@ -258,7 +440,6 @@ def select_scenarios_for_month(
             return False
         if cand.severity in ("high", "critical") and high_or_critical_count >= 2:
             return False
-        # Also verify no already-selected event marks this candidate mutually exclusive
         for existing in selected:
             if cand.id in existing.mutually_exclusive_with:
                 return False
@@ -275,26 +456,53 @@ def select_scenarios_for_month(
         elif cand.severity == "high":
             high_or_critical_count += 1
 
-    # 1. Prioritize eligible queued follow-ups first
+    # Count currently eligible candidates & pending follow-ups to determine paced target
+    initial_eligible = [c for c in pool if _can_add(c)]
+    if not initial_eligible:
+        return []
+
     pool_by_id = {c.id: c for c in pool}
-    for fup_id in state.pending_follow_up_ids:
-        if len(selected) >= limit:
+    eligible_follow_ups = [
+        pool_by_id[fid]
+        for fid in state.pending_follow_up_ids
+        if fid in pool_by_id and _can_add(pool_by_id[fid])
+    ]
+
+    if custom_pool_supplied:
+        target_count = min(limit, len(initial_eligible))
+    else:
+        target_count = _compute_paced_month_target(
+            state,
+            limit=limit,
+            remaining_eligible_count=len(initial_eligible),
+            has_pending_follow_ups=bool(eligible_follow_ups),
+        )
+
+    # 1. Prioritize eligible queued follow-ups first
+    for cand in eligible_follow_ups:
+        if len(selected) >= target_count:
             break
-        cand = pool_by_id.get(fup_id)
-        if cand is not None and _can_add(cand):
+        if _can_add(cand):
             _commit(cand)
 
-    # 2. Deterministically fill remaining slots using likelihood weights + category diversity
-    while len(selected) < limit:
+    # 2. Deterministically fill remaining slots using pacing weights + category diversity
+    while len(selected) < target_count:
         eligible = [c for c in pool if _can_add(c)]
         if not eligible:
             break
 
-        # Prefer categories not yet represented this month when available
         diverse = [c for c in eligible if c.category not in used_categories]
         pick_pool = diverse if diverse else eligible
 
-        weights = [LIKELIHOOD_WEIGHTS.get(c.likelihood_class, 1.0) for c in pick_pool]
+        weights: List[float] = []
+        for c in pick_pool:
+            w = LIKELIHOOD_WEIGHTS.get(c.likelihood_class, 1.0)
+            # In Months 4–11, give eligible positive opportunities stronger pacing weight
+            # so they are realistically reachable without ever bypassing eligibility rules.
+            if c.category == "positive_opportunity" and state.month >= 4:
+                w *= 2.2
+            weights.append(w)
+
         chosen = rng.choices(pick_pool, weights=weights, k=1)[0]
         _commit(chosen)
 
@@ -303,26 +511,56 @@ def select_scenarios_for_month(
     return selected
 
 
+def estimate_taxable_spending_base(state: SimulationState) -> float:
+    """
+    Derive an estimated taxable monthly spending base from itemized `monthly_breakdown`
+    by excluding residential rent, statutory taxes/healthcare, and applying a 55%
+    taxable-share estimate to groceries/utilities/transit (since basic unprepared food
+    is often zero-rated). Falls back to 25% of monthly_burn_local only when no
+    itemized breakdown exists.
+    """
+    if state.monthly_breakdown:
+        non_rent_total = 0.0
+        for label, amount in state.monthly_breakdown.items():
+            low = label.lower()
+            if any(ex in low for ex in ("rent", "housing", "council tax", "health", "insurance", "statutory", "tax")):
+                continue
+            non_rent_total += max(0.0, float(amount))
+        if non_rent_total > 0:
+            return round_currency_amount(non_rent_total * 0.55, state.currency_code)
+    return round_currency_amount(state.monthly_burn_local * 0.25, state.currency_code)
+
+
 def compute_percentage_amount(
     percentage_delta: float,
     percentage_base: str,
     state: SimulationState,
+    *,
+    explicit_transfer_amount: Optional[float] = None,
 ) -> float:
-    """Calculate a deterministic monetary amount from an explicit Stage 7A percentage_base."""
+    """
+    Calculate a deterministic monetary estimate from an explicit Stage 7A percentage_base.
+    - `gross_monthly_income`: since JapaSim stores net take-home pay in `monthly_income_local`
+      (and never fabricates gross salary), computes an explicitly estimated net-impact amount.
+    - `taxable_spending`: derived from non-rent, non-statutory `monthly_breakdown` items.
+    - `fx_transfer_amount`: uses `explicit_transfer_amount` when provided; otherwise uses an
+      explicitly bounded 20%-of-burn transfer estimate.
+    """
     rate = percentage_delta / 100.0
-    if percentage_base == "gross_monthly_income":
-        base_val = state.monthly_income_local
-    elif percentage_base == "net_monthly_income":
+    if percentage_base in ("gross_monthly_income", "net_monthly_income"):
         base_val = state.monthly_income_local
     elif percentage_base == "monthly_burn":
         base_val = state.monthly_burn_local
     elif percentage_base == "taxable_spending":
-        # Non-rent taxable retail/grocery/utility portion (~35% of monthly burn)
-        base_val = state.monthly_burn_local * 0.35
+        base_val = estimate_taxable_spending_base(state)
     elif percentage_base == "upfront_costs":
         base_val = state.upfront_cost_local
     elif percentage_base == "fx_transfer_amount":
-        base_val = state.monthly_burn_local * 0.25
+        base_val = (
+            max(0.0, float(explicit_transfer_amount))
+            if explicit_transfer_amount is not None
+            else state.monthly_burn_local * 0.20
+        )
     else:
         raise ValueError(f"Unsupported percentage_base: {percentage_base!r}")
 
@@ -344,8 +582,16 @@ def _baseline_magnitude_local(scenario: ScenarioCandidate, state: SimulationStat
         return 0.0
 
     if fe.effect_type == "percentage_change":
-        pct = fe.percentage_delta if fe.percentage_delta is not None else 15.0
-        return compute_percentage_amount(pct, fe.percentage_base or "monthly_burn", state)
+        if fe.percentage_delta is None:
+            # Percentage is research-pending: never invent a percentage. Use the same
+            # severity-scaled burn ratio calibration as other research_pending one-time items.
+            severity_ratios = {"low": 0.10, "moderate": 0.20, "high": 0.30, "critical": 0.42}
+            return round_currency_amount(
+                state.monthly_burn_local * severity_ratios.get(scenario.severity, 0.20), curr
+            )
+        return compute_percentage_amount(
+            fe.percentage_delta, fe.percentage_base or "monthly_burn", state
+        )
 
     if fe.cost_status == "verified_official" and fe.amount_min is not None:
         if fe.amount_max is not None:
@@ -360,7 +606,7 @@ def _baseline_magnitude_local(scenario: ScenarioCandidate, state: SimulationStat
     elif fe.effect_type == "one_time_income":
         ratio = 0.35
     elif fe.effect_type == "recurring_expense":
-        ratio = 0.12 if scenario.severity in ("low", "moderate") else 0.18
+        ratio = 0.10 if scenario.severity in ("low", "moderate") else 0.16
     else:  # one_time_expense
         severity_ratios = {"low": 0.10, "moderate": 0.20, "high": 0.30, "critical": 0.42}
         ratio = severity_ratios.get(scenario.severity, 0.20)
@@ -384,25 +630,50 @@ def _is_deposit_scenario(scenario: ScenarioCandidate) -> bool:
     return any(tok in lower_id for tok in ("deposit", "kaution", "bond", "dewa_deposit"))
 
 
+def _semantic_expense_multiplier(choice: ScenarioChoice) -> float:
+    """
+    Determine an economically sensible cost multiplier from choice text semantics
+    rather than blind A/B/C position ordering:
+    - Late fees, scams, unmonitored usage, or luxury upgrades cost MORE (1.25x).
+    - Negotiated, shared, subsidized, or capped options cost LESS (0.55x).
+    - Standard full-settlement options cost 1.0x.
+    """
+    text = f"{choice.label} {choice.summary}".lower()
+    if any(kw in text for kw in _PENALTY_CHOICE_KEYWORDS):
+        return 1.25
+    if any(kw in text for kw in _FRUGAL_CHOICE_KEYWORDS):
+        return 0.55
+    return 1.0
+
+
 def materialize_scenario_event(
     scenario: ScenarioCandidate,
     state: SimulationState,
 ) -> ShockEvent:
     """
     Deterministically convert a Stage 7A ScenarioCandidate into a playable ShockEvent
-    with exact currency-rounded ChoiceOptions, preserving non-financial and recurring semantics.
+    with semantically accurate, currency-rounded ChoiceOptions:
+    - Never uses blind A=1.0/B=0.6/C=0.35 scaling.
+    - Baseline living-cost optimization choices produce recurring expense reductions
+      or 0 incremental cost rather than double-counting baseline monthly burn.
     """
     curr = state.currency_code
     base_mag = _baseline_magnitude_local(scenario, state)
     is_deposit = _is_deposit_scenario(scenario)
     rec_months = scenario.recurring_effect.months_affected
 
-    # Multipliers across choices (A/B/C) so options create genuine trade-offs
-    choice_scales = {"A": 1.0, "B": 0.6, "C": 0.35}
+    opt_deltas = _BASELINE_OPTIMIZATION_DELTAS.get(scenario.id)
+    explicit_scales = _EXPLICIT_SCENARIO_CHOICE_SCALES.get(scenario.id)
+    overrides = _CHOICE_OVERRIDES.get(scenario.id)
+    is_estimate = (
+        scenario.financial_effect.effect_type == "percentage_change"
+        and scenario.financial_effect.percentage_base
+        in ("gross_monthly_income", "net_monthly_income", "taxable_spending", "fx_transfer_amount")
+    ) or scenario.financial_effect.cost_status == "research_pending"
+
     choices: List[ChoiceOption] = []
 
     for ch in scenario.available_choices:
-        scale = choice_scales.get(ch.id, 1.0)
         eff = ch.financial_effect_type
         cost_delta = 0.0
         rec_income_delta = 0.0
@@ -410,27 +681,71 @@ def materialize_scenario_event(
         choice_rec_months: Optional[int] = None
         choice_is_deposit = False
 
-        if eff == "non_financial":
+        if overrides is not None and ch.id in overrides:
+            ov = overrides[ch.id]
+            absolute = "abs" in ov
+            mult = 1.0 if absolute else base_mag
+            cost_delta = round_currency_amount(ov.get("cost", 0.0) * mult, curr)
+            rec_expense_delta = round_currency_amount(ov.get("rec", 0.0) * mult, curr)
+            choice_rec_months = rec_months if rec_expense_delta != 0 else None
+        elif eff == "non_financial":
             cost_delta = 0.0
+        elif opt_deltas is not None and eff == "recurring_expense":
+            # Incremental delta relative to baseline monthly burn:
+            # negative = recurring monthly saving, 0 = baseline unchanged, positive = extra cost
+            factor = opt_deltas.get(ch.id, 0.0)
+            rec_expense_delta = round_currency_amount(base_mag * factor, curr)
+            choice_rec_months = rec_months
         elif eff == "one_time_expense":
+            scale = (
+                explicit_scales[ch.id]
+                if explicit_scales is not None and ch.id in explicit_scales
+                else _semantic_expense_multiplier(ch)
+            )
             cost_delta = -round_currency_amount(base_mag * scale, curr)
-            choice_is_deposit = is_deposit and ch.id == "A"
+            choice_is_deposit = is_deposit and (
+                "escrow" in ch.label.lower()
+                or "deposit" in ch.label.lower()
+                or "bond" in ch.label.lower()
+                or "rbo" in ch.label.lower()
+                or "online" in ch.label.lower()
+            ) and "non-refundable" not in ch.label.lower() and "scam" not in ch.summary.lower()
         elif eff == "one_time_income":
+            scale = (
+                explicit_scales[ch.id]
+                if explicit_scales is not None and ch.id in explicit_scales
+                else 1.0
+            )
             cost_delta = round_currency_amount(base_mag * scale, curr)
         elif eff == "recurring_expense":
-            rec_expense_delta = round_currency_amount(
-                max(0.0, base_mag * (0.45 if scenario.financial_effect.effect_type == "one_time_expense" else scale)),
-                curr,
+            scale = (
+                explicit_scales[ch.id]
+                if explicit_scales is not None and ch.id in explicit_scales
+                else _semantic_expense_multiplier(ch)
             )
+            # When a one-time scenario offers a monthly-payment/instalment choice,
+            # scale to an incremental monthly fraction rather than full lump sum.
+            base_for_rec = (
+                base_mag * 0.40
+                if scenario.financial_effect.effect_type == "one_time_expense"
+                else base_mag
+            )
+            rec_expense_delta = round_currency_amount(base_for_rec * scale, curr)
             choice_rec_months = rec_months
         elif eff == "recurring_income":
-            rec_income_delta = round_currency_amount(
-                max(0.0, base_mag * (1.0 if ch.id == "A" else 0.75)),
-                curr,
+            scale = (
+                explicit_scales[ch.id]
+                if explicit_scales is not None and ch.id in explicit_scales
+                else (1.0 if ch.id == "A" else 0.80)
             )
+            rec_income_delta = round_currency_amount(max(0.0, base_mag * scale), curr)
             choice_rec_months = rec_months
         elif eff == "percentage_change":
-            # Negative impact for taxes/fees unless explicitly positive opportunity
+            scale = (
+                explicit_scales[ch.id]
+                if explicit_scales is not None and ch.id in explicit_scales
+                else _semantic_expense_multiplier(ch)
+            )
             sign = 1.0 if scenario.category == "positive_opportunity" else -1.0
             cost_delta = round_currency_amount(sign * base_mag * scale, curr)
 
@@ -440,7 +755,11 @@ def materialize_scenario_event(
             ChoiceOption(
                 id=ch.id,
                 label=ch.label,
-                description=ch.summary,
+                description=(
+                    f"{ch.summary} (estimated impact)"
+                    if is_estimate and (cost_delta != 0 or rec_expense_delta != 0 or rec_income_delta != 0)
+                    else ch.summary
+                ),
                 cost_delta=cost_delta,
                 recurring_income_delta=rec_income_delta,
                 recurring_expense_delta=rec_expense_delta,
@@ -472,33 +791,39 @@ def materialize_scenario_event(
     )
 
 
-def apply_active_recurring_effects(state: SimulationState) -> Tuple[float, float, List[ActiveRecurringEffect]]:
+def apply_active_recurring_effects(
+    state: SimulationState,
+    *,
+    target_month: Optional[int] = None,
+) -> Tuple[float, float, List[ActiveRecurringEffect]]:
     """
-    Compute net recurring income and recurring expense from effects active in `state.month`
-    (started in an earlier month or explicitly active for this cycle, excluding expired ones).
-    Returns (extra_income_local, extra_expense_local, still_active_effects).
+    Compute net recurring income and net recurring expense change (expenses minus
+    expense reductions) from effects active in `target_month` (defaults to `state.month`).
+    Returns (extra_income_local, net_extra_expense_local, still_active_effects).
+    Note: net_extra_expense_local may be negative when expense reductions exceed additions.
     """
+    eval_month = state.month if target_month is None else target_month
     extra_income = 0.0
-    extra_expense = 0.0
+    net_extra_expense = 0.0
     updated: List[ActiveRecurringEffect] = []
 
     for eff in state.active_recurring_effects:
         if not eff.active:
             continue
-        if eff.end_month is not None and state.month > eff.end_month:
-            # Expired prior to this month
+        if eff.end_month is not None and eval_month > eff.end_month:
             continue
-        # Only apply effects whose start_month <= state.month
-        if eff.start_month <= state.month:
+        if eff.start_month <= eval_month:
             if eff.effect_type == "recurring_income":
                 extra_income += eff.amount_local
             elif eff.effect_type == "recurring_expense":
-                extra_expense += eff.amount_local
+                net_extra_expense += eff.amount_local
+            elif eff.effect_type == "recurring_expense_reduction":
+                net_extra_expense -= eff.amount_local
         updated.append(eff)
 
     return (
         round_currency_amount(extra_income, state.currency_code),
-        round_currency_amount(extra_expense, state.currency_code),
+        round_currency_amount(net_extra_expense, state.currency_code),
         updated,
     )
 
@@ -509,8 +834,8 @@ def register_choice_consequences(
     selected: ChoiceOption,
 ) -> None:
     """
-    Register non-retroactive recurring effects, state flags, refundable deposits,
-    occurrence counters, and validated follow-up event IDs (preventing circular loops).
+    Register non-retroactive recurring effects (expenses, income, or expense reductions),
+    state flags, refundable deposits, occurrence counters, and validated follow-up event IDs.
     """
     if event.event_id:
         state.event_occurrences[event.event_id] = state.event_occurrences.get(event.event_id, 0) + 1
@@ -530,9 +855,6 @@ def register_choice_consequences(
     if selected.triggers_flag and selected.triggers_flag not in state.state_flags:
         state.state_flags.append(selected.triggers_flag)
 
-    # Register newly triggered recurring effects starting NEXT month (never retroactive!)
-    # Exception: permanent recurring_income_delta continues to update monthly_income_local directly
-    # when recurring_months is None, preserving Stage 3-6 compatibility.
     if selected.recurring_income_delta > 0 and selected.recurring_months is not None:
         eff_id = f"rec_inc:{event.event_id or event.title}:{state.month}:{selected.id}"
         if not any(e.id == eff_id for e in state.active_recurring_effects):
@@ -548,8 +870,11 @@ def register_choice_consequences(
                 )
             )
 
-    if selected.recurring_expense_delta > 0:
-        eff_id = f"rec_exp:{event.event_id or event.title}:{state.month}:{selected.id}"
+    if selected.recurring_expense_delta != 0:
+        is_saving = selected.recurring_expense_delta < 0
+        prefix = "rec_sav" if is_saving else "rec_exp"
+        eff_type = "recurring_expense_reduction" if is_saving else "recurring_expense"
+        eff_id = f"{prefix}:{event.event_id or event.title}:{state.month}:{selected.id}"
         if not any(e.id == eff_id for e in state.active_recurring_effects):
             end_m = (
                 min(12, state.month + selected.recurring_months)
@@ -561,15 +886,13 @@ def register_choice_consequences(
                     id=eff_id,
                     source_event_id=event.event_id or event.title,
                     label=f"{event.title} ({selected.label})",
-                    effect_type="recurring_expense",
-                    amount_local=round_currency_amount(selected.recurring_expense_delta, state.currency_code),
+                    effect_type=eff_type,
+                    amount_local=round_currency_amount(abs(selected.recurring_expense_delta), state.currency_code),
                     start_month=state.month + 1,
                     end_month=end_m,
                 )
             )
 
-    # Queue follow-ups from both choice-specific follow_up_ids and scenario follow_up_conditions
-    # while preventing circular chains, unknown IDs, and duplicate queueing.
     candidate_follow_ups: List[str] = list(selected.follow_up_ids)
     if event.event_id and event.event_id in SCENARIOS_BY_ID:
         for fid in SCENARIOS_BY_ID[event.event_id].follow_up_conditions:

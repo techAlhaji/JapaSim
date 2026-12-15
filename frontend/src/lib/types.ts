@@ -46,11 +46,26 @@ export interface ActiveRecurringEffect {
   id: string;
   source_event_id: string;
   label: string;
-  effect_type: "recurring_expense" | "recurring_income";
+  effect_type:
+    | "recurring_expense"
+    | "recurring_income"
+    | "recurring_expense_reduction";
   amount_local: number;
   start_month: number;
   end_month?: number | null;
   active: boolean;
+}
+
+export interface MonthEventSummary {
+  event_id?: string | null;
+  event_title: string;
+  category: string;
+  choice_label: string;
+  cost_delta_local: number;
+  recurring_income_delta_local: number;
+  recurring_expense_delta_local: number;
+  is_refundable_deposit: boolean;
+  stress_delta: number;
 }
 
 export interface ChoiceOption {
@@ -89,6 +104,7 @@ export interface MonthSnapshot {
   event_title: string;
   choice_label: string;
   net_delta_local: number;
+  events?: MonthEventSummary[];
 }
 
 export interface SimulationState {
@@ -132,6 +148,7 @@ export interface SimulationState {
   current_event_index?: number;
   month_event_delta_local?: number;
   month_event_summaries?: string[];
+  month_resolved_events?: MonthEventSummary[];
 }
 
 export interface TurnResponse {

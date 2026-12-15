@@ -1,4 +1,9 @@
 import {
+  CURRENCY_SPECS,
+  CurrencySpec,
+  formatLocalizedCurrency,
+} from "./currencies";
+import {
   CitiesCatalogResponse,
   DestinationProfile,
   LanguageType,
@@ -120,11 +125,66 @@ export async function fetchVerdict(
   return handleResponse<VerdictResponse>(res);
 }
 
+export interface FormatCurrencyOptions {
+  currencyCode?: string;
+  destinationId?: string;
+  includeDecimals?: boolean;
+}
+
+function isSupportedCurrencyCode(
+  code?: string
+): code is CurrencySpec["isoCode"] {
+  return Boolean(code && code.toUpperCase() in CURRENCY_SPECS);
+}
+
 export function formatCurrency(
   amount: number,
   symbol: string,
-  compact = false
+  compact = false,
+  options?: FormatCurrencyOptions
 ): string {
+  const upperCode = options?.currencyCode?.toUpperCase();
+  if (isSupportedCurrencyCode(upperCode)) {
+    const spec = CURRENCY_SPECS[upperCode];
+    const isBerlin = options?.destinationId === "berlin";
+    const decSep = isBerlin ? "," : spec.decimalSeparator;
+    const symPos = isBerlin ? "suffix" : spec.symbolPosition;
+    const symSpace = isBerlin ? true : spec.symbolSpace;
+    const space = symSpace ? " " : "";
+    const sign = amount < 0 ? "-" : "";
+    const abs = Math.abs(amount);
+
+    if (compact && abs >= 1_000_000) {
+      const num = (abs / 1_000_000).toFixed(2).replace(".", decSep);
+      const body =
+        symPos === "suffix"
+          ? `${num}M${space}${spec.symbol}`
+          : `${spec.symbol}${space}${num}M`;
+      return `${sign}${body}`;
+    }
+    if (compact && abs >= 10_000) {
+      const num = (abs / 1_000).toFixed(1).replace(".", decSep);
+      const body =
+        symPos === "suffix"
+          ? `${num}k${space}${spec.symbol}`
+          : `${spec.symbol}${space}${num}k`;
+      return `${sign}${body}`;
+    }
+
+    const hasFraction = Math.abs(abs - Math.round(abs)) >= 1e-6;
+    const includeDecimals =
+      options?.includeDecimals !== undefined
+        ? options.includeDecimals
+        : spec.decimalPrecision === 0
+        ? false
+        : hasFraction;
+
+    return formatLocalizedCurrency(amount, upperCode, {
+      destinationId: options?.destinationId,
+      includeDecimals,
+    });
+  }
+
   const sign = amount < 0 ? "-" : "";
   const abs = Math.abs(amount);
   if (compact && abs >= 1_000_000) {

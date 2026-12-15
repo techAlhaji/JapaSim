@@ -92,16 +92,30 @@ class ResolveDestinationRequest(BaseModel):
 
 
 class ActiveRecurringEffect(BaseModel):
-    """Persistent recurring income or expense registered by a scenario decision."""
+    """Persistent recurring income, expense, or expense-reduction registered by a scenario decision."""
 
     id: str
     source_event_id: str
     label: str
-    effect_type: Literal["recurring_expense", "recurring_income"]
+    effect_type: Literal["recurring_expense", "recurring_income", "recurring_expense_reduction"]
     amount_local: float = Field(..., ge=0)
     start_month: int = Field(..., ge=1, le=13)
     end_month: Optional[int] = Field(default=None, ge=1, le=12)
     active: bool = True
+
+
+class MonthEventSummary(BaseModel):
+    """Structured summary of an individual resolved event within a multi-event month."""
+
+    event_id: Optional[str] = None
+    event_title: str
+    category: str
+    choice_label: str
+    cost_delta_local: float = 0.0
+    recurring_income_delta_local: float = 0.0
+    recurring_expense_delta_local: float = 0.0
+    is_refundable_deposit: bool = False
+    stress_delta: int = 0
 
 
 class ChoiceOption(BaseModel):
@@ -178,6 +192,7 @@ class MonthSnapshot(BaseModel):
     event_title: str
     choice_label: str
     net_delta_local: float
+    events: List[MonthEventSummary] = Field(default_factory=list)
 
 
 class SimulationState(BaseModel):
@@ -222,6 +237,7 @@ class SimulationState(BaseModel):
     current_event_index: int = Field(default=0, ge=0)
     month_event_delta_local: float = 0.0
     month_event_summaries: List[str] = Field(default_factory=list, max_length=8)
+    month_resolved_events: List[MonthEventSummary] = Field(default_factory=list, max_length=8)
 
 
 class StartSimulationRequest(BaseModel):
