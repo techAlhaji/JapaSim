@@ -21,8 +21,12 @@ import SimulationDashboard from "@/components/SimulationDashboard";
 import VerdictCard from "@/components/VerdictCard";
 import SafeImage from "@/components/SafeImage";
 import PreferencesControls from "@/components/PreferencesControls";
+import FlightTakeoffOverlay, {
+  type TakeoffFlightInfo,
+} from "@/components/FlightTakeoffOverlay";
 import { useAppPreferences } from "@/components/AppPreferencesContext";
 import { localizePreset } from "@/lib/i18n";
+import { playSound } from "@/lib/sound";
 import {
   DemoPreset,
   DestinationProfile,
@@ -112,7 +116,7 @@ const CITY_IMAGE_MAP: Record<string, string> = {
 };
 
 export default function HomePage() {
-  const { language, setLanguage, t } = useAppPreferences();
+  const { language, setLanguage, soundEnabled, t } = useAppPreferences();
 
   const [phase, setPhase] = useState<
     "setup" | "playing" | "verdict" | "verdict_error"
@@ -138,6 +142,9 @@ export default function HomePage() {
   const [isStepping, setIsStepping] = useState<boolean>(false);
   const [isGeneratingVerdict, setIsGeneratingVerdict] =
     useState<boolean>(false);
+  const [takeoffFlight, setTakeoffFlight] = useState<TakeoffFlightInfo | null>(
+    null
+  );
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [sessionHydrated, setSessionHydrated] = useState<boolean>(false);
 
@@ -350,8 +357,15 @@ export default function HomePage() {
     setLastStepSummary(summary || null);
 
     if (nextState.status !== "active") {
+      playSound(
+        nextState.status === "survived" ? "victory" : "gameover",
+        soundEnabled
+      );
       await loadVerdictForState(nextState);
     } else {
+      if (simState && nextState.month > simState.month) {
+        playSound("monthAdvance", soundEnabled);
+      }
       setPhase("playing");
     }
   };
@@ -385,16 +399,43 @@ export default function HomePage() {
         ? null
         : activeProfile;
 
-      const turn = await startSimulation({
-        destination: destinationToSend,
-        starting_naira: override ? override.starting_naira : startingNaira,
-        pathway: override ? override.pathway : pathway,
-        language: override ? override.language : language,
-        resolved_profile: resolvedToSend,
-      });
+      const previewProfile =
+        resolvedToSend ||
+        featuredCities.find(
+          (c) =>
+            c.id === destinationToSend.toLowerCase() ||
+            c.city_name.toLowerCase() === destinationToSend.toLowerCase()
+        ) ||
+        null;
 
+      if (previewProfile) {
+        setTakeoffFlight({
+          cityName: previewProfile.city_name,
+          country: previewProfile.country,
+          airportCode: previewProfile.airport_code,
+          flagEmoji: previewProfile.flag_emoji,
+          currencyCode: previewProfile.currency_code,
+        });
+        playSound("takeoff", soundEnabled);
+      }
+
+      const [turn] = await Promise.all([
+        startSimulation({
+          destination: destinationToSend,
+          starting_naira: override ? override.starting_naira : startingNaira,
+          pathway: override ? override.pathway : pathway,
+          language: override ? override.language : language,
+          resolved_profile: resolvedToSend,
+        }),
+        previewProfile
+          ? new Promise((resolve) => setTimeout(resolve, 1650))
+          : Promise.resolve(),
+      ]);
+
+      setTakeoffFlight(null);
       await transitionToEndOrPlay(turn.state, turn.last_step_summary);
     } catch (err) {
+      setTakeoffFlight(null);
       setErrorMsg(
         err instanceof Error ? err.message : t.apiUnreachableError
       );
@@ -673,6 +714,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-cockpit text-telemetry-bright pb-28 lg:pb-14">
+      <FlightTakeoffOverlay flight={takeoffFlight} language={language} />
       {/* Top Avionics Masthead */}
       <header className="bg-cockpit-bay/95 backdrop-blur-sm border-b border-cockpit-bezel sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
@@ -745,9 +787,12 @@ export default function HomePage() {
                   <button
                     key={preset.id}
                     type="button"
-                    onClick={() => handleLaunchPreset(preset)}
+                    onClick={() => {
+                      playSound("click", soundEnabled);
+                      handleLaunchPreset(preset);
+                    }}
                     disabled={isStarting}
-                    className="group text-left bg-cockpit-bay hover:bg-cockpit-elevated border border-cockpit-bezel hover:border-signal-green rounded-xl p-4 sm:p-5 shadow-bay transition-all flex flex-col justify-between disabled:opacity-50"
+                    className="group text-left bg-cockpit-bay hover:bg-cockpit-elevated hover:-translate-y-0.5 active:scale-[0.985] border border-cockpit-bezel hover:border-signal-green rounded-xl p-4 sm:p-5 shadow-bay transition-all duration-150 flex flex-col justify-between disabled:opacity-50"
                   >
                     <div className="w-full">
                       <div className="flex items-center justify-between gap-2 mb-3">
@@ -958,10 +1003,11 @@ export default function HomePage() {
                         type="button"
                         aria-pressed={selected}
                         onClick={() => {
+                          playSound("click", soundEnabled);
                           setSelectedCityId(city.id);
                           setCustomQuery("");
                         }}
-                        className={`group text-left rounded-xl overflow-hidden border transition-all ${
+                        className={`group text-left rounded-xl overflow-hidden border transition-all duration-150 hover:-translate-y-0.5 active:scale-[0.98] ${
                           selected
                             ? "bg-signal-green-tint border-signal-green ring-1 ring-signal-green/40"
                             : "bg-cockpit hover:bg-cockpit-elevated border-cockpit-bezel hover:border-telemetry-dim"
@@ -1071,8 +1117,11 @@ export default function HomePage() {
                       <button
                         key={stack.value}
                         type="button"
-                        onClick={() => setStartingNaira(stack.value)}
-                        className={`px-3 py-2 rounded-lg font-mono text-xs font-bold border transition ${
+                        onClick={() => {
+                          playSound("click", soundEnabled);
+                          setStartingNaira(stack.value);
+                        }}
+                        className={`px-3 py-2 rounded-lg font-mono text-xs font-bold border transition active:scale-95 ${
                           active
                             ? "bg-signal-naija text-white border-signal-green-bright"
                             : "bg-cockpit hover:bg-cockpit-elevated text-telemetry-secondary border-cockpit-bezel"
@@ -1152,8 +1201,11 @@ export default function HomePage() {
                       key={item.id}
                       type="button"
                       aria-pressed={active}
-                      onClick={() => setPathway(item.id)}
-                      className={`text-left rounded-xl p-4 border transition ${
+                      onClick={() => {
+                        playSound("click", soundEnabled);
+                        setPathway(item.id);
+                      }}
+                      className={`text-left rounded-xl p-4 border transition-all duration-150 hover:-translate-y-0.5 active:scale-[0.98] ${
                         active
                           ? "bg-signal-green-tint border-signal-green"
                           : "bg-cockpit hover:bg-cockpit-elevated border-cockpit-bezel"
@@ -1500,8 +1552,12 @@ export default function HomePage() {
                   type="button"
                   onClick={() => handleStartSimulation()}
                   disabled={isStarting || Boolean(nairaValidationError)}
-                  className="w-full py-4 px-5 rounded-xl bg-signal-naija hover:bg-signal-green text-white font-display font-bold text-base sm:text-lg shadow-md transition flex items-center justify-center gap-2.5 disabled:opacity-45 disabled:cursor-not-allowed"
+                  className="group relative overflow-hidden w-full py-4 px-5 rounded-xl bg-signal-naija hover:bg-signal-green hover:-translate-y-0.5 active:scale-[0.985] text-white font-display font-bold text-base sm:text-lg shadow-md hover:shadow-lg transition-all duration-150 flex items-center justify-center gap-2.5 disabled:opacity-45 disabled:cursor-not-allowed"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                  />
                   {isStarting ? (
                     <>
                       <Loader2 className="w-5 h-5 animate-spin" />

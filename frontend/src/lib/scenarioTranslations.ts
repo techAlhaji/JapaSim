@@ -590,6 +590,234 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
       }
     }
   },
+  "uk_man_16_tuition_instalment_fx_squeeze": {
+    "en": {
+      "title": "UK University Tuition Instalment Meets NGN/GBP FX Spread Jump",
+      "description": "Your Manchester university's second-semester international tuition instalment falls due while Naira-to-Pound transfer spreads widen—missing the deadline risks library and portal access suspension.",
+      "choices": {
+        "A": {
+          "label": "Pay Instalment Early via Licensed Tuition Platform",
+          "summary": "Clear university portal hold cleanly while absorbing GBP cash hit."
+        },
+        "B": {
+          "label": "Request University Finance Instalment Extension Plan",
+          "summary": "Split the payment across extra weeks with admin follow-up."
+        },
+        "C": {
+          "label": "Delay Payment Hoping Naira Recovers",
+          "summary": "Risk late-payment surcharge and university portal lock."
+        }
+      }
+    },
+    "pg": {
+      "title": "UK School Fees Instalment Jam Naira/Pound FX Spread Jump",
+      "description": "Your Manchester university second-semester tuition instalment don due as Naira-to-Pound rate spread widen—if you miss am, school fit lock library and portal.",
+      "choices": {
+        "A": {
+          "label": "Pay Tuition Sharp-Sharp via Approved Portal",
+          "summary": "Clear school hold cleanly even though pound balance go drop."
+        },
+        "B": {
+          "label": "Ask University Finance Office for Extra Split",
+          "summary": "Spread payment across extra weeks with small admin follow-up."
+        },
+        "C": {
+          "label": "Delay Payment Hoping Say Naira Go Rise",
+          "summary": "Risk late penalty fee and school portal suspension."
+        }
+      }
+    }
+  },
+  "uk_man_17_dissertation_vs_night_shifts": {
+    "en": {
+      "title": "Manchester Dissertation Deadline Clashes With Weekend Shifts",
+      "description": "Your MSc dissertation submission in Manchester lands the same fortnight your agency offers lucrative weekend care shifts within your 20-hour Student visa cap.",
+      "choices": {
+        "A": {
+          "label": "Pause Shifts One Week to Submit Strong Dissertation",
+          "summary": "Protect academic standing and Graduate Route eligibility."
+        },
+        "B": {
+          "label": "Take Half Shifts & Finish Research Late Nights",
+          "summary": "Earn partial cash boost while managing tight sleep."
+        },
+        "C": {
+          "label": "Work Full 20-Hr Night Shifts & Rush Submission",
+          "summary": "Maximize immediate GBP pay at high academic burnout risk."
+        }
+      }
+    },
+    "pg": {
+      "title": "Manchester Dissertation Deadline Jam Weekend Care Shifts",
+      "description": "Your MSc dissertation submission land same fortnight agency offer sweet weekend shifts inside your 20-hour Student visa cap.",
+      "choices": {
+        "A": {
+          "label": "Pause Shifts One Week Finish Strong Dissertation",
+          "summary": "Protect grades and your future Graduate Route visa."
+        },
+        "B": {
+          "label": "Run Half Shifts & Type Research Late Night",
+          "summary": "Collect small cash while managing tight sleep."
+        },
+        "C": {
+          "label": "Work Full 20-Hr Night Shifts & Rush Paper",
+          "summary": "Collect full pound pay with heavy academic burnout risk."
+        }
+      }
+    }
+  },
+  "uk_man_18_cos_sponsorship_salary_wall": {
+    "en": {
+      "title": "UK Skilled Worker CoS Minimum Salary Threshold Screening",
+      "description": "Two promising Manchester interviews stall when HR confirms the role's salary falls below the UK Skilled Worker visa sponsorship threshold, forcing you to refocus on licensed sponsors.",
+      "choices": {
+        "A": {
+          "label": "Filter Strictly by Official UK Register of Licensed Sponsors",
+          "summary": "Target NHS Trusts, Manchester tech firms, and verified CoS sponsors."
+        },
+        "B": {
+          "label": "Invest in UK Industry Certification to Hit Salary Band",
+          "summary": "Spend upfront GBP to qualify for higher-tier sponsored roles."
+        },
+        "C": {
+          "label": "Keep Applying Blindly to Small Unlicensed Firms",
+          "summary": "Burn weeks of job-hunt energy and savings runway."
+        }
+      }
+    },
+    "pg": {
+      "title": "UK Skilled Worker CoS Minimum Salary Threshold Block",
+      "description": "Two solid Manchester interviews pause once HR confirm say salary no reach UK Skilled Worker visa sponsorship threshold, forcing sharper focus.",
+      "choices": {
+        "A": {
+          "label": "Filter Strictly Inside UK Licensed Sponsor List",
+          "summary": "Target NHS Trusts, Manchester tech firms, and verified CoS companies."
+        },
+        "B": {
+          "label": "Pay UK Certification to Climb Salary Band",
+          "summary": "Invest upfront pounds to qualify for higher sponsored roles."
+        },
+        "C": {
+          "label": "Keep Sending CVs to Small Unlicensed Firms",
+          "summary": "Waste weeks of job-hunt strength and cash runway."
+        }
+      }
+    }
+  },
+  "uk_man_19_zero_hour_agency_shift_cut": {
+    "en": {
+      "title": "Greater Manchester Zero-Hours Agency Cuts Weekly Shifts",
+      "description": "After a quiet retail week around Trafford Park, your temp agency cancels three scheduled zero-hour shifts at short notice, creating an immediate cashflow dip.",
+      "choices": {
+        "A": {
+          "label": "Register With Two Backup Manchester Agencies Immediately",
+          "summary": "Diversify shift sources across logistics, events, and care."
+        },
+        "B": {
+          "label": "Cover Shortfall From GBP Buffer & Focus on Interviews",
+          "summary": "Use emergency savings to keep full-time job search moving."
+        },
+        "C": {
+          "label": "Wait Passively for Original Agency to Call Back",
+          "summary": "Lose another week of income while fixed rent keeps running."
+        }
+      }
+    },
+    "pg": {
+      "title": "Greater Manchester Zero-Hours Agency Cut Your Weekly Shifts",
+      "description": "After quiet week around Trafford Park, your temp agency cancel three zero-hour shifts sharply without notice, creating sudden cash gap.",
+      "choices": {
+        "A": {
+          "label": "Register Two Backup Manchester Agencies Sharp-Sharp",
+          "summary": "Spread shift chances across warehouse, events, and care."
+        },
+        "B": {
+          "label": "Use Pound Buffer & Focus on Full-Time Interviews",
+          "summary": "Let savings hold rent while pushing main job search."
+        },
+        "C": {
+          "label": "Sit Down Wait for Old Agency to Call Back",
+          "summary": "Lose extra week pay while fixed rent still dey count."
+        }
+      }
+    }
+  },
+  "uk_man_20_uk_workplace_pension_auto_enrol": {
+    "en": {
+      "title": "UK Workplace Pension Auto-Enrolment Deducts 5% After Month 3",
+      "description": "At Month 3, your Manchester employer auto-enrols you into the UK workplace pension (5% employee contribution plus 3% employer match), trimming your monthly net GBP payslip.",
+      "choices": {
+        "A": {
+          "label": "Stay Enrolled & Capture Free 3% Employer Pension Match",
+          "summary": "Keep long-term tax-relieved wealth building intact."
+        },
+        "B": {
+          "label": "Trim Discretionary Spend to Offset 5% Payslip Dip",
+          "summary": "Adjust monthly budget cleanly without sacrificing employer match."
+        },
+        "C": {
+          "label": "Opt Out Temporarily to Maximize Short-Term Cash",
+          "summary": "Preserve monthly cashflow now while forfeiting free employer match."
+        }
+      }
+    },
+    "pg": {
+      "title": "UK Workplace Pension Auto-Enrol Cut 5% From Month-3 Payslip",
+      "description": "At Month 3, your Manchester company auto-enrol you for UK workplace pension (5% your pay + 3% free company match), trimming monthly take-home small.",
+      "choices": {
+        "A": {
+          "label": "Stay Inside Pension & Collect Free 3% Employer Match",
+          "summary": "Keep tax-free long-term savings growing steady."
+        },
+        "B": {
+          "label": "Trim Small Flex Spending Cover the 5% Dip",
+          "summary": "Balance budget smoothly without throwing away company match."
+        },
+        "C": {
+          "label": "Opt Out Small Time to Hold Full Monthly Cash",
+          "summary": "Protect short-term pounds, though you miss free 3% match."
+        }
+      }
+    }
+  },
+  "uk_man_21_skilled_worker_probation_lockin": {
+    "en": {
+      "title": "6-Month Sponsored Probation & 60-Day Visa Curtailment Pressure",
+      "description": "Your Manchester team enters a demanding delivery sprint right before your 6-month probation review—knowing a Skilled Worker termination triggers a 60-day UKVI curtailment window.",
+      "choices": {
+        "A": {
+          "label": "Schedule Clear Probation Check-Ins & Document Deliverables",
+          "summary": "Pass probation smoothly without burning out."
+        },
+        "B": {
+          "label": "Pay for Fast UK Domain Coaching & Put In Extra Hours",
+          "summary": "Invest small cash to lock strong review and salary step-up."
+        },
+        "C": {
+          "label": "Grind 60-Hour Weeks Solo Without Feedback",
+          "summary": "Pass sprint at heavy personal stress and fatigue cost."
+        }
+      }
+    },
+    "pg": {
+      "title": "6-Month UK Sponsored Probation & 60-Day Curtailment Pressure",
+      "description": "Your Manchester team enter tight sprint just before 6-month probation review—and you know Skilled Worker job loss trigger 60-day UKVI clock.",
+      "choices": {
+        "A": {
+          "label": "Lock Clear Check-Ins With Manager & Document Work",
+          "summary": "Pass probation cleanly without destroying your health."
+        },
+        "B": {
+          "label": "Invest Small Cash in UK Domain Coaching",
+          "summary": "Sharpen delivery fast for strong review and pay rise."
+        },
+        "C": {
+          "label": "Grind 60-Hour Weeks Quietly Without Asking Help",
+          "summary": "Deliver sprint while pushing stress and fatigue way up."
+        }
+      }
+    }
+  },
   "ca_tor_01_sin_application_onboarding": {
     "en": {
       "title": "Service Canada SIN Processing & Temporary '9'-Series Onboarding",
@@ -1156,6 +1384,234 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
         "C": {
           "label": "Combine With Campus Career Mentorship",
           "summary": "Set up strong full-time conversion before graduation."
+        }
+      }
+    }
+  },
+  "ca_tor_16_international_tuition_fx_due": {
+    "en": {
+      "title": "Ontario College/University International Tuition Deadline & FX Hit",
+      "description": "Next semester's international student tuition instalment is due at your Toronto institution, and bank wire / Flywire CAD conversion costs bite hard into your Naira reserve.",
+      "choices": {
+        "A": {
+          "label": "Settle Tuition Instalment Before Registrar Late Fee",
+          "summary": "Keep course enrolment active and study permit compliant."
+        },
+        "B": {
+          "label": "Arrange Official Student Financial Aid Instalment Plan",
+          "summary": "Spread payment pressure across the semester cleanly."
+        },
+        "C": {
+          "label": "Miss Deadline & Incur Registrar Late Penalty",
+          "summary": "Add avoidable CAD penalty fees and enrolment hold stress."
+        }
+      }
+    },
+    "pg": {
+      "title": "Ontario College International Tuition Due & Wire FX Bite",
+      "description": "Next semester international tuition drop at your Toronto school, and bank/Flywire CAD transfer fees chop hard into Naira reserve.",
+      "choices": {
+        "A": {
+          "label": "Clear Tuition Before Registrar Late Fee Drop",
+          "summary": "Keep course registration active and study permit safe."
+        },
+        "B": {
+          "label": "Apply Official Financial Aid Instalment Split",
+          "summary": "Spread tuition payment across semester cleanly."
+        },
+        "C": {
+          "label": "Miss Deadline & Collect Registrar Late Charge",
+          "summary": "Add avoidable CAD penalty and registration hold stress."
+        }
+      }
+    }
+  },
+  "ca_tor_17_pgwp_fulltime_status_risk": {
+    "en": {
+      "title": "Full-Time Study Load Rule Protects Your Future PGWP",
+      "description": "Midway through a tough Toronto winter term, you're tempted to drop a course to pick up extra shifts—but dropping below full-time status outside your final term can disqualify you from a PGWP.",
+      "choices": {
+        "A": {
+          "label": "Keep Full-Time Enrolment & Use Free Campus Tutoring",
+          "summary": "Protect Post-Graduation Work Permit eligibility completely."
+        },
+        "B": {
+          "label": "Cut Shift Hours Briefly & Trim Discretionary Budget",
+          "summary": "Tighten spending for 3 weeks to pass every required course."
+        },
+        "C": {
+          "label": "Overload Shifts & Barely Scrape Assignments",
+          "summary": "Spike academic burnout while risking course failure."
+        }
+      }
+    },
+    "pg": {
+      "title": "Full-Time Study Load Rule Guard Your Future PGWP",
+      "description": "Inside tough Toronto winter term, mind dey tell you drop one course work more shifts—but dropping part-time fit scatter your PGWP eligibility.",
+      "choices": {
+        "A": {
+          "label": "Keep Full-Time Load & Use Free Campus Tutoring",
+          "summary": "Guard Post-Graduation Work Permit eligibility 100%."
+        },
+        "B": {
+          "label": "Trim Shifts 3 Weeks & Tighten Flex Spending",
+          "summary": "Pass every required course without touching legal status."
+        },
+        "C": {
+          "label": "Push Heavy Shifts & Rush Coursework",
+          "summary": "Spike burnout and risk failing core classes."
+        }
+      }
+    }
+  },
+  "ca_tor_18_gta_survival_gig_winter_slump": {
+    "en": {
+      "title": "Post-Holiday GTA Retail & Delivery Shift Slump",
+      "description": "After peak retail season in Toronto, part-time warehouse and courier shifts dry up across the GTA while monthly rent and TTC fares remain unchanged.",
+      "choices": {
+        "A": {
+          "label": "Pivot Quickly to Hospital/Logistics Temp Agencies",
+          "summary": "Stabilize survival shifts across North York and Mississauga."
+        },
+        "B": {
+          "label": "Bridge Shortfall From CAD Buffer & Double Down on Interviews",
+          "summary": "Use runway deliberately to land a full-time salaried role."
+        },
+        "C": {
+          "label": "Rely Only on Low-Yield Delivery Apps in Freezing Snow",
+          "summary": "Exhaust energy for thin post-expense CAD returns."
+        }
+      }
+    },
+    "pg": {
+      "title": "Post-Holiday GTA Warehouse & Delivery Shift Slump",
+      "description": "After holiday rush in Toronto, temp warehouse and courier shifts drop across GTA while monthly rent and TTC fares no budge.",
+      "choices": {
+        "A": {
+          "label": "Switch Fast to Hospital & Logistics Temp Agencies",
+          "summary": "Keep steady survival hours across North York and Mississauga."
+        },
+        "B": {
+          "label": "Bridge From CAD Buffer & Push Salaried Interviews",
+          "summary": "Use runway wisely to land permanent corporate role."
+        },
+        "C": {
+          "label": "Stay Only on Slow Delivery Apps Inside Snow",
+          "summary": "Drain body strength for tiny net CAD return."
+        }
+      }
+    }
+  },
+  "ca_tor_19_express_entry_crs_ielts_retake": {
+    "en": {
+      "title": "Express Entry CRS Cut-Off Pushes CELPIP/IELTS or French Prep",
+      "description": "Recent IRCC Express Entry draw scores stay high—forcing you to decide whether to spend CAD on a CELPIP/IELTS retake or structured French TEF coaching to stay competitive.",
+      "choices": {
+        "A": {
+          "label": "Book CELPIP/IELTS Retake With Structured Self-Prep",
+          "summary": "Boost CRS score cleanly at moderate exam fee."
+        },
+        "B": {
+          "label": "Use Free Toronto Public Library French & Career Resources",
+          "summary": "Save cash upfront while building long-term PR points."
+        },
+        "C": {
+          "label": "Ignore Permit Expiry Timeline While Job Hunting",
+          "summary": "Build mounting immigration anxiety later in Year 1."
+        }
+      }
+    },
+    "pg": {
+      "title": "High Express Entry CRS Cut-Off Push CELPIP/IELTS or French Prep",
+      "description": "Recent IRCC Express Entry draws stay high—making you weigh paying CAD for CELPIP/IELTS retake or structured French TEF lessons.",
+      "choices": {
+        "A": {
+          "label": "Pay CELPIP/IELTS Retake After Solid Self-Prep",
+          "summary": "Push CRS score higher with reasonable exam cost."
+        },
+        "B": {
+          "label": "Use Free Toronto Public Library French & Job Labs",
+          "summary": "Save cash today while building long-term PR points."
+        },
+        "C": {
+          "label": "Ignore Permit Clock While Still Hunting Job",
+          "summary": "Allow heavy immigration stress pile up later."
+        }
+      }
+    }
+  },
+  "ca_tor_20_cpp_ei_payroll_deduction_surprise": {
+    "en": {
+      "title": "CPP & EI Statutory Payroll Deductions Trim Bi-Weekly Toronto Pay",
+      "description": "Your salaried Toronto payslip deducts Canada Pension Plan (CPP), CPP2, and Employment Insurance (EI) alongside federal and Ontario tax—making net pay feel tighter until annual caps clear.",
+      "choices": {
+        "A": {
+          "label": "Align Fixed Bills to True Bi-Weekly Net Paycheck",
+          "summary": "Budget calmly on 2 paychecks/month and save the 2 extra annual paychecks."
+        },
+        "B": {
+          "label": "Verify TD1 / TD1ON Tax Credit Forms With HR",
+          "summary": "Ensure federal and Ontario personal credits are properly applied."
+        },
+        "C": {
+          "label": "Overspend Assuming Gross Annual Salary Equals Net",
+          "summary": "Create avoidable monthly credit-card pressure."
+        }
+      }
+    },
+    "pg": {
+      "title": "CPP & EI Statutory Cuts Shrink Bi-Weekly Toronto Paycheck",
+      "description": "Your salaried Toronto payslip deduct Canada Pension Plan (CPP) and Employment Insurance (EI) plus tax—making net pay feel tighter early in the year.",
+      "choices": {
+        "A": {
+          "label": "Budget Strictly on 2 Net Paychecks Per Month",
+          "summary": "Stay calm and bank the 2 bonus bi-weekly paychecks each year."
+        },
+        "B": {
+          "label": "Check TD1 / TD1ON Tax Credit Forms With HR",
+          "summary": "Confirm federal and Ontario tax credits active properly."
+        },
+        "C": {
+          "label": "Spend Like Gross Annual Salary Na Net Cash",
+          "summary": "Run avoidable monthly credit-card pressure."
+        }
+      }
+    }
+  },
+  "ca_tor_21_toronto_corporate_probation_sprint": {
+    "en": {
+      "title": "90-Day Ontario Corporate Probation & Closed-Permit Expectations",
+      "description": "Your first 90 days at a downtown Toronto employer come with intense onboarding deliverables and hybrid Bay Street office days under Ontario's probationary period.",
+      "choices": {
+        "A": {
+          "label": "Set Bi-Weekly Manager Alignment & Deliver Predictably",
+          "summary": "Clear 90-day probation cleanly with strong standing."
+        },
+        "B": {
+          "label": "Invest in Commute-Ready Winter Office Wardrobe",
+          "summary": "Spend modest CAD once to stay sharp on Bay Street."
+        },
+        "C": {
+          "label": "Pull Unsustainable Late Nights Without Asking Help",
+          "summary": "Clear probation while spiking early burnout."
+        }
+      }
+    },
+    "pg": {
+      "title": "90-Day Ontario Probation & Bay Street Hybrid Sprint",
+      "description": "First 90 days at downtown Toronto firm bring tight onboarding targets and hybrid Bay Street commute under Ontario probation rules.",
+      "choices": {
+        "A": {
+          "label": "Do Bi-Weekly Manager Sync & Deliver Steady",
+          "summary": "Pass 90-day probation cleanly with strong office reputation."
+        },
+        "B": {
+          "label": "Buy Sharp Winter Office Coat & Boots Once",
+          "summary": "Spend modest CAD once to handle Bay Street commute comfortably."
+        },
+        "C": {
+          "label": "Burn Late Nights Solo Without Asking Clarity",
+          "summary": "Clear probation while pushing early burnout high."
         }
       }
     }
@@ -1730,6 +2186,234 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
       }
     }
   },
+  "de_ber_16_semesterbeitrag_re_enrolment": {
+    "en": {
+      "title": "Berlin University Semesterbeitrag (Re-Enrolment) Deadline",
+      "description": "Even though Berlin public universities charge zero tuition, your mandatory Semesterbeitrag (student union + Semesterticket fee) is due—missing it triggers automatic exmatriculation.",
+      "choices": {
+        "A": {
+          "label": "Transfer Semesterbeitrag Immediately via SEPA",
+          "summary": "Lock re-enrolment and nationwide student transit pass cleanly."
+        },
+        "B": {
+          "label": "Apply for Student Hardship Fee Deferral Office",
+          "summary": "Buy extra weeks with university social office paperwork."
+        },
+        "C": {
+          "label": "Miss Re-Enrolment Window & Pay Late Admin Fine",
+          "summary": "Risk student-status freeze and avoidable late penalty."
+        }
+      }
+    },
+    "pg": {
+      "title": "Berlin University Semesterbeitrag (Re-Enrolment) Payment Due",
+      "description": "Even though Berlin public university no charge tuition, compulsory Semesterbeitrag (union + Semesterticket fee) due—missing am mean exmatriculation.",
+      "choices": {
+        "A": {
+          "label": "Send Semesterbeitrag Sharp-Sharp via SEPA",
+          "summary": "Lock next term registration and nationwide student transit pass."
+        },
+        "B": {
+          "label": "Ask University Social Office for Short Extension",
+          "summary": "Get extra weeks with student hardship paperwork."
+        },
+        "C": {
+          "label": "Miss Re-Enrolment Window & Pay Late Fine",
+          "summary": "Risk student-status block and extra admin surcharge."
+        }
+      }
+    }
+  },
+  "de_ber_17_german_exam_period_vs_werkstudent": {
+    "en": {
+      "title": "German Prüfungsphase (Exam Block) vs. Werkstudent Hours",
+      "description": "Intense written exams (Klausuren) hit at your Berlin university, forcing you to cut back Werkstudent shifts to protect ECTS credit progress required for LEA permit renewal.",
+      "choices": {
+        "A": {
+          "label": "Request Exam-Week Reduced Werkstudent Roster",
+          "summary": "Protect exam pass rate and stay within German study rules."
+        },
+        "B": {
+          "label": "Join University Study Group & Keep Half Shifts",
+          "summary": "Balance grades and modest EUR income."
+        },
+        "C": {
+          "label": "Work Max 20 Hours Through Exam Week",
+          "summary": "Risk failing core Klausuren and delaying graduation."
+        }
+      }
+    },
+    "pg": {
+      "title": "German Prüfungsphase Exam Block vs. Werkstudent Shift Hours",
+      "description": "Heavy written exams (Klausuren) hit your Berlin school, forcing you trim Werkstudent hours so ECTS credits stay healthy for LEA permit renewal.",
+      "choices": {
+        "A": {
+          "label": "Request Lighter Exam-Week Werkstudent Schedule",
+          "summary": "Guard exam pass rate and stay clean on German study rules."
+        },
+        "B": {
+          "label": "Join Campus Study Group & Keep Half Shifts",
+          "summary": "Balance grades and steady small Euro pay."
+        },
+        "C": {
+          "label": "Push Full 20 Hours Straight Through Exam Week",
+          "summary": "Risk failing core Klausuren and stretching degree."
+        }
+      }
+    }
+  },
+  "de_ber_18_chancenkarte_jobseeker_clock": {
+    "en": {
+      "title": "Chancenkarte / Job-Seeker Permit Clock & Anabin Degree Check",
+      "description": "Your Berlin job-seeker runway is ticking while a German HR team asks for formal ZAB / Anabin recognition of your Nigerian degree before issuing a full-time contract.",
+      "choices": {
+        "A": {
+          "label": "Print Free Anabin Match or File ZAB Evaluation Immediately",
+          "summary": "Remove HR degree-recognition friction for Berlin employers."
+        },
+        "B": {
+          "label": "Target Berlin Startups Accepting Direct English Portfolios",
+          "summary": "Keep zero-fee momentum while ZAB processes."
+        },
+        "C": {
+          "label": "Delay Degree Recognition Until Final Offer",
+          "summary": "Risk losing a contract waiting weeks for ZAB paperwork."
+        }
+      }
+    },
+    "pg": {
+      "title": "Chancenkarte / Job-Seeker Clock & Anabin Degree Check",
+      "description": "Berlin job-seeker months dey run while German HR ask formal ZAB / Anabin recognition of your Naija university degree before signing contract.",
+      "choices": {
+        "A": {
+          "label": "Print Free Anabin Match or Pay €208 ZAB Check Now",
+          "summary": "Clear German HR degree barrier sharp-sharp."
+        },
+        "B": {
+          "label": "Target English Berlin Startups Accepting Portfolios",
+          "summary": "Keep zero-fee job momentum while ZAB dey process."
+        },
+        "C": {
+          "label": "Wait Till Final Offer Before Checking Anabin",
+          "summary": "Risk losing offer waiting weeks for ZAB certificate."
+        }
+      }
+    }
+  },
+  "de_ber_19_minijob_538_cap_juggle": {
+    "en": {
+      "title": "Surviving on Berlin Minijob Earnings + Voluntary GKV Premium",
+      "description": "While hunting for a full-time Berlin role, your part-time Minijob covers groceries and transit—but paying voluntary public health insurance out of pocket keeps cash margins razor-thin.",
+      "choices": {
+        "A": {
+          "label": "Upgrade to Midi-Job (Sozialversicherungspflichtig) Role",
+          "summary": "Unlock employer-split GKV health insurance while job hunting."
+        },
+        "B": {
+          "label": "Keep Lean WG Budget & Bridge From Arrival Reserve",
+          "summary": "Preserve interview focus without burning out."
+        },
+        "C": {
+          "label": "Ignore GKV Monthly Direct Debit Notice",
+          "summary": "Accumulate health-fund arrears and late reminders."
+        }
+      }
+    },
+    "pg": {
+      "title": "Managing Berlin Minijob Pay + Voluntary GKV Health Insurance",
+      "description": "While hunting full-time Berlin job, Minijob pay cover food and BVG—but paying voluntary GKV health insurance yourself keep cash margin very tight.",
+      "choices": {
+        "A": {
+          "label": "Move to Midi-Job Role With Employer Health Split",
+          "summary": "Unlock company-shared GKV health cover while interviewing."
+        },
+        "B": {
+          "label": "Keep Lean WG Spending & Bridge From Arrival Cash",
+          "summary": "Protect full-time interview focus cleanly."
+        },
+        "C": {
+          "label": "Ignore Monthly GKV SEPA Notice",
+          "summary": "Pile up health-insurance arrears and reminder charges."
+        }
+      }
+    }
+  },
+  "de_ber_20_blue_card_employer_change_lea": {
+    "en": {
+      "title": "Year-1 EU Blue Card Employer-Change Notification to LEA",
+      "description": "A rival Berlin tech firm offers a stronger salary in Month 8—but changing employers during your first 12 months on an EU Blue Card requires formal notification to Berlin's LEA Ausländerbehörde.",
+      "choices": {
+        "A": {
+          "label": "Notify Berlin LEA Properly & Negotiate Internal Match First",
+          "summary": "Secure higher net pay cleanly without permit disruption."
+        },
+        "B": {
+          "label": "Accept External Offer & File LEA Notification Online",
+          "summary": "Step up salary while waiting for 30-day LEA review window."
+        },
+        "C": {
+          "label": "Stay Put Without Leveraging the Market Benchmark",
+          "summary": "Keep zero admin friction while leaving salary growth on the table."
+        }
+      }
+    },
+    "pg": {
+      "title": "Year-1 EU Blue Card Job Switch Notice to Berlin LEA",
+      "description": "Another Berlin tech firm offer better salary in Month 8—changing company inside first 12 months on EU Blue Card require formal LEA Ausländerbehörde notice.",
+      "choices": {
+        "A": {
+          "label": "File LEA Notice Cleanly & Ask Current Firm Match",
+          "summary": "Secure stronger monthly Euro pay with zero permit drama."
+        },
+        "B": {
+          "label": "Take New Offer & Submit LEA Change Online",
+          "summary": "Jump salary smoothly while waiting 30-day LEA review."
+        },
+        "C": {
+          "label": "Stay Quiet Without Using Your Market Value",
+          "summary": "Zero admin stress, though you leave extra salary behind."
+        }
+      }
+    }
+  },
+  "de_ber_21_german_probezeit_relocation_tax": {
+    "en": {
+      "title": "Navigating 6-Month Probezeit & Saving Umzugskosten Tax Receipts",
+      "description": "Your Berlin employment contract carries a standard 6-month Probezeit (2-week notice period). Meanwhile, keeping flights, deposit, and work-setup receipts can unlock German tax deductions.",
+      "choices": {
+        "A": {
+          "label": "Archive All Flight/Setup Receipts & Lock 90-Day Manager Goals",
+          "summary": "Protect probation and maximize next year's Finanzamt refund."
+        },
+        "B": {
+          "label": "Join German Tech/Worker Union & Legal Insurance (Rechtsschutz)",
+          "summary": "Add modest monthly peace of mind for workplace/tenancy rights."
+        },
+        "C": {
+          "label": "Discard Arrival Receipts & Wing Probation Reviews",
+          "summary": "Miss legitimate tax deductions and increase probation anxiety."
+        }
+      }
+    },
+    "pg": {
+      "title": "6-Month German Probezeit & Keeping Umzugskosten Tax Receipts",
+      "description": "Your Berlin job carry 6-month Probezeit (2-week notice rule), and saving flight, deposit, and work-setup receipts unlock solid German tax refund.",
+      "choices": {
+        "A": {
+          "label": "Save Every Arrival Receipt & Lock 90-Day Goals",
+          "summary": "Pass Probezeit cleanly and boost next year Finanzamt refund."
+        },
+        "B": {
+          "label": "Get Legal Protection Insurance (Rechtsschutz)",
+          "summary": "Pay small amount for solid workplace and tenant backing."
+        },
+        "C": {
+          "label": "Throw Receipts Away & Wing Probation Check-Ins",
+          "summary": "Lose legal tax deductions and carry extra probation worry."
+        }
+      }
+    }
+  },
   "us_hou_01_ssn_and_credit_deposit_wall": {
     "en": {
       "title": "No US Credit Score Triggers Higher Houston Apartment Deposit",
@@ -2296,6 +2980,234 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
         "C": {
           "label": "Lock Tuition Savings Inside Emergency Buffer",
           "summary": "Protect against summer AC spikes and hospital deductibles."
+        }
+      }
+    }
+  },
+  "us_hou_16_f1_sevis_full_course_load": {
+    "en": {
+      "title": "F-1 SEVIS Full-Course-Load Rule & Semester Tuition Billing",
+      "description": "Your Houston university bursar posts next semester's international tuition and mandatory student health insurance charge—staying enrolled full-time is compulsory to keep your F-1 SEVIS record active.",
+      "choices": {
+        "A": {
+          "label": "Enroll in University 4-Part Tuition Payment Plan",
+          "summary": "Keep SEVIS active cleanly while smoothing USD cashflow."
+        },
+        "B": {
+          "label": "Clear Full Semester Balance Upfront",
+          "summary": "Avoid instalment admin fees with a heavier immediate cash bite."
+        },
+        "C": {
+          "label": "Delay Payment Past Bursar Drop Date",
+          "summary": "Risk class drop and urgent DSO SEVIS intervention."
+        }
+      }
+    },
+    "pg": {
+      "title": "F-1 SEVIS Full-Time Credit Mandate & Bursar Tuition Bill",
+      "description": "Houston university bursar drop next term international tuition and student health bill—staying full-time mandatory to protect F-1 SEVIS status.",
+      "choices": {
+        "A": {
+          "label": "Join University 4-Part Tuition Payment Plan",
+          "summary": "Keep SEVIS active cleanly while easing single-month USD hit."
+        },
+        "B": {
+          "label": "Pay Full Semester Balance Once",
+          "summary": "Avoid instalment fees with heavier upfront cash bite."
+        },
+        "C": {
+          "label": "Miss Bursar Drop Date",
+          "summary": "Risk class deregistration and urgent DSO SEVIS panic."
+        }
+      }
+    }
+  },
+  "us_hou_17_campus_20hr_cap_break_planning": {
+    "en": {
+      "title": "F-1 On-Campus 20-Hour Cap vs. Unauthorized Off-Campus Temptation",
+      "description": "During the Houston semester, F-1 rules restrict you strictly to 20 hours/week on campus—a local acquaintance offers cash off-campus shifts that would violate US immigration law.",
+      "choices": {
+        "A": {
+          "label": "Decline Cash Off-Campus Work & Apply Higher-Pay Campus Lab",
+          "summary": "Keep F-1 status spotless for future CPT/OPT and H-1B."
+        },
+        "B": {
+          "label": "Consult DSO About Legal CPT Eligibility Next Term",
+          "summary": "Plan authorized paid industry work cleanly."
+        },
+        "C": {
+          "label": "Trim Groceries & Stay Strictly Within Campus Pay",
+          "summary": "Stretch USD buffer tightly without legal risk."
+        }
+      }
+    },
+    "pg": {
+      "title": "F-1 Strict 20-Hr Campus Cap vs. Illegal Off-Campus Cash Offer",
+      "description": "During Houston semester, F-1 visa strictly allow 20 hrs/week on campus—one acquaintance offer off-campus cash shift wey fit cancel your US visa.",
+      "choices": {
+        "A": {
+          "label": "Reject Off-Campus Cash & Chase Higher-Pay Campus Lab",
+          "summary": "Keep F-1 record spotless for future CPT, OPT, and H-1B."
+        },
+        "B": {
+          "label": "Meet DSO Early to Plan Legal CPT Next Term",
+          "summary": "Line up authorized paid industry internship cleanly."
+        },
+        "C": {
+          "label": "Tighten Groceries & Live Strictly Inside Campus Pay",
+          "summary": "Guard USD reserve safely with zero immigration risk."
+        }
+      }
+    }
+  },
+  "us_hou_18_opt_90day_unemployment_countdown": {
+    "en": {
+      "title": "USCIS OPT 90-Day Unemployment Clock Ticks Upward",
+      "description": "Your post-completion OPT unemployment counter climbs while Houston corporate interviews drag across multiple rounds—reaching 90 cumulative unemployment days ends OPT status.",
+      "choices": {
+        "A": {
+          "label": "Take Qualified Contract / Unpaid Research Role in Field",
+          "summary": "Stop the 90-day OPT clock legally while closing salaried offers."
+        },
+        "B": {
+          "label": "Invest in Targeted Houston Career Coach & Mock Interviews",
+          "summary": "Spend modest USD to accelerate final-round conversion."
+        },
+        "C": {
+          "label": "Wait Only for Dream Fortune-500 Callback",
+          "summary": "Let the 90-day OPT clock climb dangerously close to limit."
+        }
+      }
+    },
+    "pg": {
+      "title": "USCIS OPT 90-Day Unemployment Clock Dey Count Up",
+      "description": "Your post-completion OPT unemployment days keep climbing as Houston interviews stretch across rounds—passing 90 days end OPT legal status.",
+      "choices": {
+        "A": {
+          "label": "Take Legal Field Contract / Research Role Sharp-Sharp",
+          "summary": "Pause the 90-day OPT clock cleanly while closing salaried offers."
+        },
+        "B": {
+          "label": "Pay Houston Career Coach for Mock Interviews",
+          "summary": "Spend modest USD to convert final rounds faster."
+        },
+        "C": {
+          "label": "Wait Strictly for Dream Fortune-500 Email",
+          "summary": "Let 90-day OPT clock climb dangerously near redline."
+        }
+      }
+    }
+  },
+  "us_hou_19_us_credential_evaluation_fees": {
+    "en": {
+      "title": "WES Credential Evaluation & Texas Licensing Exam Fees",
+      "description": "Houston hospitals, engineering consultancies, and finance teams require a NACES/WES course-by-course evaluation or Texas board exam registration before advancing your application.",
+      "choices": {
+        "A": {
+          "label": "Complete WES Evaluation & Target Verified Houston Employers",
+          "summary": "Unlock regulated salaried roles across Texas Medical Center & Energy Corridor."
+        },
+        "B": {
+          "label": "Target Non-Licensed Tech/Operations Roles First",
+          "summary": "Build USD income first before paying full licensing fees."
+        },
+        "C": {
+          "label": "Delay Credentialing While Burning Monthly Rent",
+          "summary": "Prolong job hunt and drain savings runway."
+        }
+      }
+    },
+    "pg": {
+      "title": "WES Degree Evaluation & Texas Licensing Board Fees",
+      "description": "Houston hospitals, engineering firms, and finance teams ask for NACES/WES course-by-course evaluation or Texas board exam fees before moving forward.",
+      "choices": {
+        "A": {
+          "label": "Pay WES Evaluation & Target Licensed Houston Sponsors",
+          "summary": "Open regulated salaried roles in Med Center & Energy Corridor."
+        },
+        "B": {
+          "label": "Target Non-Licensed Tech/Ops Roles First",
+          "summary": "Earn USD first before funding full board licensing."
+        },
+        "C": {
+          "label": "Postpone Credential Check While Rent Dey Run",
+          "summary": "Stretch job search and drain dollar buffer."
+        }
+      }
+    }
+  },
+  "us_hou_20_h1b_at_will_layoff_60day_rule": {
+    "en": {
+      "title": "US At-Will Restructuring & 60-Day H-1B Grace Period Anxiety",
+      "description": "Quarterly restructuring rumors ripple through Houston's energy and tech corridor—under US at-will employment, an H-1B layoff triggers a strict 60-day grace period to transfer sponsors.",
+      "choices": {
+        "A": {
+          "label": "Keep 6-Month Liquid USD Buffer & Warm Sponsor Network",
+          "summary": "Neutralize at-will layoff anxiety with proactive readiness."
+        },
+        "B": {
+          "label": "Deliver High-Visibility Project & Document Impact",
+          "summary": "Strengthen internal standing during quarterly reviews."
+        },
+        "C": {
+          "label": "Ignore Warning Signs & Lock Into High Fixed Car/Rent Debt",
+          "summary": "Amplify financial stress if restructuring hits."
+        }
+      }
+    },
+    "pg": {
+      "title": "US At-Will Restructuring & 60-Day H-1B Grace Period Pressure",
+      "description": "Restructuring gist enter Houston energy and tech offices—under US at-will rules, H-1B layoff leave strict 60-day window to transfer sponsor.",
+      "choices": {
+        "A": {
+          "label": "Hold 6-Month Liquid USD Reserve & Warm Sponsor Contacts",
+          "summary": "Kill layoff fear with solid backup readiness."
+        },
+        "B": {
+          "label": "Lead High-Impact Project & Document Wins",
+          "summary": "Strengthen internal value ahead of company review."
+        },
+        "C": {
+          "label": "Ignore Signals & Lock Heavy Car/Flat Payments",
+          "summary": "Raise panic heavily if restructuring hit your team."
+        }
+      }
+    }
+  },
+  "us_hou_21_401k_hsa_benefits_election": {
+    "en": {
+      "title": "30-Day US Benefits Window: PPO vs. HDHP+HSA & 401(k) Match",
+      "description": "Within 30 days of starting your Houston salaried role, HR requires locking your annual medical plan (lower-deductible PPO vs. HDHP with HSA) and 401(k) employer match.",
+      "choices": {
+        "A": {
+          "label": "Elect 401(k) Up to Employer Match & Balanced Health Plan",
+          "summary": "Capture free employer retirement match and cap medical risk."
+        },
+        "B": {
+          "label": "Pick Low-Premium HDHP & Fund HSA Deductible Buffer",
+          "summary": "Save monthly premiums while building tax-free medical cash."
+        },
+        "C": {
+          "label": "Skip 401(k) Match & Pick High-Cost Plan Blindly",
+          "summary": "Leave free employer dollars on the table all year."
+        }
+      }
+    },
+    "pg": {
+      "title": "30-Day US HR Benefits Window: PPO vs. HDHP+HSA & 401(k) Match",
+      "description": "Inside first 30 days on your Houston job, HR require locking annual health plan (PPO vs. HDHP with HSA) plus company 401(k) retirement match.",
+      "choices": {
+        "A": {
+          "label": "Lock Full 401(k) Employer Match & Balanced Health Plan",
+          "summary": "Collect free company money and cap hospital surprise."
+        },
+        "B": {
+          "label": "Pick Lower-Premium HDHP & Fund HSA Cash Buffer",
+          "summary": "Cut monthly deductions while stacking tax-free medical cash."
+        },
+        "C": {
+          "label": "Skip 401(k) Match & Pick Pricey Plan Blindly",
+          "summary": "Leave free employer dollars behind all year."
         }
       }
     }
@@ -2870,6 +3782,234 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
       }
     }
   },
+  "ae_dxb_16_dubai_tuition_instalment_cheque": {
+    "en": {
+      "title": "Dubai University Tuition Instalment & Annual Student Visa Renewal",
+      "description": "Your Dubai international branch campus requests the next tuition instalment alongside annual university-sponsored student visa and Emirates ID renewal fees.",
+      "choices": {
+        "A": {
+          "label": "Pay Tuition & Visa Renewal Ahead of Campus Deadline",
+          "summary": "Keep student residence visa and portal access uninterrupted."
+        },
+        "B": {
+          "label": "Apply for University Instalment Split With Finance Office",
+          "summary": "Ease single-month AED cash pressure."
+        },
+        "C": {
+          "label": "Delay Until Grace Period Warning",
+          "summary": "Risk ICP daily overstay fines and exam registration block."
+        }
+      }
+    },
+    "pg": {
+      "title": "Dubai Campus Tuition Instalment & Annual Student Visa Renewal",
+      "description": "Your Dubai university branch request next tuition payment alongside yearly university-sponsored student visa and Emirates ID renewal.",
+      "choices": {
+        "A": {
+          "label": "Clear Tuition & Visa Renewal Ahead of Deadline",
+          "summary": "Keep student residence visa and portal active smoothly."
+        },
+        "B": {
+          "label": "Arrange Campus Finance Office Instalment Split",
+          "summary": "Reduce heavy single-month AED outflow."
+        },
+        "C": {
+          "label": "Wait Till Grace Period Warning",
+          "summary": "Risk daily ICP fines and exam registration block."
+        }
+      }
+    }
+  },
+  "ae_dxb_17_student_dorm_vs_metro_commute": {
+    "en": {
+      "title": "Academic City Student Dorm Cost vs. Deira Flat + RTA Commute",
+      "description": "Your Dubai campus residence charges premium monthly rates, tempting a move to a cheaper shared flat in Deira or Al Nahda—with longer daily RTA Metro and feeder bus transfers.",
+      "choices": {
+        "A": {
+          "label": "Share Verified Flat Near Metro Station With Fellow Students",
+          "summary": "Lower monthly housing burn while keeping commute manageable."
+        },
+        "B": {
+          "label": "Stay in Campus Dorm Through Exam Term",
+          "summary": "Preserve study hours and zero summer heat walk."
+        },
+        "C": {
+          "label": "Move Far From Metro & Rely on Daily Taxis",
+          "summary": "Wipe out rent savings with Careem/taxi bills."
+        }
+      }
+    },
+    "pg": {
+      "title": "Academic City Dorm Cost vs. Deira Flat + RTA Metro Commute",
+      "description": "Dubai student dorm rent high well, tempting a move to cheaper shared flat in Deira or Al Nahda with longer RTA Metro and feeder bus ride.",
+      "choices": {
+        "A": {
+          "label": "Share Verified Flat Near Metro With Course Mates",
+          "summary": "Trim monthly rent well while keeping Metro ride manageable."
+        },
+        "B": {
+          "label": "Stay Inside Campus Dorm Through Exam Term",
+          "summary": "Protect reading hours and dodge outdoor summer heat."
+        },
+        "C": {
+          "label": "Move Far From Metro & Take Daily Taxis",
+          "summary": "Chop away rent savings inside Careem/taxi fares."
+        }
+      }
+    }
+  },
+  "ae_dxb_18_dubai_job_hunter_bedspace_fatigue": {
+    "en": {
+      "title": "Crowded Shared Bedspace Fatigue & Dubai Walk-In Networking Grind",
+      "description": "Hunting for roles across DIFC, Business Bay, and Media City while living in a cramped shared Dubai room wears down sleep, confidence, and daily AED transport cash.",
+      "choices": {
+        "A": {
+          "label": "Work From Free Dubai Public Libraries & Focused LinkedIn Outreach",
+          "summary": "Preserve quiet focus and energy without paying cafe markups."
+        },
+        "B": {
+          "label": "Upgrade Slightly to Cleaner 2-Person Partition Near Metro",
+          "summary": "Spend modest extra AED to protect sleep before interviews."
+        },
+        "C": {
+          "label": "Walk Door-to-Door in 43°C Heat Without Targeted Referrals",
+          "summary": "Burn physical stamina and taxi cash with low callbacks."
+        }
+      }
+    },
+    "pg": {
+      "title": "Crowded Bedspace Fatigue & Dubai Networking Hustle",
+      "description": "Chasing roles around DIFC, Business Bay, and Media City from tight shared Dubai room wear down sleep, freshness, and daily AED transport money.",
+      "choices": {
+        "A": {
+          "label": "Work From Free Dubai Libraries & Focused LinkedIn",
+          "summary": "Protect quiet focus without paying pricey cafe bills."
+        },
+        "B": {
+          "label": "Upgrade to Cleaner 2-Person Room Near Metro",
+          "summary": "Spend modest extra AED so you rest well before interviews."
+        },
+        "C": {
+          "label": "Waka Door-to-Door Inside 43°C Heat Without Referrals",
+          "summary": "Drain strength and taxi money with very few callbacks."
+        }
+      }
+    }
+  },
+  "ae_dxb_19_attestation_mofa_degree_rush": {
+    "en": {
+      "title": "Urgent UAE MOFA & Nigerian Degree Attestation for Work Permit",
+      "description": "A Dubai employer is ready to issue your MoHRE skilled work permit, but requires your Nigerian university degree fully attested by Nigeria's Ministry of Foreign Affairs, UAE Embassy, and UAE MOFA.",
+      "choices": {
+        "A": {
+          "label": "Pay Express Verified Attestation Courier Immediately",
+          "summary": "Lock your skilled Dubai offer before the hiring slot closes."
+        },
+        "B": {
+          "label": "Ask HR for Standard Non-Degree Title Bridge While Attesting",
+          "summary": "Start onboarding faster while documents travel."
+        },
+        "C": {
+          "label": "Delay Attestation Hoping Employer Waives It",
+          "summary": "Risk MoHRE work-permit rejection and lost offer."
+        }
+      }
+    },
+    "pg": {
+      "title": "Urgent UAE MOFA & Naija Degree Attestation for Work Permit",
+      "description": "Dubai employer ready to run your MoHRE skilled work permit, but require Nigerian degree stamped by Nigeria Foreign Affairs, UAE Embassy, and UAE MOFA.",
+      "choices": {
+        "A": {
+          "label": "Pay Express Verified Attestation Courier Sharp-Sharp",
+          "summary": "Lock skilled Dubai job before hiring window close."
+        },
+        "B": {
+          "label": "Ask HR Start Standard Bridge Title While Attesting",
+          "summary": "Enter payroll faster while documents dey clear."
+        },
+        "C": {
+          "label": "Delay Attestation Hoping HR Go Ignore Am",
+          "summary": "Risk MoHRE work-permit rejection and losing job offer."
+        }
+      }
+    }
+  },
+  "ae_dxb_20_uae_6month_probation_notice_law": {
+    "en": {
+      "title": "UAE 6-Month Probation Rules & Early Job-Switch Clause",
+      "description": "Under UAE Federal Labour Law, your 6-month probation carries a 14-day termination notice—and switching to another UAE employer during probation requires 1 month's notice and recruitment-cost rules.",
+      "choices": {
+        "A": {
+          "label": "Clear 6-Month Probation Cleanly & Build WPS Salary History",
+          "summary": "Unlock full UAE contract protections and better bank credit."
+        },
+        "B": {
+          "label": "Review MoHRE Contract Terms Carefully Before Any Move",
+          "summary": "Avoid recruitment-cost disputes during Year 1."
+        },
+        "C": {
+          "label": "Resign Impulsively Mid-Probation Without Written Offer",
+          "summary": "Trigger visa cancellation clock and recruitment-fee friction."
+        }
+      }
+    },
+    "pg": {
+      "title": "UAE 6-Month Probation Notice Law & Early Switch Rules",
+      "description": "Under UAE Labour Law, 6-month probation carry 14-day termination notice—and switching UAE company inside probation trigger 1-month notice and cost rules.",
+      "choices": {
+        "A": {
+          "label": "Clear 6-Month Probation Cleanly & Build WPS History",
+          "summary": "Unlock full UAE worker rights and stronger bank credit."
+        },
+        "B": {
+          "label": "Read MoHRE Contract Carefully Before Any Move",
+          "summary": "Avoid recruitment-cost dispute inside Year 1."
+        },
+        "C": {
+          "label": "Resign Sharp-Sharp Mid-Probation Without Offer",
+          "summary": "Trigger visa cancellation clock and recruitment fee wahala."
+        }
+      }
+    }
+  },
+  "ae_dxb_21_dubai_family_visit_visa_hosting": {
+    "en": {
+      "title": "Relatives Ask You to Sponsor Dubai Visit Visas & Host Them",
+      "description": "With a tax-free Dubai salary and Emirates ID, relatives from Lagos ask you to sponsor their 30-day UAE visit visas, flights, and holiday hosting right before your next Ejari rent cheque clears.",
+      "choices": {
+        "A": {
+          "label": "Set Clear Budget & Co-Share Visit Costs After Rent Cheque",
+          "summary": "Host family warmly without threatening your Ejari balance."
+        },
+        "B": {
+          "label": "Sponsor Full Visas, Flights & Dubai Mall Outings Solo",
+          "summary": "Delight family while taking a steep hit to AED savings."
+        },
+        "C": {
+          "label": "Explain Year-1 Cheque Commitments & Schedule for Year 2",
+          "summary": "Protect financial runway while managing family disappointment."
+        }
+      }
+    },
+    "pg": {
+      "title": "Relatives Ask You Sponsor Dubai Visit Visas & Host Dem",
+      "description": "Since you earn tax-free AED on residence visa, people from Lagos ask you sponsor 30-day UAE visit visas, tickets, and hosting right before rent cheque clear.",
+      "choices": {
+        "A": {
+          "label": "Set Clear Budget & Co-Share Trip After Rent Cheque",
+          "summary": "Welcome family warmly without shaking Ejari account."
+        },
+        "B": {
+          "label": "Pay Full Visas, Tickets & Dubai Mall Outings Solo",
+          "summary": "Make family happy while taking big bite out of AED reserve."
+        },
+        "C": {
+          "label": "Explain Year-1 Cheque Commitments & Plan Year 2",
+          "summary": "Guard financial runway while managing family feelings."
+        }
+      }
+    }
+  },
   "ie_dub_01_irp_burgh_quay_registration": {
     "en": {
       "title": "Burgh Quay IRP Registration Appointment & €300 Fee",
@@ -3436,6 +4576,234 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
         "C": {
           "label": "Spend Summer Cash on European Trips",
           "summary": "Enjoy summer well, though winter cash buffer go stay thin."
+        }
+      }
+    }
+  },
+  "ie_dub_16_dublin_college_exam_attendance_85": {
+    "en": {
+      "title": "Irish Stamp 2 85% Attendance Mandate vs. Shift Income",
+      "description": "Your Dublin college reminds Stamp 2 students that ISD requires at least 85% class attendance and exam progression for IRP renewal—limiting how many weekday shifts you can take.",
+      "choices": {
+        "A": {
+          "label": "Protect 85%+ Attendance & Work Weekend Shifts Only",
+          "summary": "Guarantee smooth Stamp 2 renewal and Stamp 1G pathway."
+        },
+        "B": {
+          "label": "Swap Weekday Roster With Coworkers Before Deadlines",
+          "summary": "Keep both attendance and 20-hour pay intact."
+        },
+        "C": {
+          "label": "Skip Lectures for Extra Shifts",
+          "summary": "Risk college warning letter to ISD Immigration."
+        }
+      }
+    },
+    "pg": {
+      "title": "Irish Stamp 2 Mandatory 85% Class Attendance vs. Shift Money",
+      "description": "Your Dublin school remind Stamp 2 students say ISD require at least 85% attendance and exam passes for IRP renewal—capping weekday shift flexibility.",
+      "choices": {
+        "A": {
+          "label": "Guard 85%+ Attendance & Work Weekend Shifts Only",
+          "summary": "Keep Stamp 2 renewal and Stamp 1G route spotless."
+        },
+        "B": {
+          "label": "Swap Weekday Shifts With Coworkers Early",
+          "summary": "Keep class record and 20-hour pay balanced cleanly."
+        },
+        "C": {
+          "label": "Skip Classes Go Chase Extra Shifts",
+          "summary": "Risk school reporting poor attendance to ISD Immigration."
+        }
+      }
+    }
+  },
+  "ie_dub_17_student_private_medical_renewal": {
+    "en": {
+      "title": "Mandatory Student Medical Insurance & Annual €300 IRP Renewal Prep",
+      "description": "Renewing your Irish Stamp 2 residence permission requires both proof of active private medical insurance and the €300 IRP registration fee.",
+      "choices": {
+        "A": {
+          "label": "Renew Student Policy & Book ISD Online Renewal Early",
+          "summary": "Keep Irish residency continuous with zero last-minute stress."
+        },
+        "B": {
+          "label": "Compare Accredited Student Medical Insurers for Best Rate",
+          "summary": "Trim annual premium while meeting ISD minimum cover."
+        },
+        "C": {
+          "label": "Wait Until Final Week Before IRP Expiry",
+          "summary": "Risk document rejection and temporary work-permission gap."
+        }
+      }
+    },
+    "pg": {
+      "title": "Student Private Medical Insurance & Annual €300 IRP Renewal",
+      "description": "Renewing Irish Stamp 2 residence stay need both active private student medical cover and the €300 statutory IRP fee.",
+      "choices": {
+        "A": {
+          "label": "Renew Policy & Submit ISD Online Renewal Early",
+          "summary": "Keep Irish stay continuous with zero deadline panic."
+        },
+        "B": {
+          "label": "Compare Accredited Student Medical Plans",
+          "summary": "Cut annual premium while meeting ISD minimum cover."
+        },
+        "C": {
+          "label": "Wait Till Final Week Before IRP Expire",
+          "summary": "Risk rejected paperwork and temporary work pause."
+        }
+      }
+    }
+  },
+  "ie_dub_18_stamp1g_clock_irish_market": {
+    "en": {
+      "title": "Stamp 1G Graduate Clock vs. Multi-Round Dublin Corporate Hiring",
+      "description": "Months tick down on your Stamp 1G permission while Dublin multinationals run 4-stage interview loops and monthly shared-room rent keeps biting.",
+      "choices": {
+        "A": {
+          "label": "Run Structured Weekly Referrals Across Silicon Docks & Pharma",
+          "summary": "Accelerate callbacks with warm Irish employee referrals."
+        },
+        "B": {
+          "label": "Pay for Irish CV Review & Interview Coaching",
+          "summary": "Sharpen conversion rate for Critical Skills roles."
+        },
+        "C": {
+          "label": "Apply Sporadically While Waiting on One Company",
+          "summary": "Burn precious Stamp 1G months and EUR rent runway."
+        }
+      }
+    },
+    "pg": {
+      "title": "Stamp 1G Graduate Clock vs. Long Dublin Corporate Interviews",
+      "description": "Months dey move on your Stamp 1G graduate stay while Dublin multinationals run 4-stage interviews and steep room rent keep debiting.",
+      "choices": {
+        "A": {
+          "label": "Push Weekly Employee Referrals Across Silicon Docks",
+          "summary": "Speed up interview callbacks through warm Irish networks."
+        },
+        "B": {
+          "label": "Pay for Irish CV Tuning & Interview Coaching",
+          "summary": "Boost conversion rate for Critical Skills sponsored roles."
+        },
+        "C": {
+          "label": "Apply Slowly Waiting on Only One Company",
+          "summary": "Burn precious Stamp 1G months and Euro savings."
+        }
+      }
+    }
+  },
+  "ie_dub_19_dublin_temp_agency_hours_dip": {
+    "en": {
+      "title": "Dublin Relief Agency Hours Dip While Room Rent Stays High",
+      "description": "Your healthcare/hospitality relief agency schedules fewer shifts during a quiet fortnight in Dublin, forcing you to cover steep Euro rent from savings.",
+      "choices": {
+        "A": {
+          "label": "Sign Up With Second Accredited Dublin Agency Immediately",
+          "summary": "Keep weekly shift hours steady across care/retail."
+        },
+        "B": {
+          "label": "Draw From EUR Buffer & Push Full-Time Interviews",
+          "summary": "Protect energy for salaried Critical Skills offers."
+        },
+        "C": {
+          "label": "Fall Behind on Shared-House Utility Split",
+          "summary": "Trigger flatmate friction and landlord tension."
+        }
+      }
+    },
+    "pg": {
+      "title": "Dublin Relief Agency Hours Drop While Room Rent Stay High",
+      "description": "Your care or hospitality relief agency cut weekly hours during quiet Dublin fortnight, forcing steep shared-room rent onto savings.",
+      "choices": {
+        "A": {
+          "label": "Join Second Accredited Dublin Agency Sharp-Sharp",
+          "summary": "Keep weekly Euro shift hours steady across care/retail."
+        },
+        "B": {
+          "label": "Draw From EUR Buffer & Push Salaried Interviews",
+          "summary": "Guard strength to close permanent Critical Skills offer."
+        },
+        "C": {
+          "label": "Delay Paying Shared-House Utility Split",
+          "summary": "Trigger flatmate tension and landlord wahala."
+        }
+      }
+    }
+  },
+  "ie_dub_20_critical_skills_12month_tie": {
+    "en": {
+      "title": "Critical Skills Permit Probation & Initial Employer Tie",
+      "description": "On a Critical Skills Employment Permit in Dublin, you are generally expected to stay with your sponsoring employer for the initial statutory period—making clearing 6-month probation top priority.",
+      "choices": {
+        "A": {
+          "label": "Align Clear 6-Month Probation Milestones With Your Manager",
+          "summary": "Clear probation cleanly and stay on track for Stamp 4."
+        },
+        "B": {
+          "label": "Invest in Role-Specific Certification for Fast Ramp-Up",
+          "summary": "Spend modest EUR once to stand out in Dublin office."
+        },
+        "C": {
+          "label": "Overwork Silently Without Flagging Blockers",
+          "summary": "Raise burnout strain during your first Irish winter."
+        }
+      }
+    },
+    "pg": {
+      "title": "Critical Skills Permit Probation & Initial Sponsor Tie",
+      "description": "On Irish Critical Skills Permit in Dublin, you normally stay with sponsoring company through initial period—making 6-month probation top focus.",
+      "choices": {
+        "A": {
+          "label": "Set Clear 6-Month Probation Targets With Manager",
+          "summary": "Pass probation cleanly and stay right on Stamp 4 track."
+        },
+        "B": {
+          "label": "Take Role Certification to Ramp Fast",
+          "summary": "Spend modest Euro once to shine inside Dublin team."
+        },
+        "C": {
+          "label": "Overwork Quietly Without Raising Blockers",
+          "summary": "Push stress high through your first damp Irish winter."
+        }
+      }
+    }
+  },
+  "ie_dub_21_irish_prsi_pension_bik_setup": {
+    "en": {
+      "title": "Irish Benefit-in-Kind (BIK) Tax on Employer Private Health Plan",
+      "description": "Your Dublin multinational pays for VHI/Laya private health insurance—a great perk, until you notice Irish Revenue taxes the policy value as Benefit-in-Kind (BIK) on your monthly payslip.",
+      "choices": {
+        "A": {
+          "label": "Claim Medical Insurance Tax Relief on Revenue myAccount",
+          "summary": "Offset part of BIK cleanly while keeping full private hospital cover."
+        },
+        "B": {
+          "label": "Keep Full Plan & Adjust Monthly Budget for Small BIK Tax",
+          "summary": "Protect against Dublin out-of-pocket GP and specialist fees."
+        },
+        "C": {
+          "label": "Drop Employer Health Cover to Save Small BIK Tax",
+          "summary": "Expose yourself to full private clinic bills later."
+        }
+      }
+    },
+    "pg": {
+      "title": "Irish Benefit-in-Kind (BIK) Tax on Company Private Health Plan",
+      "description": "Your Dublin employer pay VHI/Laya health cover—sweet perk, until you see Irish Revenue deduct small Benefit-in-Kind (BIK) tax on monthly payslip.",
+      "choices": {
+        "A": {
+          "label": "Claim Medical Insurance Tax Relief on Revenue",
+          "summary": "Recover part of BIK cleanly while keeping private hospital cover."
+        },
+        "B": {
+          "label": "Keep Full Plan & Budget Small Monthly BIK Tax",
+          "summary": "Stay shielded from out-of-pocket Dublin GP and clinic fees."
+        },
+        "C": {
+          "label": "Drop Company Health Plan to Save Small BIK Tax",
+          "summary": "Expose yourself to heavy private medical bills later."
         }
       }
     }
@@ -4010,6 +5378,234 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
       }
     }
   },
+  "au_syd_16_coe_tuition_census_date": {
+    "en": {
+      "title": "Australian University Census Date & CoE Tuition Instalment",
+      "description": "Your Sydney university's semester census date arrives alongside international tuition payment—missing the deadline risks cancellation of your Confirmation of Enrolment (CoE).",
+      "choices": {
+        "A": {
+          "label": "Clear Tuition Instalment Before Census Date",
+          "summary": "Keep CoE and Subclass 500 visa 100% secure."
+        },
+        "B": {
+          "label": "Apply for Official University Payment Instalment Plan",
+          "summary": "Smooth AUD cashflow across the semester."
+        },
+        "C": {
+          "label": "Miss Census Deadline & Trigger Admin Hold",
+          "summary": "Risk late penalties and urgent student-compliance stress."
+        }
+      }
+    },
+    "pg": {
+      "title": "Sydney University Census Date & CoE Tuition Instalment",
+      "description": "Semester census date reach alongside international tuition bill at your Sydney uni—missing am fit put your Confirmation of Enrolment (CoE) at risk.",
+      "choices": {
+        "A": {
+          "label": "Pay Tuition Instalment Before Census Date Reach",
+          "summary": "Keep CoE and Subclass 500 student visa 100% secure."
+        },
+        "B": {
+          "label": "Apply Official University Payment Instalment Plan",
+          "summary": "Spread AUD tuition payment cleanly across semester."
+        },
+        "C": {
+          "label": "Miss Census Date & Trigger Admin Hold",
+          "summary": "Collect late charges and urgent visa compliance stress."
+        }
+      }
+    }
+  },
+  "au_syd_17_oshc_extension_and_textbooks": {
+    "en": {
+      "title": "Sydney Clinical/Lab Placement Gear & OSHC Compliance Check",
+      "description": "Your course requires mandatory placement uniforms, police/WWCC clearance, and lab textbooks right as mid-semester assignments peak in Sydney.",
+      "choices": {
+        "A": {
+          "label": "Buy Second-Hand Textbooks & Complete NSW Clearances Early",
+          "summary": "Cut upfront AUD spend while securing placement eligibility."
+        },
+        "B": {
+          "label": "Buy Full New Campus Bookstore Kit",
+          "summary": "Save time at higher immediate AUD cost."
+        },
+        "C": {
+          "label": "Delay Clearance Paperwork Until Placement Week",
+          "summary": "Risk missing mandatory placement hours."
+        }
+      }
+    },
+    "pg": {
+      "title": "Sydney Clinical/Lab Placement Gear & OSHC Check",
+      "description": "Your course ask mandatory placement uniform, NSW police/WWCC clearance, and textbooks right as mid-semester assignments choke.",
+      "choices": {
+        "A": {
+          "label": "Buy Used Textbooks & Do NSW Clearances Early",
+          "summary": "Save upfront AUD while securing placement slot cleanly."
+        },
+        "B": {
+          "label": "Buy Brand-New Campus Bookstore Kit",
+          "summary": "Fast setup at higher immediate AUD bill."
+        },
+        "C": {
+          "label": "Delay Clearance Till Placement Week",
+          "summary": "Risk losing mandatory course placement hours."
+        }
+      }
+    }
+  },
+  "au_syd_18_nsw_regional_points_vs_sydney": {
+    "en": {
+      "title": "PTE Academic / Skills Assessment Push for Australian Roles",
+      "description": "Competitive Sydney hiring and skilled-migration points push you to consider funding a PTE Academic exam or formal Australian skills assessment to unlock permanent roles.",
+      "choices": {
+        "A": {
+          "label": "Complete Skills Assessment Early to Unlock Permanent Roles",
+          "summary": "Strengthen both Sydney employer offers and skilled visa points."
+        },
+        "B": {
+          "label": "Keep Casual Shift Cashflow First & Prepare Free Online",
+          "summary": "Protect AUD buffer while studying for Superior English score."
+        },
+        "C": {
+          "label": "Postpone Assessment Indefinitely While Paying Weekly Rent",
+          "summary": "Extend casual-work limbo in expensive Sydney."
+        }
+      }
+    },
+    "pg": {
+      "title": "PTE Academic & Skills Assessment Push for Australian Jobs",
+      "description": "Tight Sydney hiring and migration points push you weigh paying AUD for PTE Academic or formal skills assessment to open permanent roles.",
+      "choices": {
+        "A": {
+          "label": "Complete Skills Assessment Early for Permanent Roles",
+          "summary": "Boost both Sydney job offers and skilled visa points."
+        },
+        "B": {
+          "label": "Keep Casual Shift Cash & Prep Free Online First",
+          "summary": "Guard AUD buffer while studying for Superior English score."
+        },
+        "C": {
+          "label": "Keep Postponing While Paying Steep Weekly Rent",
+          "summary": "Stretch casual-work limbo inside expensive Sydney."
+        }
+      }
+    }
+  },
+  "au_syd_19_casual_roster_cancellation_sydney": {
+    "en": {
+      "title": "Western Sydney Casual Roster Cut With Zero Paid Sick Leave",
+      "description": "A slow week hits your Western Sydney warehouse/hospitality venue—as a casual employee, your shifts are trimmed with zero guaranteed minimum hours or paid sick leave.",
+      "choices": {
+        "A": {
+          "label": "Add Second Casual Employer (Aged Care / Events) Right Away",
+          "summary": "Smooth weekly AUD earnings cleanly."
+        },
+        "B": {
+          "label": "Use Casual Loading Reserve to Cover Weekly Rent",
+          "summary": "Stay calm and spend freed hours on salaried interviews."
+        },
+        "C": {
+          "label": "Pick Up Unprotected Cash Shifts",
+          "summary": "Risk wage theft and Fair Work disputes."
+        }
+      }
+    },
+    "pg": {
+      "title": "Western Sydney Casual Roster Cut & Zero Paid Sick Leave",
+      "description": "Slow week hit your Western Sydney warehouse/hospitality job—as casual worker, roster drop with zero guaranteed hours or paid sick leave.",
+      "choices": {
+        "A": {
+          "label": "Add Second Casual Employer (Aged Care / Events)",
+          "summary": "Keep weekly AUD earnings smooth without gap."
+        },
+        "B": {
+          "label": "Use Casual Loading Reserve Pay Weekly Rent",
+          "summary": "Stay calm and use free days chase permanent interviews."
+        },
+        "C": {
+          "label": "Enter Unprotected Cash-in-Hand Shifts",
+          "summary": "Risk underpayment and Fair Work trouble."
+        }
+      }
+    }
+  },
+  "au_syd_20_subclass_482_sponsor_lock": {
+    "en": {
+      "title": "Subclass 482 Sponsored Visa Probation & Continuity Focus",
+      "description": "Working in Sydney on an employer-sponsored visa (Subclass 482) means clearing 6-month probation cleanly while maintaining mandatory OVHC health insurance.",
+      "choices": {
+        "A": {
+          "label": "Confirm 6-Month Probation KPIs & Keep OVHC Auto-Pay Active",
+          "summary": "Protect visa compliance and lock permanent standing."
+        },
+        "B": {
+          "label": "Invest in Local Australian Industry Networking",
+          "summary": "Build long-term career optionality across Sydney."
+        },
+        "C": {
+          "label": "Grind Overtime Without Taking Rest Days",
+          "summary": "Spike fatigue during your first Sydney year."
+        }
+      }
+    },
+    "pg": {
+      "title": "Subclass 482 Sponsored Visa Probation & OVHC Continuity",
+      "description": "Working in Sydney on employer-sponsored Subclass 482 visa mean passing 6-month probation cleanly while keeping mandatory OVHC cover active.",
+      "choices": {
+        "A": {
+          "label": "Align 6-Month Probation KPIs & Auto-Pay OVHC",
+          "summary": "Protect visa compliance and lock permanent job standing."
+        },
+        "B": {
+          "label": "Build Local Australian Industry Network Early",
+          "summary": "Create long-term career options across Sydney."
+        },
+        "C": {
+          "label": "Grind Nonstop Overtime Without Rest Days",
+          "summary": "Push fatigue high inside your first Sydney year."
+        }
+      }
+    }
+  },
+  "au_syd_21_salary_packaging_and_super_cap": {
+    "en": {
+      "title": "Australian Salary Packaging & Pre-Tax Super Optimization",
+      "description": "Now that your Sydney salaried contract is active, HR invites you to set up eligible salary packaging (especially valuable in NSW Health/NFP roles) or pre-tax Super contributions.",
+      "choices": {
+        "A": {
+          "label": "Enroll in Compliant Salary Packaging for Rent/Living Expenses",
+          "summary": "Boost monthly net AUD take-home cleanly under ATO rules."
+        },
+        "B": {
+          "label": "Keep Simple Standard PAYG & Direct Savings to Buffer",
+          "summary": "Zero admin complexity with steady monthly cash."
+        },
+        "C": {
+          "label": "Ignore Benefits Briefing All Year",
+          "summary": "Miss out on legal Australian tax savings."
+        }
+      }
+    },
+    "pg": {
+      "title": "Australian Salary Packaging Boost Your Net Take-Home Pay",
+      "description": "Now your Sydney salaried job active, HR invite you activate ATO-compliant salary packaging (big win in NSW Health/NFP) or Super optimization.",
+      "choices": {
+        "A": {
+          "label": "Activate Compliant Salary Packaging for Rent/Living",
+          "summary": "Raise monthly net AUD take-home legally under ATO rules."
+        },
+        "B": {
+          "label": "Stick to Standard PAYG & Direct Savings to Buffer",
+          "summary": "Zero admin stress with steady monthly cashflow."
+        },
+        "C": {
+          "label": "Ignore Benefits Briefing Whole Year",
+          "summary": "Leave legal Australian tax savings untouched."
+        }
+      }
+    }
+  },
   "rw_kgl_01_irembo_residence_permit_setup": {
     "en": {
       "title": "IremboGov Residence Permit Application & Police Clearance Verification",
@@ -4576,6 +6172,234 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
         "C": {
           "label": "Keep Modest Living & Help Home Reasonably",
           "summary": "Balance appreciation with disciplined cash buffer."
+        }
+      }
+    }
+  },
+  "rw_kgl_16_kigali_campus_housing_vs_remera": {
+    "en": {
+      "title": "Kigali Campus Residence vs. Shared RWF Apartment in Remera",
+      "description": "Your Kigali university residence offers walkable convenience near campus, while a shared RWF apartment in Remera or Kimironko cuts monthly housing costs significantly.",
+      "choices": {
+        "A": {
+          "label": "Share RWF Apartment in Remera With Course Mates",
+          "summary": "Lower monthly housing burn while staying on Tap&Go bus routes."
+        },
+        "B": {
+          "label": "Stay in Campus Residence Through Heavy Project Term",
+          "summary": "Save commute hours and enjoy stable campus power/fibre."
+        },
+        "C": {
+          "label": "Rent Solo Furnished Studio Near Nyarutarama",
+          "summary": "Increase monthly RWF burn rapidly on a student budget."
+        }
+      }
+    },
+    "pg": {
+      "title": "Kigali Campus Hostel vs. Shared RWF Apartment in Remera",
+      "description": "University hostel close to campus convenient, while shared RWF flat in Remera or Kimironko slash monthly student housing burn well.",
+      "choices": {
+        "A": {
+          "label": "Share RWF Flat in Remera With Course Mates",
+          "summary": "Cut monthly housing cost while riding cheap Tap&Go bus."
+        },
+        "B": {
+          "label": "Stay Inside Campus Hostel Through Heavy Term",
+          "summary": "Save commute time with steady campus light and fibre."
+        },
+        "C": {
+          "label": "Rent Solo Furnished Studio Around Nyarutarama",
+          "summary": "Push monthly RWF burn way above student budget."
+        }
+      }
+    }
+  },
+  "rw_kgl_17_student_permit_renewal_dgie": {
+    "en": {
+      "title": "Annual Student Permit Renewal on IremboGov",
+      "description": "Your Rwandan student residence permit approaches annual renewal—requiring updated university enrolment confirmation, medical cover proof, and IremboGov billing settlement.",
+      "choices": {
+        "A": {
+          "label": "Submit Enrolment Letter & Renew Early on IremboGov",
+          "summary": "Maintain continuous legal student status cleanly."
+        },
+        "B": {
+          "label": "Confirm Campus International Office Batch Filing",
+          "summary": "Avoid document errors with university support."
+        },
+        "C": {
+          "label": "Miss Renewal Window After Semester Exams",
+          "summary": "Risk DGIE late-renewal penalties."
+        }
+      }
+    },
+    "pg": {
+      "title": "Annual Rwandan Student Permit Renewal on IremboGov",
+      "description": "Your Rwandan student permit near annual renewal—requiring fresh university enrolment letter, medical cover proof, and IremboGov billing payment.",
+      "choices": {
+        "A": {
+          "label": "Upload Enrolment Letter & Renew Early on IremboGov",
+          "summary": "Keep legal student stay smooth with zero rush."
+        },
+        "B": {
+          "label": "Use Campus International Office Batch Filing",
+          "summary": "Avoid document mistakes with university guidance."
+        },
+        "C": {
+          "label": "Miss Renewal Window After Semester Exam",
+          "summary": "Risk DGIE late-renewal surcharge."
+        }
+      }
+    }
+  },
+  "rw_kgl_18_kigali_expat_permit_sponsor_hunt": {
+    "en": {
+      "title": "Work Permit Sponsorship Screening Among Local Kigali Firms",
+      "description": "Several local Kigali SMEs hesitate to sponsor foreign work permits unless a role sits on Rwanda's scarce-skills occupation list—steering your search toward pan-African NGOs and regional tech hubs.",
+      "choices": {
+        "A": {
+          "label": "Focus on Pan-African NGOs, Fintechs & Norrsken Startups",
+          "summary": "Target employers experienced with DGIE foreign work permits."
+        },
+        "B": {
+          "label": "Offer Short Paid Pilot Project to Prove Impact",
+          "summary": "Convert hesitant Kigali founders into sponsors."
+        },
+        "C": {
+          "label": "Keep Applying Only to Local Junior Listings",
+          "summary": "Extend job hunt while burning RWF savings."
+        }
+      }
+    },
+    "pg": {
+      "title": "Work Permit Sponsorship Filter Among Local Kigali Firms",
+      "description": "Small local Kigali companies dey slow to sponsor foreign work permit unless role sit inside Rwanda scarce skills—steering focus to NGOs and tech hubs.",
+      "choices": {
+        "A": {
+          "label": "Target Pan-African NGOs, Fintechs & Norrsken Hubs",
+          "summary": "Focus on employers experienced with DGIE foreign permits."
+        },
+        "B": {
+          "label": "Pitch Short Paid Pilot Project Prove Value",
+          "summary": "Turn hesitant Kigali founders into solid sponsors."
+        },
+        "C": {
+          "label": "Apply Only to Local Junior Job Listings",
+          "summary": "Stretch job hunt while RWF savings keep dropping."
+        }
+      }
+    }
+  },
+  "rw_kgl_19_coworking_hub_burn_kigali": {
+    "en": {
+      "title": "Kigali Coworking Pass, Networking Coffee & Client Transport Costs",
+      "description": "Staying visible at Kigali innovation hubs (Norrsken, Westerwelle, Impact Hub) opens high-value leads—but coworking passes and moto trips across hills add up on a job-hunter budget.",
+      "choices": {
+        "A": {
+          "label": "Attend Free Community Demo Days & Use Home Fibre",
+          "summary": "Capture hub networking without high monthly desk fees."
+        },
+        "B": {
+          "label": "Buy Flex 10-Day Coworking Pass for Client Meetings",
+          "summary": "Balance professional visibility with controlled RWF spend."
+        },
+        "C": {
+          "label": "Pay Full Private Desk + Daily Yego Cabs",
+          "summary": "Drain RWF runway faster than planned."
+        }
+      }
+    },
+    "pg": {
+      "title": "Kigali Coworking Pass, Networking Coffee & Moto Costs",
+      "description": "Showing face at Norrsken, Westerwelle, and Impact Hub open strong leads—but coworking passes and daily moto climbs across Kigali hills add up.",
+      "choices": {
+        "A": {
+          "label": "Attend Free Hub Demo Days & Work From Home Fibre",
+          "summary": "Build solid Kigali network without heavy monthly desk rent."
+        },
+        "B": {
+          "label": "Buy 10-Day Flex Coworking Pass for Client Meetings",
+          "summary": "Balance sharp visibility with disciplined RWF spending."
+        },
+        "C": {
+          "label": "Pay Full Private Desk Plus Daily Yego Cab",
+          "summary": "Drain RWF runway much faster than budgeted."
+        }
+      }
+    }
+  },
+  "rw_kgl_20_rwanda_work_permit_probation_rra": {
+    "en": {
+      "title": "Kigali Employment Probation & Verifying RRA TIN + RSSB Remittances",
+      "description": "During your formal Kigali probation period, you verify that HR has registered your RRA TIN and is remitting monthly RSSB pension and maternity contributions accurately.",
+      "choices": {
+        "A": {
+          "label": "Verify RRA TIN & RSSB Ishema Statement With HR Early",
+          "summary": "Protect your tax clearance and future permit renewal."
+        },
+        "B": {
+          "label": "Focus on 90-Day Deliverables & Check Slip Quarterly",
+          "summary": "Clear probation cleanly with light admin effort."
+        },
+        "C": {
+          "label": "Never Audit Statutory Remittances in Year 1",
+          "summary": "Risk unpleasant tax-clearance surprises at permit renewal."
+        }
+      }
+    },
+    "pg": {
+      "title": "Kigali Employment Probation & Checking RRA TIN + RSSB",
+      "description": "During formal Kigali probation, you confirm say HR register your RRA TIN and remit monthly RSSB pension and maternity contributions cleanly.",
+      "choices": {
+        "A": {
+          "label": "Verify RRA TIN & RSSB Ishema Statement Early",
+          "summary": "Protect tax clearance and smooth future permit renewal."
+        },
+        "B": {
+          "label": "Deliver 90-Day Goals & Audit Payslip Quarterly",
+          "summary": "Clear probation sharply with light admin stress."
+        },
+        "C": {
+          "label": "Never Check Statutory Remittances in Year 1",
+          "summary": "Risk surprise tax-clearance issues at renewal time."
+        }
+      }
+    }
+  },
+  "rw_kgl_21_kigali_regional_travel_per_diem": {
+    "en": {
+      "title": "East Africa Regional Work Assignment & Travel Per Diem Bonus",
+      "description": "Your Kigali employer sends you on a 2-week regional project sprint to Nairobi/Kampala—bringing official travel per diems and strong leadership visibility alongside tight deadlines.",
+      "choices": {
+        "A": {
+          "label": "Lead Sprint & Bank Unused Per Diem Into RWF Reserve",
+          "summary": "Grow savings buffer and accelerate promotion standing."
+        },
+        "B": {
+          "label": "Use Regional Trip to Build Pan-African Industry Network",
+          "summary": "Convert work travel into long-term career leverage."
+        },
+        "C": {
+          "label": "Overcommit Without Rest Between Flights",
+          "summary": "Earn per diem while raising mid-year fatigue."
+        }
+      }
+    },
+    "pg": {
+      "title": "East Africa Regional Work Trip & Travel Per Diem Bonus",
+      "description": "Your Kigali company send you on 2-week regional project sprint to Nairobi/Kampala—bringing paid travel per diems and leadership visibility.",
+      "choices": {
+        "A": {
+          "label": "Lead Sprint & Save Unused Per Diem in RWF Reserve",
+          "summary": "Boost cash buffer and strengthen promotion case."
+        },
+        "B": {
+          "label": "Use Trip Build Pan-African Industry Network",
+          "summary": "Turn work travel into lasting regional career leverage."
+        },
+        "C": {
+          "label": "Overcommit Back-to-Back Without Rest",
+          "summary": "Collect per diem while pushing mid-year fatigue up."
         }
       }
     }

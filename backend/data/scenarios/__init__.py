@@ -9,18 +9,19 @@ from data.scenarios.dublin_ie import DUBLIN_IE_SCENARIOS
 from data.scenarios.houston_us import HOUSTON_US_SCENARIOS
 from data.scenarios.kigali_rw import KIGALI_RW_SCENARIOS
 from data.scenarios.manchester_uk import MANCHESTER_UK_SCENARIOS
+from data.scenarios.pathway_exclusives import PATHWAY_EXCLUSIVE_SCENARIOS
 from data.scenarios.sydney_au import SYDNEY_AU_SCENARIOS
 from data.scenarios.toronto_ca import TORONTO_CA_SCENARIOS
 
 SCENARIOS_BY_DESTINATION: Dict[str, List[ScenarioCandidate]] = {
-    "manchester": MANCHESTER_UK_SCENARIOS,
-    "toronto": TORONTO_CA_SCENARIOS,
-    "berlin": BERLIN_DE_SCENARIOS,
-    "houston": HOUSTON_US_SCENARIOS,
-    "dubai": DUBAI_AE_SCENARIOS,
-    "dublin": DUBLIN_IE_SCENARIOS,
-    "sydney": SYDNEY_AU_SCENARIOS,
-    "kigali": KIGALI_RW_SCENARIOS,
+    "manchester": MANCHESTER_UK_SCENARIOS + PATHWAY_EXCLUSIVE_SCENARIOS["manchester"],
+    "toronto": TORONTO_CA_SCENARIOS + PATHWAY_EXCLUSIVE_SCENARIOS["toronto"],
+    "berlin": BERLIN_DE_SCENARIOS + PATHWAY_EXCLUSIVE_SCENARIOS["berlin"],
+    "houston": HOUSTON_US_SCENARIOS + PATHWAY_EXCLUSIVE_SCENARIOS["houston"],
+    "dubai": DUBAI_AE_SCENARIOS + PATHWAY_EXCLUSIVE_SCENARIOS["dubai"],
+    "dublin": DUBLIN_IE_SCENARIOS + PATHWAY_EXCLUSIVE_SCENARIOS["dublin"],
+    "sydney": SYDNEY_AU_SCENARIOS + PATHWAY_EXCLUSIVE_SCENARIOS["sydney"],
+    "kigali": KIGALI_RW_SCENARIOS + PATHWAY_EXCLUSIVE_SCENARIOS["kigali"],
 }
 
 ALL_SCENARIOS: List[ScenarioCandidate] = [

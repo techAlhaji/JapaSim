@@ -67,6 +67,8 @@ _BASELINE_OPTIMIZATION_DELTAS: Dict[str, Dict[str, float]] = {
     # Housing & grocery optimization vs. baseline rent/groceries
     "rw_kgl_05_kigali_expat_vs_local_rent_pricing": {"A": 0.0, "B": -0.45, "C": 1.50},
     "rw_kgl_08_imported_groceries_vs_kimironko_market": {"A": -0.40, "B": 0.0, "C": 1.35},
+    "ae_dxb_17_student_dorm_vs_metro_commute": {"A": -0.35, "B": 0.0, "C": 1.20},
+    "rw_kgl_16_kigali_campus_housing_vs_remera": {"A": -0.35, "B": 0.0, "C": 1.35},
     # VAT / Sales-tax / Summer grocery & delivery choices
     "ae_dxb_10_summer_heat_and_vat_grocery_budget": {"A": 0.0, "B": -0.30, "C": 1.50},
     "us_hou_08_houston_sales_tax_and_tipping": {"A": 0.0, "B": 0.45, "C": 1.45},
@@ -553,6 +555,12 @@ def select_scenarios_for_month(
         weights: List[float] = []
         for c in pick_pool:
             w = LIKELIHOOD_WEIGHTS.get(c.likelihood_class, 1.0)
+            # Strongly prioritize pathway-exclusive scenarios so student, job_hunter,
+            # and relocating_with_job journeys feel genuinely distinct and personal.
+            if len(c.affected_pathways) == 1:
+                w *= 4.5
+            elif len(c.affected_pathways) == 2:
+                w *= 1.8
             # In Months 4–11, give eligible positive opportunities stronger pacing weight
             # so they are realistically reachable without ever bypassing eligibility rules.
             if c.category == "positive_opportunity" and state.month >= 4:

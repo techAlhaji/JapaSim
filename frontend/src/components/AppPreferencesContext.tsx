@@ -6,6 +6,7 @@ import { TRANSLATIONS, type ThemeMode, type TranslationBundle } from "@/lib/i18n
 
 const LANG_STORAGE_KEY = "japasim_language";
 const THEME_STORAGE_KEY = "japasim_theme";
+const SOUND_STORAGE_KEY = "japasim_sound_enabled";
 
 interface AppPreferencesContextValue {
   language: LanguageType;
@@ -14,6 +15,8 @@ interface AppPreferencesContextValue {
   theme: ThemeMode;
   setTheme: (mode: ThemeMode) => void;
   toggleTheme: () => void;
+  soundEnabled: boolean;
+  toggleSound: () => void;
   mounted: boolean;
 }
 
@@ -36,6 +39,7 @@ function applyThemeToDocument(mode: ThemeMode) {
 export function AppPreferencesProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<LanguageType>("english");
   const [theme, setThemeState] = useState<ThemeMode>("dark");
+  const [soundEnabled, setSoundEnabledState] = useState<boolean>(true);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -51,10 +55,26 @@ export function AppPreferencesProvider({ children }: { children: React.ReactNode
       } else {
         applyThemeToDocument("dark");
       }
+      const savedSound = window.localStorage.getItem(SOUND_STORAGE_KEY);
+      if (savedSound === "false") {
+        setSoundEnabledState(false);
+      }
     } catch {
       applyThemeToDocument("dark");
     }
     setMounted(true);
+  }, []);
+
+  const toggleSound = useCallback(() => {
+    setSoundEnabledState((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(SOUND_STORAGE_KEY, String(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
   }, []);
 
   const setLanguage = useCallback((nextLang: LanguageType) => {
@@ -89,6 +109,8 @@ export function AppPreferencesProvider({ children }: { children: React.ReactNode
         theme,
         setTheme,
         toggleTheme,
+        soundEnabled,
+        toggleSound,
         mounted,
       }}
     >

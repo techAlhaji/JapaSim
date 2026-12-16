@@ -19,9 +19,9 @@ from data.scenarios import ALL_SCENARIOS
 
 
 class TestStage7LocalizationAndInvariance(unittest.TestCase):
-    def test_all_120_scenarios_have_complete_pidgin_translations(self) -> None:
-        self.assertEqual(len(ALL_SCENARIOS), 120)
-        self.assertEqual(len(SCENARIO_PIDGIN), 120)
+    def test_all_168_scenarios_have_complete_pidgin_translations(self) -> None:
+        self.assertEqual(len(ALL_SCENARIOS), 168)
+        self.assertEqual(len(SCENARIO_PIDGIN), 168)
         for sc in ALL_SCENARIOS:
             self.assertIn(sc.id, SCENARIO_PIDGIN, f"Missing Pidgin translation for {sc.id}")
             tr = SCENARIO_PIDGIN[sc.id]
@@ -159,13 +159,14 @@ class TestStage7LocalizationAndInvariance(unittest.TestCase):
             self.assertGreater(size, 45_000, f"Asset {rel} suspiciously small ({size} bytes)")
             self.assertLess(size, 300_000, f"Asset {rel} unexpectedly heavy ({size} bytes)")
 
-    def test_quiet_months_capped_at_max_two_and_unique_country_scenarios(self) -> None:
-        from data.scenarios import SCENARIOS_BY_DESTINATION
+    def test_quiet_months_capped_at_max_two_and_unique_country_and_pathway_scenarios(self) -> None:
+        from data.scenarios import SCENARIOS_BY_DESTINATION, SCENARIOS_BY_ID
 
         seen_by_country: dict[str, set[str]] = {}
         with patch.object(engine, "_get_genai_client", return_value=None):
             for dest in SCENARIOS_BY_DESTINATION:
                 seen_by_country[dest] = set()
+                seen_by_pw: dict[str, set[str]] = {}
                 for pathway in ("student", "job_hunter", "relocating_with_job"):
                     st = engine.start_simulation(
                         StartSimulationRequest(
@@ -178,6 +179,7 @@ class TestStage7LocalizationAndInvariance(unittest.TestCase):
                         strict_db=True,
                     ).state
                     quiet_months = 0
+                    pw_ids: set[str] = set()
                     for _ in range(40):
                         if st.status != "active":
                             break
@@ -185,6 +187,7 @@ class TestStage7LocalizationAndInvariance(unittest.TestCase):
                             quiet_months += 1
                         elif st.current_event.event_id:
                             seen_by_country[dest].add(st.current_event.event_id)
+                            pw_ids.add(st.current_event.event_id)
                         st = engine.step_simulation(
                             StepSimulationRequest(state=st, choice_id="A")
                         ).state
@@ -193,6 +196,20 @@ class TestStage7LocalizationAndInvariance(unittest.TestCase):
                         2,
                         f"{dest}/{pathway} had {quiet_months} quiet months (expected <= 2)",
                     )
+                    exclusives_fired = [
+                        eid for eid in pw_ids if len(SCENARIOS_BY_ID[eid].affected_pathways) == 1
+                    ]
+                    self.assertGreaterEqual(
+                        len(exclusives_fired),
+                        2,
+                        f"{dest}/{pathway} fired fewer than 2 pathway-exclusive scenarios: {exclusives_fired}",
+                    )
+                    seen_by_pw[pathway] = pw_ids
+
+                # Pathways inside the same country must produce meaningfully distinct runs
+                self.assertGreaterEqual(len(seen_by_pw["student"] ^ seen_by_pw["job_hunter"]), 5)
+                self.assertGreaterEqual(len(seen_by_pw["student"] ^ seen_by_pw["relocating_with_job"]), 5)
+                self.assertGreaterEqual(len(seen_by_pw["job_hunter"] ^ seen_by_pw["relocating_with_job"]), 4)
 
         # Ensure zero scenario IDs are shared between any two countries
         dest_list = list(seen_by_country.keys())

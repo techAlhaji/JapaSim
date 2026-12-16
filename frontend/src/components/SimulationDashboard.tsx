@@ -43,6 +43,7 @@ import {
   localizeSnapshot,
 } from "@/lib/i18n";
 import { getLocalizedScenarioText } from "@/lib/scenarioTranslations";
+import { playSound } from "@/lib/sound";
 
 // Selective contextual imagery mapped strictly to canonical shock categories
 const SHOCK_IMAGE_MAP: Record<string, { src: string; alt: string }> = {
@@ -81,7 +82,7 @@ export default function SimulationDashboard({
   onReset,
   onLanguageChange,
 }: SimulationDashboardProps) {
-  const { language, theme, t } = useAppPreferences();
+  const { language, theme, soundEnabled, t } = useAppPreferences();
   const [showReceipt, setShowReceipt] = useState(false);
   const [mobileTab, setMobileTab] = useState<"dispatch" | "telemetry">(
     "dispatch"
@@ -104,6 +105,18 @@ export default function SimulationDashboard({
 
   const handlePick = (id: "A" | "B" | "C") => {
     if (isStepping) return;
+    const picked = state.current_event?.choices.find((c) => c.id === id);
+    if (picked) {
+      if (picked.cost_delta > 0 || picked.recurring_income_delta > 0 || (picked.recurring_expense_delta ?? 0) < 0) {
+        playSound("choicePositive", soundEnabled);
+      } else if (picked.cost_delta < 0 || (picked.recurring_expense_delta ?? 0) > 0) {
+        playSound("choiceNegative", soundEnabled);
+      } else {
+        playSound("choiceNeutral", soundEnabled);
+      }
+    } else {
+      playSound("click", soundEnabled);
+    }
     setPendingChoice(id);
     onSelectChoice(id);
   };
@@ -811,12 +824,15 @@ export default function SimulationDashboard({
                         const nairaImpact = choice.cost_delta * state.fx_rate;
 
                         return (
-                          <button
+                          <motion.button
                             key={choice.id}
                             type="button"
+                            whileHover={isStepping ? undefined : { y: -2, scale: 1.006 }}
+                            whileTap={isStepping ? undefined : { scale: 0.985 }}
+                            transition={{ duration: 0.14 }}
                             onClick={() => handlePick(choice.id)}
                             disabled={isStepping}
-                            className={`w-full text-left group rounded-xl p-4 sm:p-5 border transition-all ${
+                            className={`w-full text-left group rounded-xl p-4 sm:p-5 border transition-colors ${
                               isSelectedLoading
                                 ? "bg-signal-green-tint border-signal-green ring-1 ring-signal-green"
                                 : "bg-cockpit hover:bg-cockpit-elevated border-cockpit-bezel hover:border-signal-green-bright"
@@ -927,7 +943,7 @@ export default function SimulationDashboard({
                                 </span>
                               </div>
                             </div>
-                          </button>
+                          </motion.button>
                         );
                       })}
                     </div>

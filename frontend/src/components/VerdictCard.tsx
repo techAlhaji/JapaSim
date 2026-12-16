@@ -20,6 +20,7 @@ import { formatCurrency, formatNaira } from "@/lib/api";
 import PreferencesControls from "@/components/PreferencesControls";
 import { useAppPreferences } from "@/components/AppPreferencesContext";
 import { localizeDrainLabel } from "@/lib/i18n";
+import { playSound } from "@/lib/sound";
 
 interface VerdictCardProps {
   state: SimulationState;
@@ -34,7 +35,7 @@ export default function VerdictCard({
   onPlayAgain,
   onLanguageChange,
 }: VerdictCardProps) {
-  const { language, t } = useAppPreferences();
+  const { language, soundEnabled, t } = useAppPreferences();
   const exportFrameRef = useRef<HTMLDivElement>(null);
   const [isDownloading, setIsDownloading] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
@@ -475,9 +476,12 @@ export default function VerdictCard({
         <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3">
           <button
             type="button"
-            onClick={handleDownloadPng}
+            onClick={() => {
+              playSound("click", soundEnabled);
+              void handleDownloadPng();
+            }}
             disabled={isDownloading}
-            className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-signal-naija hover:bg-signal-green text-white font-display font-bold text-base transition disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-signal-naija hover:bg-signal-green hover:-translate-y-0.5 active:scale-[0.985] text-white font-display font-bold text-base transition-all duration-150 disabled:opacity-60"
           >
             <Download className="w-5 h-5" />
             {isDownloading ? t.renderingPngButton : t.downloadPngButton}
@@ -485,8 +489,11 @@ export default function VerdictCard({
 
           <button
             type="button"
-            onClick={handleCopyShareText}
-            className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-cockpit-bay hover:bg-cockpit-elevated text-telemetry-bright border border-cockpit-bezel font-semibold text-sm sm:text-base transition"
+            onClick={() => {
+              playSound("click", soundEnabled);
+              void handleCopyShareText();
+            }}
+            className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-cockpit-bay hover:bg-cockpit-elevated hover:-translate-y-0.5 active:scale-[0.985] text-telemetry-bright border border-cockpit-bezel font-semibold text-sm sm:text-base transition-all duration-150"
           >
             {copiedCaption ? (
               <>
