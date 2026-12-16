@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertCircle,
   ArrowRight,
   Briefcase,
+  CheckCircle2,
   Compass,
   GraduationCap,
   Info,
@@ -16,6 +17,7 @@ import {
   RotateCcw,
   Search,
   ShieldAlert,
+  ShieldCheck,
 } from "lucide-react";
 import SimulationDashboard from "@/components/SimulationDashboard";
 import VerdictCard from "@/components/VerdictCard";
@@ -142,9 +144,19 @@ export default function HomePage() {
   const [isStepping, setIsStepping] = useState<boolean>(false);
   const [isGeneratingVerdict, setIsGeneratingVerdict] =
     useState<boolean>(false);
+  const [verdictHoldProgress, setVerdictHoldProgress] = useState<number>(0);
+  const [pendingVerdict, setPendingVerdict] = useState<VerdictResponse | null>(
+    null
+  );
   const [takeoffFlight, setTakeoffFlight] = useState<TakeoffFlightInfo | null>(
     null
   );
+  const [pendingStartTurn, setPendingStartTurn] = useState<{
+    state: SimulationState;
+    last_step_summary?: string | null;
+  } | null>(null);
+  const verdictHoldDoneRef = useRef<boolean>(false);
+  const verdictCancelledRef = useRef<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [sessionHydrated, setSessionHydrated] = useState<boolean>(false);
 
@@ -332,43 +344,91 @@ export default function HomePage() {
     }
   };
 
+  const finishVerdictTransition = useCallback((v: VerdictResponse) => {
+    verdictCancelledRef.current = true;
+    setVerdict(v);
+    setPendingVerdict(null);
+    setPhase("verdict");
+    setIsGeneratingVerdict(false);
+  }, []);
+
   const loadVerdictForState = async (completedState: SimulationState) => {
+    const VERDICT_HOLD_MS = 7500;
     setErrorMsg(null);
+    setPendingVerdict(null);
+    setVerdictHoldProgress(0);
+    verdictHoldDoneRef.current = false;
+    verdictCancelledRef.current = false;
     setIsGeneratingVerdict(true);
+
+    const startTime = performance.now();
+    const progressInterval = window.setInterval(() => {
+      const elapsed = performance.now() - startTime;
+      const pct = Math.min(100, Math.round((elapsed / VERDICT_HOLD_MS) * 100));
+      setVerdictHoldProgress(pct);
+    }, 100);
+
     try {
-      const v = await fetchVerdict(completedState);
-      setVerdict(v);
-      setPhase("verdict");
-    } catch (err) {
-      setErrorMsg(
-        err instanceof Error ? err.message : t.apiUnreachableError
-      );
-      setPhase("verdict_error");
-    } finally {
-      setIsGeneratingVerdict(false);
-    }
-  };
+      const [v] = await Promise.all([
+        fetchVerdict(completedState).then((res) => {
+          setPendingVerdict(res);
+          return res;
+        }),
+        new Promise<void>((resolve) => {
+          window.setTimeout(() => {
+            verdictHoldDoneRef.current = true;
+            resolve();
+          }, VERDICT_HOLD_MS);
+        }),
+      ]);
 
-  const transitionToEndOrPlay = async (
-    nextState: SimulationState,
-    summary?: string | null
-  ) => {
-    setSimState(nextState);
-    setLastStepSummary(summary || null);
-
-    if (nextState.status !== "active") {
-      playSound(
-        nextState.status === "survived" ? "victory" : "gameover",
-        soundEnabled
-      );
-      await loadVerdictForState(nextState);
-    } else {
-      if (simState && nextState.month > simState.month) {
-        playSound("monthAdvance", soundEnabled);
+      window.clearInterval(progressInterval);
+      if (!verdictCancelledRef.current) {
+        finishVerdictTransition(v);
       }
-      setPhase("playing");
+    } catch (err) {
+      window.clearInterval(progressInterval);
+      if (!verdictCancelledRef.current) {
+        setErrorMsg(
+          err instanceof Error ? err.message : t.apiUnreachableError
+        );
+        setPhase("verdict_error");
+        setIsGeneratingVerdict(false);
+      }
     }
   };
+
+  const transitionToEndOrPlay = useCallback(
+    async (nextState: SimulationState, summary?: string | null) => {
+      setSimState(nextState);
+      setLastStepSummary(summary || null);
+
+      if (nextState.status !== "active") {
+        playSound(
+          nextState.status === "survived" ? "victory" : "gameover",
+          soundEnabled
+        );
+        await loadVerdictForState(nextState);
+      } else {
+        if (simState && nextState.month > simState.month) {
+          playSound("monthAdvance", soundEnabled);
+        }
+        setPhase("playing");
+      }
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [simState, soundEnabled, t.apiUnreachableError]
+  );
+
+  const handleTakeoffComplete = useCallback(() => {
+    const turn = pendingStartTurn;
+    setTakeoffFlight(null);
+    setPendingStartTurn(null);
+    setIsStarting(false);
+    if (turn) {
+      void transitionToEndOrPlay(turn.state, turn.last_step_summary);
+    }
+  }, [pendingStartTurn, transitionToEndOrPlay]);
 
   const handleStartSimulation = async (override?: {
     destination: string;
@@ -384,6 +444,7 @@ export default function HomePage() {
 
     setErrorMsg(null);
     setIsStarting(true);
+    setPendingStartTurn(null);
     try {
       const destinationToSend = override
         ? override.destination
@@ -399,6 +460,9 @@ export default function HomePage() {
         ? null
         : activeProfile;
 
+      const activePathway = override ? override.pathway : pathway;
+      const activeNaira = override ? override.starting_naira : startingNaira;
+
       const previewProfile =
         resolvedToSend ||
         featuredCities.find(
@@ -410,37 +474,56 @@ export default function HomePage() {
 
       if (previewProfile) {
         setTakeoffFlight({
+          cityId: previewProfile.id,
           cityName: previewProfile.city_name,
           country: previewProfile.country,
           airportCode: previewProfile.airport_code,
           flagEmoji: previewProfile.flag_emoji,
           currencyCode: previewProfile.currency_code,
+          pathway: activePathway,
+          startingNaira: activeNaira,
         });
         playSound("takeoff", soundEnabled);
       }
 
-      const [turn] = await Promise.all([
-        startSimulation({
-          destination: destinationToSend,
-          starting_naira: override ? override.starting_naira : startingNaira,
-          pathway: override ? override.pathway : pathway,
-          language: override ? override.language : language,
-          resolved_profile: resolvedToSend,
-        }),
-        previewProfile
-          ? new Promise((resolve) => setTimeout(resolve, 1650))
-          : Promise.resolve(),
-      ]);
+      const turn = await startSimulation({
+        destination: destinationToSend,
+        starting_naira: activeNaira,
+        pathway: activePathway,
+        language: override ? override.language : language,
+        resolved_profile: resolvedToSend,
+      });
 
-      setTakeoffFlight(null);
-      await transitionToEndOrPlay(turn.state, turn.last_step_summary);
+      if (previewProfile) {
+        // Hold the returned turn until the cinematic flight completes or user clicks Skip
+        setPendingStartTurn({
+          state: turn.state,
+          last_step_summary: turn.last_step_summary,
+        });
+      } else {
+        setTakeoffFlight({
+          cityId: turn.state.city_id,
+          cityName: turn.state.city_name,
+          country: turn.state.country,
+          airportCode: turn.state.airport_code,
+          flagEmoji: turn.state.flag_emoji,
+          currencyCode: turn.state.currency_code,
+          pathway: activePathway,
+          startingNaira: activeNaira,
+        });
+        playSound("takeoff", soundEnabled);
+        setPendingStartTurn({
+          state: turn.state,
+          last_step_summary: turn.last_step_summary,
+        });
+      }
     } catch (err) {
       setTakeoffFlight(null);
+      setPendingStartTurn(null);
+      setIsStarting(false);
       setErrorMsg(
         err instanceof Error ? err.message : t.apiUnreachableError
       );
-    } finally {
-      setIsStarting(false);
     }
   };
 
@@ -527,25 +610,132 @@ export default function HomePage() {
     );
   }
 
-  // Loading state while generating final Verdict
+  // Post-simulation debrief screen held for ~7.5s so the user can read the outcome message clearly
   if (isGeneratingVerdict) {
     const cityLabel = simState?.city_name || "";
     const countryLabel = simState?.country || "";
+    const survived = simState?.status === "survived";
+    const isBurnout = simState?.status === "game_over_burnout";
+    const isPidgin = language === "pidgin";
+    const outcomeBadge = survived
+      ? isPidgin
+        ? "MISSION COMPLETE • YOU SURVIVE MONTH 12"
+        : "MISSION COMPLETE • MONTH 12 SURVIVED"
+      : isBurnout
+      ? isPidgin
+        ? "BURNOUT REDLINE • STRESS HIT 100%"
+        : "BURNOUT REDLINE • STRESS LIMIT REACHED"
+      : isPidgin
+      ? "RUNWAY EXHAUSTED • ACCOUNT DON EMPTY"
+      : "RUNWAY EXHAUSTED • FUNDS DEPLETED";
+
+    const badgeTone = survived
+      ? "bg-signal-green-tint border-signal-green-border text-signal-green-bright"
+      : isBurnout
+      ? "bg-signal-amber-tint border-signal-amber-border text-signal-amber-text"
+      : "bg-signal-red-tint border-signal-red-border text-signal-red-text";
+
+    const auditSteps = isPidgin
+      ? [
+          { label: "Dey audit your 12-month cashflow ledger", threshold: 20 },
+          { label: "Dey calculate biggest money drain & buffer", threshold: 55 },
+          { label: "Dey print your final Black-Box Boarding Pass", threshold: 85 },
+        ]
+      : [
+          { label: "Auditing monthly cashflow & recurring ledger", threshold: 20 },
+          { label: "Calculating top expense drain & reserve buffer", threshold: 55 },
+          { label: "Printing final Black-Box Boarding Pass", threshold: 85 },
+        ];
+
     return (
-      <div className="min-h-screen bg-cockpit flex flex-col items-center justify-center px-4">
-        <div className="bg-cockpit-bay border border-cockpit-bezel shadow-bay rounded-2xl p-8 max-w-md w-full text-center space-y-4">
-          <div className="w-12 h-12 rounded-xl bg-signal-green-tint border border-signal-green-border flex items-center justify-center mx-auto">
-            <Loader2 className="w-6 h-6 text-signal-green-bright animate-spin" />
+      <div className="min-h-screen bg-cockpit flex flex-col items-center justify-center px-4 py-8">
+        <div className="bg-cockpit-bay border border-cockpit-bezel shadow-bay rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-5">
+          <div className="flex flex-col items-center text-center space-y-3">
+            <div
+              className={`w-14 h-14 rounded-2xl border flex items-center justify-center ${badgeTone}`}
+            >
+              {survived ? (
+                <ShieldCheck className="w-7 h-7" />
+              ) : (
+                <ShieldAlert className="w-7 h-7" />
+              )}
+            </div>
+
+            <span
+              className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border font-mono text-[11px] font-bold uppercase tracking-widest ${badgeTone}`}
+            >
+              {outcomeBadge}
+            </span>
+
+            <p className="font-mono text-xs uppercase tracking-widest text-telemetry-muted">
+              {t.verdictPreparingStep}
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-telemetry-bright">
+              {t.verdictGeneratingTitle}
+            </h2>
+            <p className="text-sm text-telemetry-muted leading-relaxed">
+              {t.verdictGeneratingDesc(cityLabel, countryLabel)}
+            </p>
           </div>
-          <p className="font-mono text-xs uppercase tracking-widest text-signal-green-bright">
-            {t.verdictPreparingStep}
-          </p>
-          <h2 className="font-display text-2xl font-bold text-telemetry-bright">
-            {t.verdictGeneratingTitle}
-          </h2>
-          <p className="text-sm text-telemetry-muted leading-relaxed">
-            {t.verdictGeneratingDesc(cityLabel, countryLabel)}
-          </p>
+
+          {lastStepSummary && (
+            <div className="rounded-xl bg-cockpit-elevated border border-cockpit-bezel px-4 py-3 text-left">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-telemetry-dim mb-1">
+                {isPidgin ? "Final Turn Flight Log" : "Final Turn Log"}
+              </p>
+              <p className="text-xs sm:text-sm text-telemetry-bright leading-relaxed">
+                {lastStepSummary}
+              </p>
+            </div>
+          )}
+
+          {/* 3-Step Black-Box Audit Progress */}
+          <div className="space-y-2">
+            {auditSteps.map((step) => {
+              const done = verdictHoldProgress >= step.threshold;
+              return (
+                <div
+                  key={step.label}
+                  className={`flex items-center gap-2.5 rounded-xl px-3.5 py-2 border text-xs font-mono transition-colors ${
+                    done
+                      ? "bg-signal-green-tint border-signal-green-border text-signal-green-bright"
+                      : "bg-cockpit border-cockpit-bezel text-telemetry-muted"
+                  }`}
+                >
+                  {done ? (
+                    <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  ) : (
+                    <Loader2 className="w-4 h-4 shrink-0 animate-spin" />
+                  )}
+                  <span>{step.label}</span>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Smooth progress bar + Continue immediately button once verdict is fetched */}
+          <div className="space-y-3 pt-1">
+            <div className="h-2 w-full rounded-full bg-cockpit overflow-hidden border border-cockpit-bezel">
+              <div
+                style={{ width: `${Math.max(6, verdictHoldProgress)}%` }}
+                className="h-full bg-gradient-to-r from-[#008751] via-[#19C370] to-[#F59E0B] transition-[width] duration-150 ease-linear"
+              />
+            </div>
+
+            {pendingVerdict && (
+              <button
+                type="button"
+                onClick={() => {
+                  playSound("click", soundEnabled);
+                  finishVerdictTransition(pendingVerdict);
+                }}
+                className="w-full py-2.5 px-4 rounded-xl bg-signal-naija hover:bg-signal-green text-white font-display font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+              >
+                {isPidgin ? "Open Final Report Now" : "View Final Report Now"}
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            )}
+          </div>
         </div>
       </div>
     );
@@ -714,7 +904,13 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-cockpit text-telemetry-bright pb-28 lg:pb-14">
-      <FlightTakeoffOverlay flight={takeoffFlight} language={language} />
+      <FlightTakeoffOverlay
+        flight={takeoffFlight}
+        language={language}
+        soundEnabled={soundEnabled}
+        isReadyToLand={Boolean(pendingStartTurn)}
+        onComplete={handleTakeoffComplete}
+      />
       {/* Top Avionics Masthead */}
       <header className="bg-cockpit-bay/95 backdrop-blur-sm border-b border-cockpit-bezel sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">

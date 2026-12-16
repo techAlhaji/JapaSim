@@ -3,6 +3,8 @@
 export type SoundCue =
   | "click"
   | "takeoff"
+  | "touchdown"
+  | "radarPing"
   | "choicePositive"
   | "choiceNegative"
   | "choiceNeutral"
@@ -109,8 +111,21 @@ export function playSound(cue: SoundCue, enabled: boolean): void {
         // Classic two-tone cabin boarding chime (G5 -> E5) + smooth jet spool whoosh
         playTone(ctx, 784, 0.0, 0.24, 0.065, "sine");
         playTone(ctx, 659.25, 0.16, 0.36, 0.065, "sine");
-        playJetWhoosh(ctx, 0.22, 1.45, 0.055);
-        playTone(ctx, 110, 0.25, 1.35, 0.025, "sawtooth", 240);
+        playJetWhoosh(ctx, 0.22, 2.2, 0.055);
+        playTone(ctx, 110, 0.25, 2.0, 0.025, "sawtooth", 260);
+        break;
+
+      case "touchdown":
+        // Warm cabin arrival chime (E5 -> G5 -> C6) + subtle gear touchdown thump
+        playTone(ctx, 95, 0.0, 0.14, 0.05, "sine", 42);
+        playTone(ctx, 659.25, 0.12, 0.18, 0.055, "sine");
+        playTone(ctx, 783.99, 0.26, 0.22, 0.055, "sine");
+        playTone(ctx, 1046.5, 0.42, 0.38, 0.06, "sine");
+        break;
+
+      case "radarPing":
+        // Soft cockpit phase-transition ping
+        playTone(ctx, 987.77, 0.0, 0.12, 0.03, "sine", 880);
         break;
 
       case "choicePositive":
