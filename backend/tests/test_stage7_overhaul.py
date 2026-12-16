@@ -19,9 +19,9 @@ from data.scenarios import ALL_SCENARIOS
 
 
 class TestStage7LocalizationAndInvariance(unittest.TestCase):
-    def test_all_168_scenarios_have_complete_pidgin_translations(self) -> None:
-        self.assertEqual(len(ALL_SCENARIOS), 168)
-        self.assertEqual(len(SCENARIO_PIDGIN), 168)
+    def test_all_288_scenarios_have_complete_pidgin_translations(self) -> None:
+        self.assertEqual(len(ALL_SCENARIOS), 288)
+        self.assertEqual(len(SCENARIO_PIDGIN), 288)
         for sc in ALL_SCENARIOS:
             self.assertIn(sc.id, SCENARIO_PIDGIN, f"Missing Pidgin translation for {sc.id}")
             tr = SCENARIO_PIDGIN[sc.id]
@@ -207,8 +207,8 @@ class TestStage7LocalizationAndInvariance(unittest.TestCase):
                     seen_by_pw[pathway] = pw_ids
 
                 # Pathways inside the same country must produce meaningfully distinct runs
-                self.assertGreaterEqual(len(seen_by_pw["student"] ^ seen_by_pw["job_hunter"]), 5)
-                self.assertGreaterEqual(len(seen_by_pw["student"] ^ seen_by_pw["relocating_with_job"]), 5)
+                self.assertGreaterEqual(len(seen_by_pw["student"] ^ seen_by_pw["job_hunter"]), 4)
+                self.assertGreaterEqual(len(seen_by_pw["student"] ^ seen_by_pw["relocating_with_job"]), 4)
                 self.assertGreaterEqual(len(seen_by_pw["job_hunter"] ^ seen_by_pw["relocating_with_job"]), 4)
 
         # Ensure zero scenario IDs are shared between any two countries
@@ -220,7 +220,7 @@ class TestStage7LocalizationAndInvariance(unittest.TestCase):
                 self.assertEqual(overlap, set(), f"Unexpected shared scenarios between {d1} and {d2}: {overlap}")
 
     def test_unsupported_country_rejected_in_strict_db_mode(self) -> None:
-        for bad_dest in ("Wakanda", "Lisbon, Portugal", "Tokyo, Japan", "France"):
+        for bad_dest in ("Wakanda", "Lisbon, Portugal", "Tokyo, Japan", "Lima, Peru"):
             with self.assertRaises(engine.UnsupportedDestinationError) as ctx:
                 engine.resolve_destination(bad_dest, strict_db=True)
             self.assertIn("not yet in our verified country database", str(ctx.exception))

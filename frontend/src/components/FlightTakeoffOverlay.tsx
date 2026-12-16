@@ -13,7 +13,12 @@ import {
   Sparkles,
 } from "lucide-react";
 import type { LanguageType, PathwayType } from "@/lib/types";
-import { playSound } from "@/lib/sound";
+import {
+  playSound,
+  startFlightAmbience,
+  stopFlightAmbience,
+  updateFlightAmbience,
+} from "@/lib/sound";
 
 export interface TakeoffFlightInfo {
   cityId: string;
@@ -45,6 +50,14 @@ const DISTANCE_KM_BY_CITY: Record<string, number> = {
   dublin: 5190,
   sydney: 15430,
   kigali: 3120,
+  amsterdam: 5120,
+  paris: 4720,
+  helsinki: 6180,
+  doha: 5620,
+  johannesburg: 4520,
+  nairobi: 3820,
+  singapore: 11260,
+  auckland: 17120,
 };
 
 // Quadratic Bezier geometry for LOS (56, 128) -> Control (280, -16) -> Dest (504, 128)
@@ -97,6 +110,7 @@ export default function FlightTakeoffOverlay({
 
     completedRef.current = false;
     lastPhaseRef.current = 0;
+    startFlightAmbience(soundEnabled);
     const startTime = performance.now();
 
     const interval = window.setInterval(() => {
@@ -107,8 +121,19 @@ export default function FlightTakeoffOverlay({
 
     return () => {
       window.clearInterval(interval);
+      stopFlightAmbience();
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [flight]);
+
+  // Continuously modulate flying airplane engine sound with flight progress & mute toggle
+  useEffect(() => {
+    if (!flight) {
+      stopFlightAmbience();
+      return;
+    }
+    updateFlightAmbience(progress, soundEnabled);
+  }, [flight, progress, soundEnabled]);
 
   // Determine flight phase index (0..4)
   const phaseIdx = useMemo(() => {
@@ -147,6 +172,7 @@ export default function FlightTakeoffOverlay({
   const handleSkip = () => {
     if (!isReadyToLand || completedRef.current) return;
     completedRef.current = true;
+    stopFlightAmbience();
     playSound("touchdown", soundEnabled);
     onCompleteRef.current();
   };

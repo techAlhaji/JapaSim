@@ -14,6 +14,185 @@ export type SoundCue =
 
 let sharedCtx: AudioContext | null = null;
 
+interface FlightAmbienceNodes {
+  masterGain: GainNode;
+  noiseGain: GainNode;
+  noiseFilter: BiquadFilterNode;
+  noiseSource: AudioBufferSourceNode;
+  droneOsc1: OscillatorNode;
+  droneOsc2: OscillatorNode;
+  droneGain: GainNode;
+  droneFilter: BiquadFilterNode;
+}
+
+let activeFlightAmbience: FlightAmbienceNodes | null = null;
+
+export function stopFlightAmbience(): void {
+  const nodes = activeFlightAmbience;
+  activeFlightAmbience = null;
+  if (!nodes || !sharedCtx) return;
+  try {
+    const now = sharedCtx.currentTime;
+    nodes.masterGain.gain.cancelScheduledValues(now);
+    nodes.masterGain.gain.setValueAtTime(
+      Math.max(0.0001, nodes.masterGain.gain.value),
+      now
+    );
+    nodes.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+    window.setTimeout(() => {
+      try {
+        nodes.noiseSource.stop();
+        nodes.droneOsc1.stop();
+        nodes.droneOsc2.stop();
+        nodes.masterGain.disconnect();
+      } catch {
+        // already stopped
+      }
+    }, 300);
+  } catch {
+    // ignore audio teardown errors
+  }
+}
+
+export function startFlightAmbience(enabled: boolean): void {
+  stopFlightAmbience();
+  if (!enabled) return;
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  try {
+    const now = ctx.currentTime;
+    const masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(0.0001, now);
+    masterGain.gain.linearRampToValueAtTime(0.11, now + 1.2);
+    masterGain.connect(ctx.destination);
+
+    // Seamless 4-second brown/pink-weighted noise buffer for realistic jet airflow
+    const durationSec = 4;
+    const length = Math.floor(ctx.sampleRate * durationSec);
+    const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    let lastOut = 0;
+    for (let i = 0; i < length; i++) {
+      const white = Math.random() * 2 - 1;
+      lastOut = (lastOut + 0.06 * white) / 1.06;
+      data[i] = Math.max(-1, Math.min(1, lastOut * 2.6 + white * 0.18));
+    }
+
+    const noiseSource = ctx.createBufferSource();
+    noiseSource.buffer = buffer;
+    noiseSource.loop = true;
+
+    const noiseFilter = ctx.createBiquadFilter();
+    noiseFilter.type = "bandpass";
+    noiseFilter.frequency.setValueAtTime(220, now);
+    noiseFilter.Q.setValueAtTime(0.85, now);
+
+    const noiseGain = ctx.createGain();
+    noiseGain.gain.setValueAtTime(0.45, now);
+
+    noiseSource.connect(noiseFilter);
+    noiseFilter.connect(noiseGain);
+    noiseGain.connect(masterGain);
+
+    // Warm dual low-register jet turbine hum
+    const droneFilter = ctx.createBiquadFilter();
+    droneFilter.type = "lowpass";
+    droneFilter.frequency.setValueAtTime(175, now);
+
+    const droneGain = ctx.createGain();
+    droneGain.gain.setValueAtTime(0.18, now);
+
+    const droneOsc1 = ctx.createOscillator();
+    droneOsc1.type = "sawtooth";
+    droneOsc1.frequency.setValueAtTime(56, now);
+
+    const droneOsc2 = ctx.createOscillator();
+    droneOsc2.type = "triangle";
+    droneOsc2.frequency.setValueAtTime(112.5, now);
+
+    droneOsc1.connect(droneFilter);
+    droneOsc2.connect(droneFilter);
+    droneFilter.connect(droneGain);
+    droneGain.connect(masterGain);
+
+    noiseSource.start(now);
+    droneOsc1.start(now);
+    droneOsc2.start(now);
+
+    activeFlightAmbience = {
+      masterGain,
+      noiseGain,
+      noiseFilter,
+      noiseSource,
+      droneOsc1,
+      droneOsc2,
+      droneGain,
+      droneFilter,
+    };
+  } catch {
+    activeFlightAmbience = null;
+  }
+}
+
+export function updateFlightAmbience(progress: number, enabled: boolean): void {
+  if (!enabled) {
+    if (activeFlightAmbience) stopFlightAmbience();
+    return;
+  }
+  if (!activeFlightAmbience) {
+    startFlightAmbience(true);
+  }
+  const nodes = activeFlightAmbience;
+  if (!nodes || !sharedCtx) return;
+
+  try {
+    const now = sharedCtx.currentTime;
+    const p = Math.max(0, Math.min(1, progress));
+
+    let targetNoiseFreq = 220;
+    let targetDroneFreq = 56;
+    let targetMaster = 0.08;
+
+    if (p < 0.16) {
+      // Gate & taxi: gentle APU hum
+      const t = p / 0.16;
+      targetNoiseFreq = 200 + t * 90;
+      targetDroneFreq = 54 + t * 10;
+      targetMaster = 0.065 + t * 0.03;
+    } else if (p < 0.36) {
+      // Runway takeoff spool & climb thrust surge
+      const t = (p - 0.16) / 0.2;
+      targetNoiseFreq = 290 + t * 340;
+      targetDroneFreq = 64 + t * 34;
+      targetMaster = 0.095 + t * 0.055;
+    } else if (p < 0.76) {
+      // Smooth 38,000 ft cabin cruise
+      targetNoiseFreq = 370 + Math.sin(p * 18) * 18;
+      targetDroneFreq = 78;
+      targetMaster = 0.11;
+    } else if (p < 0.96) {
+      // Final descent throttle-back
+      const t = (p - 0.76) / 0.2;
+      targetNoiseFreq = 370 - t * 140;
+      targetDroneFreq = 78 - t * 22;
+      targetMaster = 0.11 - t * 0.035;
+    } else {
+      // Touchdown fade
+      targetNoiseFreq = 190;
+      targetDroneFreq = 52;
+      targetMaster = 0.03;
+    }
+
+    nodes.noiseFilter.frequency.setTargetAtTime(targetNoiseFreq, now, 0.25);
+    nodes.droneOsc1.frequency.setTargetAtTime(targetDroneFreq, now, 0.25);
+    nodes.droneOsc2.frequency.setTargetAtTime(targetDroneFreq * 2.01, now, 0.25);
+    nodes.masterGain.gain.setTargetAtTime(targetMaster, now, 0.25);
+  } catch {
+    // ignore modulation errors
+  }
+}
+
 function getAudioContext(): AudioContext | null {
   if (typeof window === "undefined") return null;
   const Ctor =

@@ -6,6 +6,8 @@ from data.realism_schemas import ScenarioCandidate
 from data.scenarios.berlin_de import BERLIN_DE_SCENARIOS
 from data.scenarios.dubai_ae import DUBAI_AE_SCENARIOS
 from data.scenarios.dublin_ie import DUBLIN_IE_SCENARIOS
+from data.scenarios.global_africa_apac import GLOBAL_AFRICA_APAC_SCENARIOS
+from data.scenarios.global_europe_gulf import GLOBAL_EUROPE_GULF_SCENARIOS
 from data.scenarios.houston_us import HOUSTON_US_SCENARIOS
 from data.scenarios.kigali_rw import KIGALI_RW_SCENARIOS
 from data.scenarios.manchester_uk import MANCHESTER_UK_SCENARIOS
@@ -22,6 +24,14 @@ SCENARIOS_BY_DESTINATION: Dict[str, List[ScenarioCandidate]] = {
     "dublin": DUBLIN_IE_SCENARIOS + PATHWAY_EXCLUSIVE_SCENARIOS["dublin"],
     "sydney": SYDNEY_AU_SCENARIOS + PATHWAY_EXCLUSIVE_SCENARIOS["sydney"],
     "kigali": KIGALI_RW_SCENARIOS + PATHWAY_EXCLUSIVE_SCENARIOS["kigali"],
+    "amsterdam": GLOBAL_EUROPE_GULF_SCENARIOS["amsterdam"],
+    "paris": GLOBAL_EUROPE_GULF_SCENARIOS["paris"],
+    "helsinki": GLOBAL_EUROPE_GULF_SCENARIOS["helsinki"],
+    "doha": GLOBAL_EUROPE_GULF_SCENARIOS["doha"],
+    "johannesburg": GLOBAL_AFRICA_APAC_SCENARIOS["johannesburg"],
+    "nairobi": GLOBAL_AFRICA_APAC_SCENARIOS["nairobi"],
+    "singapore": GLOBAL_AFRICA_APAC_SCENARIOS["singapore"],
+    "auckland": GLOBAL_AFRICA_APAC_SCENARIOS["auckland"],
 }
 
 ALL_SCENARIOS: List[ScenarioCandidate] = [

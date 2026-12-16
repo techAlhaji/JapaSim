@@ -243,7 +243,7 @@ class TestStage7ATerminologyGlossary(unittest.TestCase):
 
 class TestStage7AScenarioLibrary(unittest.TestCase):
     def test_minimum_15_scenarios_per_destination_and_120_total(self) -> None:
-        self.assertEqual(set(SCENARIOS_BY_DESTINATION.keys()), set(EXPECTED_DESTINATIONS.keys()))
+        self.assertEqual(set(SCENARIOS_BY_DESTINATION.keys()), set(FEATURED_CITY_MAP.keys()))
         self.assertGreaterEqual(len(ALL_SCENARIOS), 120)
         for dest_id, scenarios in SCENARIOS_BY_DESTINATION.items():
             self.assertGreaterEqual(len(scenarios), 15, f"{dest_id} has fewer than 15 scenarios")

@@ -2219,5 +2219,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
 }
 
 from data.scenario_pidgin_pathway import PATHWAY_EXCLUSIVE_PIDGIN
+from data.scenario_pidgin_global import GLOBAL_EXPANSION_PIDGIN
 
 SCENARIO_PIDGIN.update(PATHWAY_EXCLUSIVE_PIDGIN)
+SCENARIO_PIDGIN.update(GLOBAL_EXPANSION_PIDGIN)

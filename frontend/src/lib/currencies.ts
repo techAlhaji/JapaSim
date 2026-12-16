@@ -13,7 +13,20 @@ export interface CurrencySourceReference {
 }
 
 export interface CurrencySpec {
-  isoCode: "GBP" | "CAD" | "EUR" | "USD" | "AED" | "AUD" | "RWF" | "NGN";
+  isoCode:
+    | "GBP"
+    | "CAD"
+    | "EUR"
+    | "USD"
+    | "AED"
+    | "AUD"
+    | "RWF"
+    | "NGN"
+    | "QAR"
+    | "ZAR"
+    | "KES"
+    | "SGD"
+    | "NZD";
   isoNumeric: string;
   currencyName: string;
   countries: string[];
@@ -99,8 +112,8 @@ export const CURRENCY_SPECS: Record<CurrencySpec["isoCode"], CurrencySpec> = {
     isoCode: "EUR",
     isoNumeric: "978",
     currencyName: "Euro",
-    countries: ["Germany", "Ireland"],
-    destinationIds: ["berlin", "dublin"],
+    countries: ["Germany", "Ireland", "Netherlands", "France", "Finland"],
+    destinationIds: ["berlin", "dublin", "amsterdam", "paris", "helsinki"],
     symbol: "€",
     symbolPosition: "prefix",
     symbolSpace: false,
@@ -284,6 +297,151 @@ export const CURRENCY_SPECS: Record<CurrencySpec["isoCode"], CurrencySpec> = {
       verifiedAt: "2026-12-14",
     },
   },
+  QAR: {
+    isoCode: "QAR",
+    isoNumeric: "634",
+    currencyName: "Qatari Riyal",
+    countries: ["Qatar"],
+    destinationIds: ["doha"],
+    symbol: "QR",
+    symbolPosition: "prefix",
+    symbolSpace: true,
+    displayConvention: "QR 1,234.56 (pegged to USD at 3.64 QAR = 1 USD)",
+    majorUnit: "riyal",
+    minorUnit: "dirham",
+    minorUnitFactor: 100,
+    decimalPrecision: 2,
+    thousandsSeparator: ",",
+    decimalSeparator: ".",
+    locale: "en-QA",
+    banknoteDenominations: ["1 QR", "5 QR", "10 QR", "50 QR", "100 QR", "200 QR", "500 QR"],
+    coinDenominations: ["1 dirham", "5 dirhams", "10 dirhams", "25 dirhams", "50 dirhams"],
+    cashHandlingNote:
+      "Officially pegged to the US Dollar at 3.64 QAR per USD; cards and mobile wallets are widely accepted across Doha.",
+    source: {
+      authority: "Qatar Central Bank (QCB)",
+      title: "Currency & Exchange Rate Policy",
+      url: "https://www.qcb.gov.qa/en/Pages/Currency.aspx",
+      sourceTier: "official",
+      verifiedAt: "2026-12-14",
+    },
+  },
+  ZAR: {
+    isoCode: "ZAR",
+    isoNumeric: "710",
+    currencyName: "South African Rand",
+    countries: ["South Africa"],
+    destinationIds: ["johannesburg"],
+    symbol: "R",
+    symbolPosition: "prefix",
+    symbolSpace: true,
+    displayConvention: "R 1,234.56 (prefix R symbol; ISO ZAR)",
+    majorUnit: "rand",
+    minorUnit: "cent",
+    minorUnitFactor: 100,
+    decimalPrecision: 2,
+    thousandsSeparator: ",",
+    decimalSeparator: ".",
+    locale: "en-ZA",
+    banknoteDenominations: ["R10", "R20", "R50", "R100", "R200"],
+    coinDenominations: ["10c", "20c", "50c", "R1", "R2", "R5"],
+    cashHandlingNote:
+      "1c, 2c, and 5c coins are no longer minted; retail cash totals round to the nearest 10c while EFT and card payments settle to exact cents.",
+    source: {
+      authority: "South African Reserve Bank (SARB)",
+      title: "South African Banknotes and Coin",
+      url: "https://www.resbank.co.za/en/home/what-we-do/banknotes-and-coin",
+      sourceTier: "official",
+      verifiedAt: "2026-12-14",
+    },
+  },
+  KES: {
+    isoCode: "KES",
+    isoNumeric: "404",
+    currencyName: "Kenyan Shilling",
+    countries: ["Kenya"],
+    destinationIds: ["nairobi"],
+    symbol: "KSh",
+    symbolPosition: "prefix",
+    symbolSpace: true,
+    displayConvention: "KSh 12,500 (prefix KSh; ISO KES, heavily transacted via M-Pesa)",
+    majorUnit: "shilling",
+    minorUnit: "cent",
+    minorUnitFactor: 100,
+    decimalPrecision: 0,
+    thousandsSeparator: ",",
+    decimalSeparator: ".",
+    locale: "en-KE",
+    banknoteDenominations: ["KSh 50", "KSh 100", "KSh 200", "KSh 500", "KSh 1,000"],
+    coinDenominations: ["KSh 1", "KSh 5", "KSh 10", "KSh 20"],
+    cashHandlingNote:
+      "Everyday retail, rent, utility bills, and matatu/ride fares in Nairobi are quoted in whole Kenyan Shillings and widely settled via M-Pesa.",
+    source: {
+      authority: "Central Bank of Kenya (CBK)",
+      title: "Currency & Legal Tender",
+      url: "https://www.centralbank.go.ke/currency/",
+      sourceTier: "official",
+      verifiedAt: "2026-12-14",
+    },
+  },
+  SGD: {
+    isoCode: "SGD",
+    isoNumeric: "702",
+    currencyName: "Singapore Dollar",
+    countries: ["Singapore"],
+    destinationIds: ["singapore"],
+    symbol: "S$",
+    symbolPosition: "prefix",
+    symbolSpace: false,
+    displayConvention: "S$1,234.56 (disambiguated prefix S$ internationally; $ domestically)",
+    majorUnit: "dollar",
+    minorUnit: "cent",
+    minorUnitFactor: 100,
+    decimalPrecision: 2,
+    thousandsSeparator: ",",
+    decimalSeparator: ".",
+    locale: "en-SG",
+    banknoteDenominations: ["S$2", "S$5", "S$10", "S$50", "S$100", "S$1,000"],
+    coinDenominations: ["5¢", "10¢", "20¢", "50¢", "S$1"],
+    cashHandlingNote:
+      "PayNow QR, NETS, and contactless cards dominate daily spending; 1¢ coins are no longer issued and cash totals round to 5¢.",
+    source: {
+      authority: "Monetary Authority of Singapore (MAS)",
+      title: "Currency Overview",
+      url: "https://www.mas.gov.sg/currency",
+      sourceTier: "official",
+      verifiedAt: "2026-12-14",
+    },
+  },
+  NZD: {
+    isoCode: "NZD",
+    isoNumeric: "554",
+    currencyName: "New Zealand Dollar",
+    countries: ["New Zealand"],
+    destinationIds: ["auckland"],
+    symbol: "NZ$",
+    symbolPosition: "prefix",
+    symbolSpace: false,
+    displayConvention: "NZ$1,234.56 (disambiguated prefix NZ$ internationally; $ domestically)",
+    majorUnit: "dollar",
+    minorUnit: "cent",
+    minorUnitFactor: 100,
+    decimalPrecision: 2,
+    thousandsSeparator: ",",
+    decimalSeparator: ".",
+    locale: "en-NZ",
+    banknoteDenominations: ["$5", "$10", "$20", "$50", "$100"],
+    coinDenominations: ["10¢", "20¢", "50¢", "$1", "$2"],
+    cashHandlingNote:
+      "EFTPOS and contactless cards are standard across Auckland; 1¢, 2¢, and 5¢ coins are demonetised and cash totals use Swedish rounding to 10¢.",
+    source: {
+      authority: "Reserve Bank of New Zealand (RBNZ)",
+      title: "Banknotes and Coins",
+      url: "https://www.rbnz.govt.nz/money-and-cash/banknotes-and-coins",
+      sourceTier: "official",
+      verifiedAt: "2026-12-14",
+    },
+  },
 };
 
 const DESTINATION_OVERRIDES: Record<
@@ -304,6 +462,24 @@ const DESTINATION_OVERRIDES: Record<
     decimalSeparator: ".",
     symbolPosition: "prefix",
     symbolSpace: false,
+  },
+  amsterdam: {
+    thousandsSeparator: ".",
+    decimalSeparator: ",",
+    symbolPosition: "prefix",
+    symbolSpace: true,
+  },
+  paris: {
+    thousandsSeparator: " ",
+    decimalSeparator: ",",
+    symbolPosition: "suffix",
+    symbolSpace: true,
+  },
+  helsinki: {
+    thousandsSeparator: " ",
+    decimalSeparator: ",",
+    symbolPosition: "suffix",
+    symbolSpace: true,
   },
 };
 

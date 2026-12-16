@@ -115,6 +115,14 @@ const CITY_IMAGE_MAP: Record<string, string> = {
   dublin: "/images/cities/dublin.webp",
   sydney: "/images/cities/sydney.webp",
   kigali: "/images/cities/kigali.webp",
+  amsterdam: "/images/cities/amsterdam.webp",
+  paris: "/images/cities/paris.webp",
+  helsinki: "/images/cities/helsinki.webp",
+  doha: "/images/cities/doha.webp",
+  johannesburg: "/images/cities/johannesburg.webp",
+  nairobi: "/images/cities/nairobi.webp",
+  singapore: "/images/cities/singapore.webp",
+  auckland: "/images/cities/auckland.webp",
 };
 
 export default function HomePage() {
