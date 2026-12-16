@@ -428,18 +428,28 @@ class TestApiSecurityAndSmoke(unittest.TestCase):
             self.assertEqual(status, 200)
             catalog = json.loads(raw)
             self.assertEqual(len(catalog["featured_cities"]), 8)
-            self.assertTrue(catalog["supports_custom_destination"])
+            self.assertFalse(catalog["supports_custom_destination"])
 
-            # 3. Resolve custom destination (London, Ontario -> Canada CAD)
+            # 3a. Unsupported destination returns clear 404 error
             status, _, raw = _asgi_request(
                 app,
                 "POST",
                 "/api/cities/resolve",
                 json_body={"destination": "London, Ontario"},
             )
+            self.assertEqual(status, 404)
+            self.assertIn("not yet in our verified country database", json.loads(raw)["detail"])
+
+            # 3b. Supported DB destination resolves cleanly (Toronto, Canada -> CAD)
+            status, _, raw = _asgi_request(
+                app,
+                "POST",
+                "/api/cities/resolve",
+                json_body={"destination": "Toronto, Canada"},
+            )
             self.assertEqual(status, 200)
             resolved = json.loads(raw)
-            self.assertEqual(resolved["city_name"], "London")
+            self.assertEqual(resolved["city_name"], "Toronto")
             self.assertEqual(resolved["country"], "Canada")
             self.assertEqual(resolved["currency_code"], "CAD")
 
@@ -449,7 +459,7 @@ class TestApiSecurityAndSmoke(unittest.TestCase):
                 "POST",
                 "/api/simulate/start",
                 json_body={
-                    "destination": "London, Ontario",
+                    "destination": "Toronto, Canada",
                     "starting_naira": 25_000_000,
                     "pathway": "job_hunter",
                     "language": "english",
@@ -463,16 +473,17 @@ class TestApiSecurityAndSmoke(unittest.TestCase):
             self.assertEqual(state["country"], "Canada")
             self.assertIsNotNone(state["current_event"])
 
-            # 5. Step simulation
-            status, _, raw = _asgi_request(
-                app,
-                "POST",
-                "/api/simulate/step",
-                json_body={"state": state, "choice_id": "B"},
-            )
-            self.assertEqual(status, 200)
-            turn2 = json.loads(raw)
-            state2 = turn2["state"]
+            # 5. Step through Month 1's events cleanly until Month 2
+            state2 = state
+            while state2["month"] == 1 and state2["status"] == "active":
+                status, _, raw = _asgi_request(
+                    app,
+                    "POST",
+                    "/api/simulate/step",
+                    json_body={"state": state2, "choice_id": "B"},
+                )
+                self.assertEqual(status, 200)
+                state2 = json.loads(raw)["state"]
             self.assertEqual(state2["month"], 2)
             self.assertEqual(len(state2["history"]), 2)  # Landing snapshot + Month 1
 

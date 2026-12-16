@@ -420,21 +420,41 @@ def _validate_and_normalize_destination(parsed: LLMResolvedDestination) -> Desti
     )
 
 
-def resolve_destination(query: str) -> DestinationProfile:
+class UnsupportedDestinationError(ValueError):
+    """Raised when a requested city/country is not yet in JapaSim's verified country database."""
+
+
+SUPPORTED_DESTINATIONS_DISPLAY = (
+    "Manchester (United Kingdom), Toronto (Canada), Berlin (Germany), "
+    "Houston (United States), Dubai (United Arab Emirates), Dublin (Ireland), "
+    "Sydney (Australia), and Kigali (Rwanda)"
+)
+
+
+def resolve_destination(query: str, *, strict_db: bool = False) -> DestinationProfile:
     """
-    Resolves ANY city or country worldwide:
-    1. Instant 0ms match against curated global Japa hubs.
-    2. Bounded LRU cache for previously validated AI custom destinations.
-    3. Dynamic Gemini structured profiling (LLMResolvedDestination) + strict validation.
-    4. Multi-currency 55+ country deterministic fallback (never permanently cached).
+    Resolves destination corridors:
+    1. Instant 0ms match against curated global Japa hubs with real country data.
+    2. When `strict_db=True` (default for public API routes), rejects any country/city
+       not yet in our verified database with UnsupportedDestinationError.
+    3. Otherwise (internal/legacy fallback paths), falls back to validated AI or multi-currency index.
     """
     cleaned = _sanitize_prompt_text(query, max_len=80)
     if not cleaned:
+        if strict_db:
+            raise UnsupportedDestinationError(
+                f"Please enter a supported destination. Currently supported destinations with real country data: {SUPPORTED_DESTINATIONS_DISPLAY}."
+            )
         return build_fallback_destination_profile("Global Hub")
 
     curated = lookup_curated_city(cleaned)
     if curated:
         return curated
+
+    if strict_db:
+        raise UnsupportedDestinationError(
+            f"'{cleaned}' is not yet in our verified country database. Currently supported destinations with real country data: {SUPPORTED_DESTINATIONS_DISPLAY}."
+        )
 
     cache_key = cleaned.lower()
     cached = _cache_get_destination(cache_key)
@@ -719,12 +739,27 @@ def _schedule_month_events(state: SimulationState) -> None:
         state.seen_event_titles.append(evt.title)
 
 
-def start_simulation(req: StartSimulationRequest) -> TurnResponse:
+def start_simulation(req: StartSimulationRequest, *, strict_db: bool = False) -> TurnResponse:
     """
     Deterministically converts starting Naira savings to local currency, deducts Day-1
     upfront landing costs, initializes Month 1 state, and schedules Month 1 events.
     """
-    profile = req.resolved_profile or resolve_destination(req.destination)
+    if strict_db:
+        curated = lookup_curated_city(req.destination)
+        if curated is not None:
+            profile = curated
+        elif (
+            req.resolved_profile is not None
+            and req.resolved_profile.id in SCENARIOS_BY_DESTINATION
+        ):
+            profile = lookup_curated_city(req.resolved_profile.id) or req.resolved_profile
+        else:
+            cleaned = _sanitize_prompt_text(req.destination, max_len=80) or req.destination.strip()
+            raise UnsupportedDestinationError(
+                f"'{cleaned}' is not yet in our verified country database. Currently supported destinations with real country data: {SUPPORTED_DESTINATIONS_DISPLAY}."
+            )
+    else:
+        profile = req.resolved_profile or resolve_destination(req.destination)
     curr = profile.currency_code
 
     # Recompute upfront & monthly totals deterministically from itemized breakdowns when present

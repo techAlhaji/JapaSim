@@ -84,14 +84,18 @@ const NAIRA_STACKS = [
   { label: "₦50M", value: 50_000_000 },
 ];
 
-const GLOBAL_COORDINATE_SAMPLES = [
-  "Lisbon, Portugal",
-  "Doha, Qatar",
-  "Warsaw, Poland",
-  "Calgary, Canada",
-  "Tokyo, Japan",
-  "Johannesburg, South Africa",
+const SUPPORTED_COUNTRY_SAMPLES = [
+  "United Kingdom",
+  "Canada",
+  "Germany",
+  "United States",
+  "UAE",
+  "Ireland",
+  "Australia",
+  "Rwanda",
 ];
+
+const SESSION_STORAGE_KEY = "japasim_active_session_v1";
 
 const MIN_NAIRA_EXCLUSIVE = 500_000;
 const MAX_NAIRA_INCLUSIVE = 500_000_000;
@@ -135,6 +139,88 @@ export default function HomePage() {
   const [isGeneratingVerdict, setIsGeneratingVerdict] =
     useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [sessionHydrated, setSessionHydrated] = useState<boolean>(false);
+
+  // Restore active simulation session across browser reloads; only explicit Abort/Reset clears it.
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(SESSION_STORAGE_KEY);
+      if (raw) {
+        const saved = JSON.parse(raw) as {
+          phase?: "setup" | "playing" | "verdict" | "verdict_error";
+          simState?: SimulationState | null;
+          lastStepSummary?: string | null;
+          verdict?: VerdictResponse | null;
+          selectedCityId?: string;
+          startingNaira?: number;
+          pathway?: PathwayType;
+        };
+        if (saved.selectedCityId) setSelectedCityId(saved.selectedCityId);
+        if (typeof saved.startingNaira === "number" && Number.isFinite(saved.startingNaira)) {
+          setStartingNaira(saved.startingNaira);
+        }
+        if (
+          saved.pathway === "student" ||
+          saved.pathway === "job_hunter" ||
+          saved.pathway === "relocating_with_job"
+        ) {
+          setPathway(saved.pathway);
+        }
+        if (saved.simState && saved.phase && saved.phase !== "setup") {
+          setSimState(saved.simState);
+          setLastStepSummary(saved.lastStepSummary ?? null);
+          if (saved.phase === "verdict" && saved.verdict) {
+            setVerdict(saved.verdict);
+            setPhase("verdict");
+          } else if (saved.phase === "verdict_error") {
+            setPhase("verdict_error");
+          } else if (saved.simState.status === "active") {
+            setPhase("playing");
+          } else {
+            setPhase("verdict_error");
+          }
+        }
+      }
+    } catch {
+      // ignore corrupted storage
+    } finally {
+      setSessionHydrated(true);
+    }
+  }, []);
+
+  // Persist active simulation state to localStorage so page reload never drops the user back home.
+  useEffect(() => {
+    if (!sessionHydrated) return;
+    try {
+      if (phase === "setup" || !simState) {
+        window.localStorage.removeItem(SESSION_STORAGE_KEY);
+      } else {
+        window.localStorage.setItem(
+          SESSION_STORAGE_KEY,
+          JSON.stringify({
+            phase,
+            simState,
+            lastStepSummary,
+            verdict,
+            selectedCityId,
+            startingNaira,
+            pathway,
+          })
+        );
+      }
+    } catch {
+      // ignore quota / privacy-mode errors
+    }
+  }, [
+    sessionHydrated,
+    phase,
+    simState,
+    lastStepSummary,
+    verdict,
+    selectedCityId,
+    startingNaira,
+    pathway,
+  ]);
 
   useEffect(() => {
     let mounted = true;
@@ -380,12 +466,25 @@ export default function HomePage() {
   };
 
   const handleReset = () => {
+    try {
+      window.localStorage.removeItem(SESSION_STORAGE_KEY);
+    } catch {
+      // ignore storage errors
+    }
     setSimState(null);
     setVerdict(null);
     setLastStepSummary(null);
     setErrorMsg(null);
     setPhase("setup");
   };
+
+  if (!sessionHydrated) {
+    return (
+      <div className="min-h-screen bg-cockpit flex items-center justify-center px-4">
+        <Loader2 className="w-6 h-6 text-signal-green-bright animate-spin" />
+      </div>
+    );
+  }
 
   // Loading state while generating final Verdict
   if (isGeneratingVerdict) {
@@ -748,7 +847,7 @@ export default function HomePage() {
                 <span className="font-mono text-xs text-telemetry-dim mr-1">
                   {t.customDestinationHeading}:
                 </span>
-                {GLOBAL_COORDINATE_SAMPLES.map((place) => (
+                {SUPPORTED_COUNTRY_SAMPLES.map((place) => (
                   <button
                     key={place}
                     type="button"

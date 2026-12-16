@@ -159,6 +159,66 @@ class TestStage7LocalizationAndInvariance(unittest.TestCase):
             self.assertGreater(size, 45_000, f"Asset {rel} suspiciously small ({size} bytes)")
             self.assertLess(size, 300_000, f"Asset {rel} unexpectedly heavy ({size} bytes)")
 
+    def test_quiet_months_capped_at_max_two_and_unique_country_scenarios(self) -> None:
+        from data.scenarios import SCENARIOS_BY_DESTINATION
+
+        seen_by_country: dict[str, set[str]] = {}
+        with patch.object(engine, "_get_genai_client", return_value=None):
+            for dest in SCENARIOS_BY_DESTINATION:
+                seen_by_country[dest] = set()
+                for pathway in ("student", "job_hunter", "relocating_with_job"):
+                    st = engine.start_simulation(
+                        StartSimulationRequest(
+                            destination=dest,
+                            starting_naira=80_000_000.0,
+                            pathway=pathway,  # type: ignore[arg-type]
+                            language="english",
+                            simulation_seed=42,
+                        ),
+                        strict_db=True,
+                    ).state
+                    quiet_months = 0
+                    for _ in range(40):
+                        if st.status != "active":
+                            break
+                        if st.current_event is None:
+                            quiet_months += 1
+                        elif st.current_event.event_id:
+                            seen_by_country[dest].add(st.current_event.event_id)
+                        st = engine.step_simulation(
+                            StepSimulationRequest(state=st, choice_id="A")
+                        ).state
+                    self.assertLessEqual(
+                        quiet_months,
+                        2,
+                        f"{dest}/{pathway} had {quiet_months} quiet months (expected <= 2)",
+                    )
+
+        # Ensure zero scenario IDs are shared between any two countries
+        dest_list = list(seen_by_country.keys())
+        for i in range(len(dest_list)):
+            for j in range(i + 1, len(dest_list)):
+                d1, d2 = dest_list[i], dest_list[j]
+                overlap = seen_by_country[d1] & seen_by_country[d2]
+                self.assertEqual(overlap, set(), f"Unexpected shared scenarios between {d1} and {d2}: {overlap}")
+
+    def test_unsupported_country_rejected_in_strict_db_mode(self) -> None:
+        for bad_dest in ("Wakanda", "Lisbon, Portugal", "Tokyo, Japan", "France"):
+            with self.assertRaises(engine.UnsupportedDestinationError) as ctx:
+                engine.resolve_destination(bad_dest, strict_db=True)
+            self.assertIn("not yet in our verified country database", str(ctx.exception))
+
+            with self.assertRaises(engine.UnsupportedDestinationError):
+                engine.start_simulation(
+                    StartSimulationRequest(
+                        destination=bad_dest,
+                        starting_naira=20_000_000.0,
+                        pathway="student",
+                        language="english",
+                    ),
+                    strict_db=True,
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -13,6 +13,7 @@ from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from agent.engine import (
+    UnsupportedDestinationError,
     _get_env_value,
     _sanitize_error_message,
     generate_verdict,
@@ -295,18 +296,23 @@ def create_app() -> FastAPI:
 
     @application.get("/api/cities", response_model=CitiesCatalogResponse)
     def get_cities_catalog() -> CitiesCatalogResponse:
-        """Returns featured global Japa hubs, baseline FX rates, and 1-click judge demo presets."""
+        """Returns featured global Japa hubs with real country data, baseline FX rates, and 1-click presets."""
         return CitiesCatalogResponse(
             featured_cities=FEATURED_CITIES,
             presets=DEMO_PRESETS,
-            supports_custom_destination=True,
+            supports_custom_destination=False,
         )
 
     @application.post("/api/cities/resolve", response_model=DestinationProfile)
     def api_resolve_destination(req: ResolveDestinationRequest) -> DestinationProfile:
-        """Dynamically profiles ANY city or country worldwide via Gemini + multi-currency fallback."""
+        """Resolves a city or country against JapaSim's verified real-country database."""
         try:
-            return resolve_destination(req.destination)
+            return resolve_destination(req.destination, strict_db=True)
+        except UnsupportedDestinationError as exc:
+            raise HTTPException(
+                status_code=404,
+                detail=str(exc),
+            ) from None
         except Exception as exc:
             logger.error("Destination resolution failed: %s", _sanitize_error_message(exc))
             raise HTTPException(
@@ -316,9 +322,14 @@ def create_app() -> FastAPI:
 
     @application.post("/api/simulate/start", response_model=TurnResponse)
     def api_start_simulation(req: StartSimulationRequest) -> TurnResponse:
-        """Converts Naira savings, deducts Day-1 landing costs, and generates Month 1 Shock Event."""
+        """Converts Naira savings, deducts Day-1 landing costs, and generates Month 1 country-specific events."""
         try:
-            return start_simulation(req)
+            return start_simulation(req, strict_db=True)
+        except UnsupportedDestinationError as exc:
+            raise HTTPException(
+                status_code=404,
+                detail=str(exc),
+            ) from None
         except Exception as exc:
             logger.error("Simulation start failed: %s", _sanitize_error_message(exc))
             raise HTTPException(

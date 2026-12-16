@@ -231,6 +231,8 @@ def build_initial_state_flags(pathway: PathwayType, destination_id: str) -> List
         flags.extend(["enrolled_student", "student_employed_term_time"])
         if destination_id == "berlin":
             flags.append("has_blocked_account")
+        if destination_id == "sydney":
+            flags.append("casual_employment")
     elif pathway == "job_hunter":
         flags.extend(["active_job_search", "unemployed_job_hunter", "casual_employment"])
         if destination_id == "berlin":
@@ -266,15 +268,28 @@ def get_effective_flags(state: SimulationState) -> set[str]:
             flags.add("has_ejari")
         if state.city_id == "kigali":
             flags.add("residence_permit_approved")
+        if state.monthly_income_local > 0:
+            flags.add("first_local_payslip")
+            flags.add("pending_tax_registration")
+            flags.add("has_work_authorization")
+
+    resolved_set = set(state.resolved_event_ids)
+    if resolved_set & {
+        "uk_man_03_hmrc_emergency_tax",
+        "de_ber_02_steuerklasse_vi_payroll",
+        "ie_dub_02_revenue_emergency_tax",
+        "au_syd_01_tfn_top_rate_withholding",
+    }:
+        flags.add("prior_emergency_tax")
 
     if state.month >= 3 and state.monthly_income_local > 0:
-        if state.pathway in ("relocating_with_job", "student"):
-            flags.add("paye_tax_paid")
-            flags.add("active_payroll")
+        flags.add("paye_tax_paid")
+        flags.add("active_payroll")
 
-    if state.month >= 4 and state.pathway in ("job_hunter", "relocating_with_job"):
+    if state.month >= 4:
         flags.add("active_job_search")
-        flags.add("consulting_eligible")
+        if state.pathway in ("job_hunter", "relocating_with_job"):
+            flags.add("consulting_eligible")
 
     if state.month >= 6 and state.pathway == "relocating_with_job":
         flags.add("merit_or_pr_milestone")
@@ -360,25 +375,37 @@ def _compute_paced_month_target(
     limit: int,
     remaining_eligible_count: int,
     has_pending_follow_ups: bool,
+    total_unresolved_pathway_count: Optional[int] = None,
 ) -> int:
     """
-    Pace monthly event counts across the 12-month lifecycle so an ~8–12 scenario
-    pathway pool is distributed across the year instead of exhausted by Month 4.
+    Pace monthly event counts across the 12-month lifecycle so each country's
+    10–14 pathway-eligible scenarios cover nearly every month (leaving at most
+    1–2 quiet months depending on the country, rather than exhausting the pool early).
     - Respects `limit` (max_events_per_month) strictly.
     - Never manufactures events when remaining_eligible_count == 0.
-    - Month 1 retains full arrival-month multi-event capacity (up to `limit`).
-    - Months 2–12 schedule 2 events when pool supply exceeds remaining months
-      (or when a follow-up is ready), otherwise pace at 1 event/month.
+    - Schedules 2 events in Month 1 (or later months) only when total unresolved
+      pathway supply comfortably exceeds remaining months.
     """
     if limit <= 0 or remaining_eligible_count <= 0:
         return 0
     if limit == 1:
         return 1
-    if state.month == 1:
-        return min(limit, remaining_eligible_count)
 
     remaining_months = max(1, 13 - state.month)
-    if has_pending_follow_ups or remaining_eligible_count >= remaining_months + 2:
+    pool_supply = (
+        total_unresolved_pathway_count
+        if total_unresolved_pathway_count is not None
+        else remaining_eligible_count
+    )
+
+    if state.month == 1:
+        if pool_supply >= 13:
+            return min(limit, remaining_eligible_count)
+        return 1
+
+    if pool_supply >= remaining_months + 2 and (
+        has_pending_follow_ups or remaining_eligible_count >= remaining_months + 2
+    ):
         return min(limit, remaining_eligible_count)
     return 1
 
@@ -472,11 +499,25 @@ def select_scenarios_for_month(
     if custom_pool_supplied:
         target_count = min(limit, len(initial_eligible))
     else:
+        total_unresolved_pw = sum(
+            1
+            for c in pool
+            if c.destination_id == state.city_id
+            and state.pathway in c.affected_pathways
+            and (
+                not c.trigger_conditions.pathway_overrides
+                or state.pathway in c.trigger_conditions.pathway_overrides
+            )
+            and c.trigger_conditions.max_month >= state.month
+            and state.event_occurrences.get(c.id, 0) < c.max_occurrences
+            and not (c.max_occurrences == 1 and c.id in resolved_set)
+        )
         target_count = _compute_paced_month_target(
             state,
             limit=limit,
             remaining_eligible_count=len(initial_eligible),
             has_pending_follow_ups=bool(eligible_follow_ups),
+            total_unresolved_pathway_count=total_unresolved_pw,
         )
 
     # 1. Prioritize eligible queued follow-ups first
@@ -486,7 +527,7 @@ def select_scenarios_for_month(
         if _can_add(cand):
             _commit(cand)
 
-    # 2. Deterministically fill remaining slots using pacing weights + category diversity
+    # 2. Deterministically fill remaining slots using urgency + pacing weights + category diversity
     while len(selected) < target_count:
         eligible = [c for c in pool if _can_add(c)]
         if not eligible:
@@ -494,6 +535,20 @@ def select_scenarios_for_month(
 
         diverse = [c for c in eligible if c.category not in used_categories]
         pick_pool = diverse if diverse else eligible
+
+        # Prefer expiring / narrow-window / seasonal scenarios before evergreen (max_month=12) ones
+        expiring_now = [c for c in pick_pool if c.trigger_conditions.max_month <= state.month]
+        if expiring_now:
+            pick_pool = expiring_now
+        else:
+            narrow_or_seasonal = [
+                c
+                for c in pick_pool
+                if c.trigger_conditions.max_month <= state.month + 2
+                or bool(c.trigger_conditions.calendar_months)
+            ]
+            if narrow_or_seasonal:
+                pick_pool = narrow_or_seasonal
 
         weights: List[float] = []
         for c in pick_pool:
