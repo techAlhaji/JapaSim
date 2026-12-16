@@ -242,9 +242,9 @@ export default function FlightTakeoffOverlay({
       : "Relocating with Job";
 
   // Rotating in-flight briefing dispatches tailored to pathway & language
-  const briefingCards = useMemo(() => {
-    if (flight.pathway === "student") {
-      return isPidgin
+  const briefingCards =
+    flight.pathway === "student"
+      ? isPidgin
         ? [
             `Student Intel: Your visa get strict term-time work hour cap for ${flight.country}—guard your tuition instalment & rent first.`,
             `FX Reality: Every Naira wey you change enter ${flight.currencyCode} matter—watch upfront deposits and monthly bills closely.`,
@@ -254,10 +254,9 @@ export default function FlightTakeoffOverlay({
             `Student Briefing: Term-time work-hour caps in ${flight.country} are strictly enforced—prioritize tuition deadlines and core rent.`,
             `FX Telemetry: Your Naira capital converts into ${flight.currencyCode} upfront—protect your runway from early settlement shocks.`,
             `Wellbeing Watch: Reaching 100% stress ends the flight just like ₦0 balance. Pace academics, shifts, and recovery.`,
-          ];
-    }
-    if (flight.pathway === "job_hunter") {
-      return isPidgin
+          ]
+      : flight.pathway === "job_hunter"
+      ? isPidgin
         ? [
             `Job Hunter Intel: First local role for ${flight.cityName} fit take time—protect your ${flight.currencyCode} buffer from Day 1.`,
             `Local Reality: Many employers go check local references, tax ID, and work permit status before permanent offer land.`,
@@ -267,9 +266,8 @@ export default function FlightTakeoffOverlay({
             `Job Hunter Briefing: Landing your first full role in ${flight.cityName} takes runway—guard your ${flight.currencyCode} reserve from Day 1.`,
             `Market Reality: Expect credential checks, local reference hurdles, and tax onboarding before steady income stabilizes.`,
             `Wellbeing Watch: Every decision trades cash against stress. Keep both your bank balance and mental energy above redline.`,
-          ];
-    }
-    return isPidgin
+          ]
+      : isPidgin
       ? [
           `Sponsored Worker Intel: First salary fit delay or enter emergency tax band—keep Day-1 ${flight.currencyCode} buffer intact.`,
           `Probation Focus: Your first 3–6 months for ${flight.cityName} na probation window—protect work permit standing and deliverables.`,
@@ -280,7 +278,6 @@ export default function FlightTakeoffOverlay({
           `Probation Focus: Months 1–6 in ${flight.cityName} set your long-term visa security—balance high performance with sustainable rest.`,
           `Cashflow Watch: High salaries still face steep rent deposits, statutory deductions, and Naira remittance pressure.`,
         ];
-  }, [flight.pathway, flight.cityName, flight.country, flight.currencyCode, isPidgin]);
 
   const dispatchIdx = Math.min(
     briefingCards.length - 1,
