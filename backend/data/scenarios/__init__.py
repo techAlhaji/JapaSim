@@ -14,6 +14,7 @@ from data.scenarios.manchester_uk import MANCHESTER_UK_SCENARIOS
 from data.scenarios.pathway_exclusives import PATHWAY_EXCLUSIVE_SCENARIOS
 from data.scenarios.sydney_au import SYDNEY_AU_SCENARIOS
 from data.scenarios.toronto_ca import TORONTO_CA_SCENARIOS
+from data.scenarios.world_expansion import WORLD_EXPANSION_SCENARIOS
 
 SCENARIOS_BY_DESTINATION: Dict[str, List[ScenarioCandidate]] = {
     "manchester": MANCHESTER_UK_SCENARIOS + PATHWAY_EXCLUSIVE_SCENARIOS["manchester"],
@@ -32,6 +33,7 @@ SCENARIOS_BY_DESTINATION: Dict[str, List[ScenarioCandidate]] = {
     "nairobi": GLOBAL_AFRICA_APAC_SCENARIOS["nairobi"],
     "singapore": GLOBAL_AFRICA_APAC_SCENARIOS["singapore"],
     "auckland": GLOBAL_AFRICA_APAC_SCENARIOS["auckland"],
+    **WORLD_EXPANSION_SCENARIOS,
 }
 
 ALL_SCENARIOS: List[ScenarioCandidate] = [

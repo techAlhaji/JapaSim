@@ -73,10 +73,21 @@ class DemoPreset(BaseModel):
     language: LanguageType = "english"
 
 
+class SearchableCitySummary(BaseModel):
+    id: str
+    city_name: str
+    country: str
+    airport_code: str
+    flag_emoji: str
+    currency_code: str
+
+
 class CitiesCatalogResponse(BaseModel):
     featured_cities: List[DestinationProfile]
     presets: List[DemoPreset]
     supports_custom_destination: bool = True
+    searchable_cities: List[SearchableCitySummary] = Field(default_factory=list)
+    total_verified_countries: int = 0
 
 
 class ResolveDestinationRequest(BaseModel):

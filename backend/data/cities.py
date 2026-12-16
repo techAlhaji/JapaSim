@@ -11,6 +11,7 @@ from agent.schemas import (
     PathwayType,
     ShockEvent,
 )
+from data.world_countries import WORLD_COUNTRIES
 
 
 def _make_profile(
@@ -489,7 +490,55 @@ FEATURED_CITIES: List[DestinationProfile] = [
     ),
 ]
 
+FEATURED_CITIES.extend(
+    _make_profile(
+        id=wc.id,
+        city_name=wc.city_name,
+        country=wc.country,
+        airport_code=wc.airport_code,
+        flag_emoji=wc.flag_emoji,
+        currency_code=wc.currency_code,
+        currency_symbol=wc.currency_symbol,
+        fx_rate=wc.fx_rate,
+        upfront_breakdown={
+            f"Lagos → {wc.city_name} ({wc.airport_code}) Flight": wc.flight_from_lagos,
+            "Refundable Tenancy Security Deposit": wc.deposit_amount,
+            f"{wc.admin_agency} Permit & Initial Setup": wc.setup_amount,
+        },
+        monthly_breakdown={
+            f"Modest Flat ({wc.housing_districts})": wc.monthly_rent,
+            f"Local Groceries & Essentials ({wc.city_name})": wc.monthly_groceries,
+            f"Transit ({wc.transit_system.split('(')[0].strip()})": wc.monthly_transit,
+            f"Utilities, Mobile & Healthcare": wc.monthly_utilities,
+        },
+        pathway_income={
+            "student": wc.student_income,
+            "job_hunter": wc.job_hunter_income,
+            "relocating_with_job": wc.worker_income,
+        },
+        visa_notes=wc.visa_notes,
+    )
+    for wc in WORLD_COUNTRIES
+)
+
 FEATURED_CITY_MAP: Dict[str, DestinationProfile] = {c.id: c for c in FEATURED_CITIES}
+
+# Top 10 flagship hubs previewed as cards on the home page; all 60 verified countries remain searchable.
+HOME_FEATURED_IDS: Tuple[str, ...] = (
+    "manchester",
+    "toronto",
+    "berlin",
+    "houston",
+    "dubai",
+    "dublin",
+    "sydney",
+    "kigali",
+    "amsterdam",
+    "paris",
+)
+HOME_FEATURED_CITIES: List[DestinationProfile] = [
+    FEATURED_CITY_MAP[cid] for cid in HOME_FEATURED_IDS if cid in FEATURED_CITY_MAP
+]
 
 DEMO_PRESETS: List[DemoPreset] = [
     DemoPreset(
@@ -595,6 +644,10 @@ CITY_ALIASES: Dict[str, str] = {
     "new zealand": "auckland",
     "nz": "auckland",
 }
+
+for _wc in WORLD_COUNTRIES:
+    for _alias in _wc.aliases:
+        CITY_ALIASES.setdefault(_alias.lower(), _wc.id)
 
 
 # 50+ Country Multi-Currency Offline Estimator Index:

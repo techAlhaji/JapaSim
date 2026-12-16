@@ -25,13 +25,14 @@ from agent.schemas import (
     CitiesCatalogResponse,
     DestinationProfile,
     ResolveDestinationRequest,
+    SearchableCitySummary,
     StartSimulationRequest,
     StepSimulationRequest,
     TurnResponse,
     VerdictRequest,
     VerdictResponse,
 )
-from data.cities import DEMO_PRESETS, FEATURED_CITIES
+from data.cities import DEMO_PRESETS, FEATURED_CITIES, HOME_FEATURED_CITIES
 
 logger = logging.getLogger("japasim.api")
 
@@ -296,11 +297,23 @@ def create_app() -> FastAPI:
 
     @application.get("/api/cities", response_model=CitiesCatalogResponse)
     def get_cities_catalog() -> CitiesCatalogResponse:
-        """Returns featured global Japa hubs with real country data, baseline FX rates, and 1-click presets."""
+        """Returns 10 featured home-page hubs plus the full 60-country searchable verified directory."""
         return CitiesCatalogResponse(
-            featured_cities=FEATURED_CITIES,
+            featured_cities=HOME_FEATURED_CITIES,
             presets=DEMO_PRESETS,
             supports_custom_destination=False,
+            searchable_cities=[
+                SearchableCitySummary(
+                    id=c.id,
+                    city_name=c.city_name,
+                    country=c.country,
+                    airport_code=c.airport_code,
+                    flag_emoji=c.flag_emoji,
+                    currency_code=c.currency_code,
+                )
+                for c in FEATURED_CITIES
+            ],
+            total_verified_countries=len(FEATURED_CITIES),
         )
 
     @application.post("/api/cities/resolve", response_model=DestinationProfile)

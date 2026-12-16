@@ -131,12 +131,12 @@ class TestAIReliability(unittest.TestCase):
             return_value=SimpleNamespace(parsed=_valid_dest_payload(), text=None)
         )
         with patch.object(engine, "_get_genai_client", return_value=dest_client):
-            profile = engine.resolve_destination("Oslo, Norway")
+            profile = engine.resolve_destination("Reykjavik, Iceland")
         self.assertEqual(profile.city_name, "Oslo")
         self.assertEqual(profile.currency_code, "NOK")
         self.assertEqual(profile.upfront_cost_local, 39000.0)
         self.assertEqual(profile.monthly_burn_local, 15800.0)
-        self.assertIn("oslo, norway", engine._RESOLVED_CACHE)
+        self.assertIn("reykjavik, iceland", engine._RESOLVED_CACHE)
 
         state = _make_active_state()
         shock_client = _make_mock_client(
@@ -347,7 +347,7 @@ class TestAIReliability(unittest.TestCase):
 
         client = _make_mock_client(side_effect=fake_generate)
         with patch.object(engine, "_get_genai_client", return_value=client):
-            profile = engine.resolve_destination("Oslo, Norway")
+            profile = engine.resolve_destination("Reykjavik, Iceland")
         self.assertEqual(profile.city_name, "Oslo")
         self.assertEqual(len(call_models), 2)
         self.assertEqual(engine._WORKING_MODEL_CACHE, call_models[1])

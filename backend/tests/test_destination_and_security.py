@@ -427,7 +427,9 @@ class TestApiSecurityAndSmoke(unittest.TestCase):
             status, _, raw = _asgi_request(app, "GET", "/api/cities")
             self.assertEqual(status, 200)
             catalog = json.loads(raw)
-            self.assertEqual(len(catalog["featured_cities"]), 16)
+            self.assertEqual(len(catalog["featured_cities"]), 10)
+            self.assertEqual(catalog["total_verified_countries"], 60)
+            self.assertEqual(len(catalog["searchable_cities"]), 60)
             self.assertFalse(catalog["supports_custom_destination"])
 
             # 3a. Unsupported destination returns clear 404 error

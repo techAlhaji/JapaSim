@@ -36,10 +36,21 @@ export interface DemoPreset {
   language: LanguageType;
 }
 
+export interface SearchableCitySummary {
+  id: string;
+  city_name: string;
+  country: string;
+  airport_code: string;
+  flag_emoji: string;
+  currency_code: string;
+}
+
 export interface CitiesCatalogResponse {
   featured_cities: DestinationProfile[];
   presets: DemoPreset[];
   supports_custom_destination: boolean;
+  searchable_cities?: SearchableCitySummary[];
+  total_verified_countries?: number;
 }
 
 export interface ActiveRecurringEffect {

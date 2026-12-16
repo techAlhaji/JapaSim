@@ -34,6 +34,7 @@ import {
   DestinationProfile,
   LanguageType,
   PathwayType,
+  SearchableCitySummary,
   SimulationState,
   VerdictResponse,
 } from "@/lib/types";
@@ -91,14 +92,14 @@ const NAIRA_STACKS = [
 ];
 
 const SUPPORTED_COUNTRY_SAMPLES = [
-  "United Kingdom",
-  "Canada",
-  "Germany",
-  "United States",
-  "UAE",
-  "Ireland",
-  "Australia",
-  "Rwanda",
+  "Tokyo, Japan",
+  "Lisbon, Portugal",
+  "Doha, Qatar",
+  "Accra, Ghana",
+  "Singapore",
+  "Johannesburg, South Africa",
+  "Stockholm, Sweden",
+  "São Paulo, Brazil",
 ];
 
 const SESSION_STORAGE_KEY = "japasim_active_session_v1";
@@ -133,6 +134,11 @@ export default function HomePage() {
   >("setup");
 
   const [featuredCities, setFeaturedCities] = useState<DestinationProfile[]>([]);
+  const [searchableCities, setSearchableCities] = useState<
+    SearchableCitySummary[]
+  >([]);
+  const [totalVerifiedCountries, setTotalVerifiedCountries] =
+    useState<number>(60);
   const [presets, setPresets] = useState<DemoPreset[]>(FALLBACK_PRESETS);
 
   const [selectedCityId, setSelectedCityId] = useState<string>("manchester");
@@ -257,6 +263,12 @@ export default function HomePage() {
         if (data.featured_cities?.length) {
           setFeaturedCities(data.featured_cities);
         }
+        if (data.searchable_cities?.length) {
+          setSearchableCities(data.searchable_cities);
+        }
+        if (typeof data.total_verified_countries === "number" && data.total_verified_countries > 0) {
+          setTotalVerifiedCountries(data.total_verified_countries);
+        }
         if (data.presets?.length) {
           setPresets(data.presets);
         }
@@ -271,6 +283,29 @@ export default function HomePage() {
 
   // Determine whether user typed a custom destination that hasn't been resolved yet
   const typedCustom = customQuery.trim();
+
+  // Instant autocomplete matches across all 60 verified countries
+  const searchSuggestions = useMemo(() => {
+    const q = typedCustom.toLowerCase();
+    if (!q || !searchableCities.length) return [];
+    const exactMatch = searchableCities.some(
+      (c) =>
+        `${c.city_name}, ${c.country}`.toLowerCase() === q ||
+        c.city_name.toLowerCase() === q
+    );
+    if (exactMatch && customProfile && selectedCityId === customProfile.id) {
+      return [];
+    }
+    return searchableCities
+      .filter(
+        (c) =>
+          c.city_name.toLowerCase().includes(q) ||
+          c.country.toLowerCase().includes(q) ||
+          c.airport_code.toLowerCase().includes(q) ||
+          c.currency_code.toLowerCase().includes(q)
+      )
+      .slice(0, 8);
+  }, [typedCustom, searchableCities, customProfile, selectedCityId]);
 
   const directMatchedFeatured = useMemo(() => {
     if (!typedCustom) return null;
@@ -1048,7 +1083,9 @@ export default function HomePage() {
                   {t.featuredCorridorsTitle}
                 </label>
                 <span className="font-mono text-xs text-telemetry-muted">
-                  {t.featuredCorridorsHint}
+                  {language === "pidgin"
+                    ? `${featuredCities.length || 10} top hubs • Search ${totalVerifiedCountries} verified countries`
+                    : `${featuredCities.length || 10} featured hubs • Search ${totalVerifiedCountries} verified countries`}
                 </span>
               </div>
 
@@ -1067,9 +1104,43 @@ export default function HomePage() {
                         handleResolveCustom();
                       }
                     }}
-                    placeholder={t.customDestinationPlaceholder}
+                    placeholder={
+                      language === "pidgin"
+                        ? `Search any of ${totalVerifiedCountries} countries (e.g. Japan, Portugal, Ghana, Qatar, Sweden...)`
+                        : `Search ${totalVerifiedCountries} verified countries (e.g. Japan, Portugal, Ghana, Qatar, Sweden...)`
+                    }
                     className="w-full bg-cockpit border border-cockpit-bezel focus:border-signal-green rounded-xl pl-10 pr-4 py-3 text-sm sm:text-base text-telemetry-bright placeholder:text-telemetry-dim outline-none transition"
                   />
+                  {searchSuggestions.length > 0 && (
+                    <div className="absolute left-0 right-0 top-full mt-1.5 z-30 rounded-xl bg-cockpit-bay border border-cockpit-bezel shadow-2xl overflow-hidden max-h-72 overflow-y-auto">
+                      {searchSuggestions.map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => {
+                            playSound("click", soundEnabled);
+                            const label = `${item.city_name}, ${item.country}`;
+                            setCustomQuery(label);
+                            void handleResolveCustom(label);
+                          }}
+                          className="w-full px-3.5 py-2.5 text-left hover:bg-cockpit-elevated flex items-center justify-between gap-3 border-b border-cockpit-bezel/50 last:border-b-0 transition-colors"
+                        >
+                          <span className="flex items-center gap-2.5 min-w-0">
+                            <span className="text-lg leading-none">{item.flag_emoji}</span>
+                            <span className="font-display font-semibold text-sm text-telemetry-bright truncate">
+                              {item.city_name}
+                            </span>
+                            <span className="text-xs text-telemetry-muted truncate">
+                              {item.country}
+                            </span>
+                          </span>
+                          <span className="font-mono text-[11px] text-signal-green-bright shrink-0">
+                            {item.airport_code} · {item.currency_code}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
                 <button
                   type="button"
