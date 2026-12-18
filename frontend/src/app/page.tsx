@@ -53,7 +53,7 @@ const FALLBACK_PRESETS: DemoPreset[] = [
   {
     id: "preset_manchester_student",
     badge: "🇬🇧 UK Study Visa",
-    title: "Student in Manchester — ₦18M",
+    title: "Student in Manchester - ₦18M",
     subtitle: "20-hr work cap vs. winter heating & rent burn",
     destination: "manchester",
     starting_naira: 18_000_000,
@@ -63,7 +63,7 @@ const FALLBACK_PRESETS: DemoPreset[] = [
   {
     id: "preset_toronto_hunter",
     badge: "🇨🇦 Express Entry / OWP",
-    title: "Job Hunter in Toronto — ₦25M",
+    title: "Job Hunter in Toronto - ₦25M",
     subtitle: "Racing C$2,040/mo burn vs. 'Canadian Experience'",
     destination: "toronto",
     starting_naira: 25_000_000,
@@ -73,7 +73,7 @@ const FALLBACK_PRESETS: DemoPreset[] = [
   {
     id: "preset_berlin_worker",
     badge: "🇩🇪 EU Blue Card",
-    title: "Skilled Worker in Berlin — ₦14M",
+    title: "Skilled Worker in Berlin - ₦14M",
     subtitle: "3-month Kaution crunch + Tax Class VI + Pidgin mode",
     destination: "berlin",
     starting_naira: 14_000_000,

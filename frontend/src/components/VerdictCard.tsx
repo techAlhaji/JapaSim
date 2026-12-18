@@ -90,8 +90,8 @@ export default function VerdictCard({
 
     const text =
       language === "pidgin"
-        ? `${emoji} ${verdict.headline} — ${state.city_name}, ${state.country} ${state.flag_emoji}\n\nRoute: LOS ✈ ${state.airport_code} (${pathwayLabel})\nNaira Start: ${formatNaira(state.starting_naira)}\nClosing Balance: ${fmtLocal(verdict.final_balance_local)} (${formatNaira(verdict.final_balance_naira)})\n${t.topDrainLabelUpper}: ${localizedDrainLabel}\n${bufferLine}\n\nI test my 12-month japa survival runway for JapaSim!`
-        : `${emoji} ${verdict.headline} — ${state.city_name}, ${state.country} ${state.flag_emoji}\n\nRoute: LOS ✈ ${state.airport_code} (${pathwayLabel})\nDeparture Naira: ${formatNaira(state.starting_naira)}\nClosing Balance: ${fmtLocal(verdict.final_balance_local)} (${formatNaira(verdict.final_balance_naira)})\n${t.topDrainLabelUpper}: ${localizedDrainLabel}\n${bufferLine}\n\nTested my 12-month relocation runway on JapaSim!`;
+        ? `${emoji} ${verdict.headline} - ${state.city_name}, ${state.country} ${state.flag_emoji}\n\nRoute: LOS ✈ ${state.airport_code} (${pathwayLabel})\nNaira Start: ${formatNaira(state.starting_naira)}\nClosing Balance: ${fmtLocal(verdict.final_balance_local)} (${formatNaira(verdict.final_balance_naira)})\n${t.topDrainLabelUpper}: ${localizedDrainLabel}\n${bufferLine}\n\nI test my 12-month japa survival runway for JapaSim!`
+        : `${emoji} ${verdict.headline} - ${state.city_name}, ${state.country} ${state.flag_emoji}\n\nRoute: LOS ✈ ${state.airport_code} (${pathwayLabel})\nDeparture Naira: ${formatNaira(state.starting_naira)}\nClosing Balance: ${fmtLocal(verdict.final_balance_local)} (${formatNaira(verdict.final_balance_naira)})\n${t.topDrainLabelUpper}: ${localizedDrainLabel}\n${bufferLine}\n\nTested my 12-month relocation runway on JapaSim!`;
 
     try {
       await navigator.clipboard.writeText(text);
@@ -136,7 +136,7 @@ export default function VerdictCard({
       </header>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 space-y-5">
-        {/* Exportable Dark-Framed Ivory Die-Cut Boarding Pass — True 16:9 X-Ready Landscape Aspect */}
+        {/* Exportable Dark-Framed Ivory Die-Cut Boarding Pass - True 16:9 X-Ready Landscape Aspect */}
         <div
           ref={exportFrameRef}
           style={{ backgroundColor: "#0B0F17", borderColor: "#253147" }}

@@ -256,7 +256,7 @@ export const TRANSLATIONS: Record<LanguageType, TranslationBundle> = {
     localMonthLabel: "Est. monthly burn",
     day1FlightDeposit: "Day-1 arrival costs",
     visaFallbackNote:
-      "Estimated corridor assumptions active — verify official immigration fees before applying.",
+      "Estimated corridor assumptions active - verify official immigration fees before applying.",
 
     unresolvedWarning: (query) =>
       `Unable to resolve "${query}". Check spelling or pick one of our 8 featured cities.`,
@@ -316,13 +316,13 @@ export const TRANSLATIONS: Record<LanguageType, TranslationBundle> = {
     estPlusSurplus: "Surplus",
     estMinusBurn: "Burn",
     runwayHintSurplus:
-      "Baseline income exceeds fixed living costs—watch for sudden financial shocks & tax holds.",
+      "Baseline income exceeds fixed living costs - watch for sudden financial shocks & tax holds.",
     runwayHintDeficit:
-      "Monthly fixed costs exceed baseline earnings—your landing cushion must bridge the gap.",
+      "Monthly fixed costs exceed baseline earnings - your landing cushion must bridge the gap.",
     launchButton: "Launch 12-Month Simulation",
     launchingButton: (city) => `Departing LOS → ${city}...`,
     footerDisclaimer:
-      "JapaSim models illustrative currency assumptions and country-specific scenarios—always verify live exchange rates, statutory fees, and visa guidance officially.",
+      "JapaSim models illustrative currency assumptions and country-specific scenarios - always verify live exchange rates, statutory fees, and visa guidance officially.",
     loadingPresetsFallbackNote: "Loaded offline corridor profiles cleanly.",
 
     verdictErrorBadge: "Transmission Error",
@@ -478,7 +478,7 @@ export const TRANSLATIONS: Record<LanguageType, TranslationBundle> = {
     localMonthLabel: "Monthly expenses",
     day1FlightDeposit: "Day-1 landing money",
     visaFallbackNote:
-      "Estimated country numbers active — confirm official visa fees before you apply.",
+      "Estimated country numbers active - confirm official visa fees before you apply.",
 
     unresolvedWarning: (query) =>
       `We no fit lock "${query}" cleanly. Check spelling or pick inside our 8 main cities.`,
@@ -530,7 +530,7 @@ export const TRANSLATIONS: Record<LanguageType, TranslationBundle> = {
     monthlySurvivalBurnHeader: (code) => `Monthly Living Expenses (${code})`,
     landingLiquidBalanceLabel: "Cash Remaining When You Land",
     landingShortfallWarning: (shortfall) =>
-      `Danger alert: Your Naira no go reach settle Day-1 ticket and deposit—shortfall na ${shortfall}. Add more money first!`,
+      `Danger alert: Your Naira no go reach settle Day-1 ticket and deposit - shortfall na ${shortfall}. Add more money first!`,
     estMonthlyCashflowTitle: "Expected Monthly Cash Balance",
     estIncomeLabel: "Monthly Net Income",
     estBurnLabel: "Monthly Fixed Expenses",
@@ -538,13 +538,13 @@ export const TRANSLATIONS: Record<LanguageType, TranslationBundle> = {
     estPlusSurplus: "Gain",
     estMinusBurn: "Chop",
     runwayHintSurplus:
-      "Monthly pay pass normal expenses—just watch out for emergency shocks and tax holds.",
+      "Monthly pay pass normal expenses - just watch out for emergency shocks and tax holds.",
     runwayHintDeficit:
-      "Monthly bills pass steady income—cash wey remain after landing go cover the gap.",
+      "Monthly bills pass steady income - cash wey remain after landing go cover the gap.",
     launchButton: "Start 12-Month Survival Run",
     launchingButton: (city) => `Plane dey fly LOS → ${city}...`,
     footerDisclaimer:
-      "JapaSim show realistic estimates and country scenarios — always confirm live FX rates, government fees, and visa rules officially.",
+      "JapaSim show realistic estimates and country scenarios - always confirm live FX rates, government fees, and visa rules officially.",
     loadingPresetsFallbackNote: "Offline city data loaded cleanly.",
 
     verdictErrorBadge: "Network Hiccup",
@@ -670,17 +670,17 @@ export const TRANSLATIONS: Record<LanguageType, TranslationBundle> = {
 const PRESET_PIDGIN: Record<string, { badge: string; title: string; subtitle: string }> = {
   preset_manchester_student: {
     badge: "🇬🇧 UK Study Visa",
-    title: "Student for Manchester — ₦18M",
+    title: "Student for Manchester - ₦18M",
     subtitle: "20-hr weekly cap vs. winter heater & rent bill",
   },
   preset_toronto_hunter: {
     badge: "🇨🇦 Express Entry / OWP",
-    title: "Job Hunter for Toronto — ₦25M",
+    title: "Job Hunter for Toronto - ₦25M",
     subtitle: "C$2,040/mo expenses vs. 'Canadian Experience' wall",
   },
   preset_berlin_worker: {
     badge: "🇩🇪 EU Blue Card",
-    title: "Skilled Worker for Berlin — ₦14M",
+    title: "Skilled Worker for Berlin - ₦14M",
     subtitle: "3-month Kaution crunch + Tax Class VI + Pidgin",
   },
 };
@@ -808,7 +808,7 @@ export function localizeSnapshot(
   if (snap.event_title.startsWith("Quiet Month")) {
     return {
       ...snap,
-      event_title: lang === "pidgin" ? "Quiet Month — Normal Living" : "Quiet Month — Routine Living",
+      event_title: lang === "pidgin" ? "Quiet Month - Normal Living" : "Quiet Month - Routine Living",
       choice_label: lang === "pidgin" ? "Normal Budget" : "Routine Budget",
     };
   }

@@ -593,7 +593,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "uk_man_16_tuition_instalment_fx_squeeze": {
     "en": {
       "title": "UK University Tuition Instalment Meets NGN/GBP FX Spread Jump",
-      "description": "Your Manchester university's second-semester international tuition instalment falls due while Naira-to-Pound transfer spreads widen—missing the deadline risks library and portal access suspension.",
+      "description": "Your Manchester university's second-semester international tuition instalment falls due while Naira-to-Pound transfer spreads widen - missing the deadline risks library and portal access suspension.",
       "choices": {
         "A": {
           "label": "Pay Instalment Early via Licensed Tuition Platform",
@@ -611,7 +611,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "UK School Fees Instalment Jam Naira/Pound FX Spread Jump",
-      "description": "Your Manchester university second-semester tuition instalment don due as Naira-to-Pound rate spread widen—if you miss am, school fit lock library and portal.",
+      "description": "Your Manchester university second-semester tuition instalment don due as Naira-to-Pound rate spread widen - if you miss am, school fit lock library and portal.",
       "choices": {
         "A": {
           "label": "Pay Tuition Sharp-Sharp via Approved Portal",
@@ -783,7 +783,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "uk_man_21_skilled_worker_probation_lockin": {
     "en": {
       "title": "6-Month Sponsored Probation & 60-Day Visa Curtailment Pressure",
-      "description": "Your Manchester team enters a demanding delivery sprint right before your 6-month probation review—knowing a Skilled Worker termination triggers a 60-day UKVI curtailment window.",
+      "description": "Your Manchester team enters a demanding delivery sprint right before your 6-month probation review - knowing a Skilled Worker termination triggers a 60-day UKVI curtailment window.",
       "choices": {
         "A": {
           "label": "Schedule Clear Probation Check-Ins & Document Deliverables",
@@ -801,7 +801,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "6-Month UK Sponsored Probation & 60-Day Curtailment Pressure",
-      "description": "Your Manchester team enter tight sprint just before 6-month probation review—and you know Skilled Worker job loss trigger 60-day UKVI clock.",
+      "description": "Your Manchester team enter tight sprint just before 6-month probation review - and you know Skilled Worker job loss trigger 60-day UKVI clock.",
       "choices": {
         "A": {
           "label": "Lock Clear Check-Ins With Manager & Document Work",
@@ -897,7 +897,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ca_tor_03_illegal_damage_deposit_demand": {
     "en": {
       "title": "Toronto Landlord Requests Extra Damage Deposit Beyond LMR",
-      "description": "While house-hunting in North York or Scarborough, a landlord asks for a separate damage deposit on top of First and Last Month's Rent—which is prohibited under Ontario's Residential Tenancies Act.",
+      "description": "While house-hunting in North York or Scarborough, a landlord asks for a separate damage deposit on top of First and Last Month's Rent - which is prohibited under Ontario's Residential Tenancies Act.",
       "choices": {
         "A": {
           "label": "Cite Ontario Standard Lease & Decline Extra Fee",
@@ -915,7 +915,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Toronto Landlord Ask Extra Damage Deposit On Top LMR",
-      "description": "During house hunting for North York or Scarborough, landlord ask separate damage deposit plus First & Last Month Rent—wey Ontario Residential Tenancies Act no allow.",
+      "description": "During house hunting for North York or Scarborough, landlord ask separate damage deposit plus First & Last Month Rent - wey Ontario Residential Tenancies Act no allow.",
       "choices": {
         "A": {
           "label": "Stand on Ontario Standard Lease & Refuse Extra Fee",
@@ -935,7 +935,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ca_tor_04_ontario_hst_checkout_shock": {
     "en": {
       "title": "13% Ontario HST & Customary Tipping Inflate Monthly Budget",
-      "description": "Everyday Toronto purchases—household setup, telecom, dining, and winter gear—consistently ring up 13% higher than shelf tags due to Ontario's Harmonized Sales Tax plus service tipping.",
+      "description": "Everyday Toronto purchases - household setup, telecom, dining, and winter gear - consistently ring up 13% higher than shelf tags due to Ontario's Harmonized Sales Tax plus service tipping.",
       "choices": {
         "A": {
           "label": "Prioritize Zero-Rated Basic Groceries & Home Cooking",
@@ -953,7 +953,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "13% Ontario HST Tax & Tipping Culture Scatter Monthly Budget",
-      "description": "Everyday Toronto buying—home setup, phone plan, eating out, winter coat—always add 13% Ontario Harmonized Sales Tax at checkout plus expected service tipping.",
+      "description": "Everyday Toronto buying - home setup, phone plan, eating out, winter coat - always add 13% Ontario Harmonized Sales Tax at checkout plus expected service tipping.",
       "choices": {
         "A": {
           "label": "Buy Tax-Exempt Basic Food & Cook at Home",
@@ -1087,7 +1087,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ca_tor_08_student_off_campus_hours": {
     "en": {
       "title": "IRCC Off-Campus Study Permit Work-Hour Limit",
-      "description": "During regular academic semesters, your study permit restricts off-campus work hours under current IRCC rules—requiring tight budgeting between classes and shifts.",
+      "description": "During regular academic semesters, your study permit restricts off-campus work hours under current IRCC rules - requiring tight budgeting between classes and shifts.",
       "choices": {
         "A": {
           "label": "Stay Strictly Within IRCC Weekly Cap",
@@ -1105,7 +1105,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "IRCC Study Permit Off-Campus Work Hour Limit",
-      "description": "During regular school terms, your Canadian study permit cap off-campus weekly work hours under IRCC rules—so you must balance shift money and class time.",
+      "description": "During regular school terms, your Canadian study permit cap off-campus weekly work hours under IRCC rules - so you must balance shift money and class time.",
       "choices": {
         "A": {
           "label": "Stay Strictly Under IRCC Weekly Hour Cap",
@@ -1429,7 +1429,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ca_tor_17_pgwp_fulltime_status_risk": {
     "en": {
       "title": "Full-Time Study Load Rule Protects Your Future PGWP",
-      "description": "Midway through a tough Toronto winter term, you're tempted to drop a course to pick up extra shifts—but dropping below full-time status outside your final term can disqualify you from a PGWP.",
+      "description": "Midway through a tough Toronto winter term, you're tempted to drop a course to pick up extra shifts - but dropping below full-time status outside your final term can disqualify you from a PGWP.",
       "choices": {
         "A": {
           "label": "Keep Full-Time Enrolment & Use Free Campus Tutoring",
@@ -1447,7 +1447,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Full-Time Study Load Rule Guard Your Future PGWP",
-      "description": "Inside tough Toronto winter term, mind dey tell you drop one course work more shifts—but dropping part-time fit scatter your PGWP eligibility.",
+      "description": "Inside tough Toronto winter term, mind dey tell you drop one course work more shifts - but dropping part-time fit scatter your PGWP eligibility.",
       "choices": {
         "A": {
           "label": "Keep Full-Time Load & Use Free Campus Tutoring",
@@ -1505,7 +1505,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ca_tor_19_express_entry_crs_ielts_retake": {
     "en": {
       "title": "Express Entry CRS Cut-Off Pushes CELPIP/IELTS or French Prep",
-      "description": "Recent IRCC Express Entry draw scores stay high—forcing you to decide whether to spend CAD on a CELPIP/IELTS retake or structured French TEF coaching to stay competitive.",
+      "description": "Recent IRCC Express Entry draw scores stay high - forcing you to decide whether to spend CAD on a CELPIP/IELTS retake or structured French TEF coaching to stay competitive.",
       "choices": {
         "A": {
           "label": "Book CELPIP/IELTS Retake With Structured Self-Prep",
@@ -1523,7 +1523,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "High Express Entry CRS Cut-Off Push CELPIP/IELTS or French Prep",
-      "description": "Recent IRCC Express Entry draws stay high—making you weigh paying CAD for CELPIP/IELTS retake or structured French TEF lessons.",
+      "description": "Recent IRCC Express Entry draws stay high - making you weigh paying CAD for CELPIP/IELTS retake or structured French TEF lessons.",
       "choices": {
         "A": {
           "label": "Pay CELPIP/IELTS Retake After Solid Self-Prep",
@@ -1543,7 +1543,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ca_tor_20_cpp_ei_payroll_deduction_surprise": {
     "en": {
       "title": "CPP & EI Statutory Payroll Deductions Trim Bi-Weekly Toronto Pay",
-      "description": "Your salaried Toronto payslip deducts Canada Pension Plan (CPP), CPP2, and Employment Insurance (EI) alongside federal and Ontario tax—making net pay feel tighter until annual caps clear.",
+      "description": "Your salaried Toronto payslip deducts Canada Pension Plan (CPP), CPP2, and Employment Insurance (EI) alongside federal and Ontario tax - making net pay feel tighter until annual caps clear.",
       "choices": {
         "A": {
           "label": "Align Fixed Bills to True Bi-Weekly Net Paycheck",
@@ -1561,7 +1561,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "CPP & EI Statutory Cuts Shrink Bi-Weekly Toronto Paycheck",
-      "description": "Your salaried Toronto payslip deduct Canada Pension Plan (CPP) and Employment Insurance (EI) plus tax—making net pay feel tighter early in the year.",
+      "description": "Your salaried Toronto payslip deduct Canada Pension Plan (CPP) and Employment Insurance (EI) plus tax - making net pay feel tighter early in the year.",
       "choices": {
         "A": {
           "label": "Budget Strictly on 2 Net Paychecks Per Month",
@@ -1619,7 +1619,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "de_ber_01_anmeldung_appointment_bottleneck": {
     "en": {
       "title": "Bürgeramt Anmeldung Appointment Backlog & Wohnungsgeberbestätigung",
-      "description": "You have 14 days to register your Berlin address, but Bürgeramt slots are booked weeks ahead—or a short-term sublet landlord refuses to sign a Wohnungsgeberbestätigung.",
+      "description": "You have 14 days to register your Berlin address, but Bürgeramt slots are booked weeks ahead - or a short-term sublet landlord refuses to sign a Wohnungsgeberbestätigung.",
       "choices": {
         "A": {
           "label": "Refresh Berlin.de Early-Morning Cancellations",
@@ -1637,7 +1637,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Bürgeramt Anmeldung Slot Queue & Landlord Wohnungsgeberbestätigung",
-      "description": "You get 14 days to register Berlin address, but Bürgeramt appointments choke for weeks—or temporary sublet landlord refuse to sign Wohnungsgeberbestätigung.",
+      "description": "You get 14 days to register Berlin address, but Bürgeramt appointments choke for weeks - or temporary sublet landlord refuse to sign Wohnungsgeberbestätigung.",
       "choices": {
         "A": {
           "label": "Refresh Berlin.de Early Morning for Cancellations",
@@ -1733,7 +1733,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "de_ber_04_mietkaution_three_instalments": {
     "en": {
       "title": "Berlin 3-Month Kaltmiete Deposit (Mietkaution) Crunch",
-      "description": "You land a rare long-term Berlin lease, and the landlord requests 3 months' cold rent as Mietkaution upfront—but German civil law (BGB §551) entitles you to pay in 3 equal monthly instalments.",
+      "description": "You land a rare long-term Berlin lease, and the landlord requests 3 months' cold rent as Mietkaution upfront - but German civil law (BGB §551) entitles you to pay in 3 equal monthly instalments.",
       "choices": {
         "A": {
           "label": "Invoke BGB §551 3-Instalment Payment Right",
@@ -1751,7 +1751,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Berlin 3-Month Kaltmiete Deposit (Mietkaution) Squeeze",
-      "description": "You finally see long-term Berlin flat, and landlord ask 3 months cold rent Mietkaution upfront—even though German law BGB §551 allow you pay am in 3 monthly parts.",
+      "description": "You finally see long-term Berlin flat, and landlord ask 3 months cold rent Mietkaution upfront - even though German law BGB §551 allow you pay am in 3 monthly parts.",
       "choices": {
         "A": {
           "label": "Use BGB §551 Right Pay in 3 Monthly Parts",
@@ -1847,7 +1847,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "de_ber_07_deutschlandticket_subscription": {
     "en": {
       "title": "BVG Deutschlandticket Subscription & Cancellation Deadline",
-      "description": "Subscribing to the nationwide Deutschlandticket covers all Berlin U-Bahn, S-Bahn, trams, and regional trains—but it auto-renews monthly unless cancelled by the 10th of the month.",
+      "description": "Subscribing to the nationwide Deutschlandticket covers all Berlin U-Bahn, S-Bahn, trams, and regional trains - but it auto-renews monthly unless cancelled by the 10th of the month.",
       "choices": {
         "A": {
           "label": "Activate Deutschlandticket / University Semesterticket",
@@ -1865,7 +1865,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "BVG Deutschlandticket Subscription & 10th-of-Month Cancel Rule",
-      "description": "Deutschlandticket cover all Berlin U-Bahn, S-Bahn, trams, and regional German trains—but e dey auto-renew monthly unless you cancel by the 10th.",
+      "description": "Deutschlandticket cover all Berlin U-Bahn, S-Bahn, trams, and regional German trains - but e dey auto-renew monthly unless you cancel by the 10th.",
       "choices": {
         "A": {
           "label": "Activate Deutschlandticket / Student Semesterticket",
@@ -1885,7 +1885,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "de_ber_08_german_language_job_barrier": {
     "en": {
       "title": "B1/B2 German Requirement Limits Non-Tech Job Pool",
-      "description": "While Berlin's tech startups hire in English, many mid-sized employers, healthcare roles, and official offices require B1/B2 German—slowing job conversion without language investment.",
+      "description": "While Berlin's tech startups hire in English, many mid-sized employers, healthcare roles, and official offices require B1/B2 German - slowing job conversion without language investment.",
       "choices": {
         "A": {
           "label": "Enroll in Subsidized VHS Evening German Course",
@@ -1923,7 +1923,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "de_ber_09_student_140_full_days_rule": {
     "en": {
       "title": "German Student 140 Full-Day / Werkstudent Work Rules",
-      "description": "Non-EU students in Berlin can work up to 140 full days (or 280 half days / 20 hours/week during lecture periods) per year—and must track days carefully to protect residence renewal.",
+      "description": "Non-EU students in Berlin can work up to 140 full days (or 280 half days / 20 hours/week during lecture periods) per year - and must track days carefully to protect residence renewal.",
       "choices": {
         "A": {
           "label": "Target a 20-Hr/Week Werkstudent Role",
@@ -1941,7 +1941,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "German Student 140 Full-Day / Werkstudent Legal Limit",
-      "description": "Non-EU students inside Berlin fit work 140 full days (or 280 half days / 20 hrs/wk in lecture weeks) each year—track days well to protect permit renewal.",
+      "description": "Non-EU students inside Berlin fit work 140 full days (or 280 half days / 20 hrs/wk in lecture weeks) each year - track days well to protect permit renewal.",
       "choices": {
         "A": {
           "label": "Target 20-Hr/Week Werkstudent Role",
@@ -2075,7 +2075,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "de_ber_13_finanzamt_tax_refund": {
     "en": {
       "title": "German Annual Income Tax Refund (Steuererklärung) via ELSTER",
-      "description": "Filing your German tax return for a partial arrival year—claiming relocation expenses (Umzugskosten) and prior Tax Class VI overpayment—triggers a substantial Finanzamt refund.",
+      "description": "Filing your German tax return for a partial arrival year - claiming relocation expenses (Umzugskosten) and prior Tax Class VI overpayment - triggers a substantial Finanzamt refund.",
       "choices": {
         "A": {
           "label": "File via ELSTER / Tax App & Bank Full Refund",
@@ -2093,7 +2093,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Finanzamt Tax Refund (Steuererklärung) Enter Account via ELSTER",
-      "description": "Filing your partial-year German tax return—claiming relocation Umzugskosten and Tax Class VI overpayment—trigger solid Finanzamt refund.",
+      "description": "Filing your partial-year German tax return - claiming relocation Umzugskosten and Tax Class VI overpayment - trigger solid Finanzamt refund.",
       "choices": {
         "A": {
           "label": "File via ELSTER & Save Full Refund",
@@ -2189,7 +2189,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "de_ber_16_semesterbeitrag_re_enrolment": {
     "en": {
       "title": "Berlin University Semesterbeitrag (Re-Enrolment) Deadline",
-      "description": "Even though Berlin public universities charge zero tuition, your mandatory Semesterbeitrag (student union + Semesterticket fee) is due—missing it triggers automatic exmatriculation.",
+      "description": "Even though Berlin public universities charge zero tuition, your mandatory Semesterbeitrag (student union + Semesterticket fee) is due - missing it triggers automatic exmatriculation.",
       "choices": {
         "A": {
           "label": "Transfer Semesterbeitrag Immediately via SEPA",
@@ -2207,7 +2207,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Berlin University Semesterbeitrag (Re-Enrolment) Payment Due",
-      "description": "Even though Berlin public university no charge tuition, compulsory Semesterbeitrag (union + Semesterticket fee) due—missing am mean exmatriculation.",
+      "description": "Even though Berlin public university no charge tuition, compulsory Semesterbeitrag (union + Semesterticket fee) due - missing am mean exmatriculation.",
       "choices": {
         "A": {
           "label": "Send Semesterbeitrag Sharp-Sharp via SEPA",
@@ -2303,7 +2303,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "de_ber_19_minijob_538_cap_juggle": {
     "en": {
       "title": "Surviving on Berlin Minijob Earnings + Voluntary GKV Premium",
-      "description": "While hunting for a full-time Berlin role, your part-time Minijob covers groceries and transit—but paying voluntary public health insurance out of pocket keeps cash margins razor-thin.",
+      "description": "While hunting for a full-time Berlin role, your part-time Minijob covers groceries and transit - but paying voluntary public health insurance out of pocket keeps cash margins razor-thin.",
       "choices": {
         "A": {
           "label": "Upgrade to Midi-Job (Sozialversicherungspflichtig) Role",
@@ -2321,7 +2321,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Managing Berlin Minijob Pay + Voluntary GKV Health Insurance",
-      "description": "While hunting full-time Berlin job, Minijob pay cover food and BVG—but paying voluntary GKV health insurance yourself keep cash margin very tight.",
+      "description": "While hunting full-time Berlin job, Minijob pay cover food and BVG - but paying voluntary GKV health insurance yourself keep cash margin very tight.",
       "choices": {
         "A": {
           "label": "Move to Midi-Job Role With Employer Health Split",
@@ -2341,7 +2341,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "de_ber_20_blue_card_employer_change_lea": {
     "en": {
       "title": "Year-1 EU Blue Card Employer-Change Notification to LEA",
-      "description": "A rival Berlin tech firm offers a stronger salary in Month 8—but changing employers during your first 12 months on an EU Blue Card requires formal notification to Berlin's LEA Ausländerbehörde.",
+      "description": "A rival Berlin tech firm offers a stronger salary in Month 8 - but changing employers during your first 12 months on an EU Blue Card requires formal notification to Berlin's LEA Ausländerbehörde.",
       "choices": {
         "A": {
           "label": "Notify Berlin LEA Properly & Negotiate Internal Match First",
@@ -2359,7 +2359,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Year-1 EU Blue Card Job Switch Notice to Berlin LEA",
-      "description": "Another Berlin tech firm offer better salary in Month 8—changing company inside first 12 months on EU Blue Card require formal LEA Ausländerbehörde notice.",
+      "description": "Another Berlin tech firm offer better salary in Month 8 - changing company inside first 12 months on EU Blue Card require formal LEA Ausländerbehörde notice.",
       "choices": {
         "A": {
           "label": "File LEA Notice Cleanly & Ask Current Firm Match",
@@ -2455,7 +2455,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "us_hou_02_texas_car_and_auto_insurance": {
     "en": {
       "title": "Houston Car Dependency, Texas Driver License & New-Driver Auto Insurance",
-      "description": "Outside core METRORail corridors, Houston's vast highway layout makes daily commuting difficult without a car—and Texas drivers with no prior US insurance history face elevated initial auto premiums.",
+      "description": "Outside core METRORail corridors, Houston's vast highway layout makes daily commuting difficult without a car - and Texas drivers with no prior US insurance history face elevated initial auto premiums.",
       "choices": {
         "A": {
           "label": "Live Near METRORail / Bus Line First 6 Months",
@@ -2473,7 +2473,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Houston Motor Dependency, Texas Driver Licence & New-Driver Insurance",
-      "description": "Outside METRORail corridor, Houston wide highways hard without car—and drivers with zero prior US insurance history face steep initial Texas auto premiums.",
+      "description": "Outside METRORail corridor, Houston wide highways hard without car - and drivers with zero prior US insurance history face steep initial Texas auto premiums.",
       "choices": {
         "A": {
           "label": "Stay Near METRORail / Bus First 6 Months",
@@ -2569,7 +2569,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "us_hou_05_fica_withholding_check_for_f1": {
     "en": {
       "title": "FICA Payroll Tax Check for Nonresident F-1 Students",
-      "description": "You review your first Houston campus or OPT paycheck and notice 7.65% FICA (Social Security + Medicare) withheld—even though nonresident F-1 students in their first 5 calendar years are generally FICA-exempt.",
+      "description": "You review your first Houston campus or OPT paycheck and notice 7.65% FICA (Social Security + Medicare) withheld - even though nonresident F-1 students in their first 5 calendar years are generally FICA-exempt.",
       "choices": {
         "A": {
           "label": "Notify HR Payroll & Request FICA Refund",
@@ -2587,7 +2587,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "7.65% FICA Payroll Tax Mistakenly Cut From F-1 Student Pay",
-      "description": "You check your Houston campus or OPT payslip and see 7.65% FICA (Social Security + Medicare) deducted—even though nonresident F-1 students inside first 5 years normally exempt.",
+      "description": "You check your Houston campus or OPT payslip and see 7.65% FICA (Social Security + Medicare) deducted - even though nonresident F-1 students inside first 5 years normally exempt.",
       "choices": {
         "A": {
           "label": "Alert HR Payroll With I-20 & Request FICA Refund",
@@ -2645,7 +2645,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "us_hou_07_irs_form_8843_and_1040nr": {
     "en": {
       "title": "April 15 IRS Nonresident Tax Filing (Form 1040-NR / Form 8843)",
-      "description": "US tax season arrives and you learn that standard resident tax software does not handle nonresident Form 1040-NR—and even non-working F-1 students must submit Form 8843.",
+      "description": "US tax season arrives and you learn that standard resident tax software does not handle nonresident Form 1040-NR - and even non-working F-1 students must submit Form 8843.",
       "choices": {
         "A": {
           "label": "Use University Nonresident Tax Software / VITA Clinic",
@@ -2663,7 +2663,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "April 15 IRS Nonresident Tax Season (Form 1040-NR / Form 8843)",
-      "description": "US tax filing reach and normal resident tax apps no support Form 1040-NR—and even F-1 students with zero income must submit IRS Form 8843.",
+      "description": "US tax filing reach and normal resident tax apps no support Form 1040-NR - and even F-1 students with zero income must submit IRS Form 8843.",
       "choices": {
         "A": {
           "label": "Use School Nonresident Tax Software / VITA Clinic",
@@ -2721,7 +2721,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "us_hou_09_f1_opt_work_authorization_window": {
     "en": {
       "title": "F-1 CPT/OPT Authorization Timing & Unemployment Day Clock",
-      "description": "Transitioning from study to US employment requires timely USCIS OPT EAD approval—and post-completion OPT strictly limits total unemployment days.",
+      "description": "Transitioning from study to US employment requires timely USCIS OPT EAD approval - and post-completion OPT strictly limits total unemployment days.",
       "choices": {
         "A": {
           "label": "File Form I-765 Early Within 90-Day Window",
@@ -2739,7 +2739,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "F-1 CPT/OPT EAD Approval Timing & Unemployment Day Clock",
-      "description": "Moving from school into full-time US work depend on fast USCIS OPT EAD approval—and post-completion OPT strictly count total unemployment days.",
+      "description": "Moving from school into full-time US work depend on fast USCIS OPT EAD approval - and post-completion OPT strictly count total unemployment days.",
       "choices": {
         "A": {
           "label": "Submit Form I-765 Early Inside 90-Day Window",
@@ -2835,7 +2835,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "us_hou_12_suburban_isolation_vs_alief_community": {
     "en": {
       "title": "Car-Centric Suburban Isolation vs. Houston's Vibrant Nigerian Community",
-      "description": "Houston's sprawling suburbs can feel isolating if you lack a car—yet Southwest Houston (Alief/Bissonnet/Sugar Land) hosts one of the largest Nigerian communities outside Nigeria.",
+      "description": "Houston's sprawling suburbs can feel isolating if you lack a car - yet Southwest Houston (Alief/Bissonnet/Sugar Land) hosts one of the largest Nigerian communities outside Nigeria.",
       "choices": {
         "A": {
           "label": "Plug Into Houston Nigerian Community & Faith/Tech Groups",
@@ -2853,7 +2853,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Sprawling Houston Isolation vs. Southwest Naija Community",
-      "description": "Houston suburbs fit lonely without car—until you link up with Southwest Houston (Alief/Bissonnet/Sugar Land), one of the biggest Naija hubs outside Nigeria.",
+      "description": "Houston suburbs fit lonely without car - until you link up with Southwest Houston (Alief/Bissonnet/Sugar Land), one of the biggest Naija hubs outside Nigeria.",
       "choices": {
         "A": {
           "label": "Plug Into Houston Naija Tech & Faith Communities",
@@ -2987,7 +2987,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "us_hou_16_f1_sevis_full_course_load": {
     "en": {
       "title": "F-1 SEVIS Full-Course-Load Rule & Semester Tuition Billing",
-      "description": "Your Houston university bursar posts next semester's international tuition and mandatory student health insurance charge—staying enrolled full-time is compulsory to keep your F-1 SEVIS record active.",
+      "description": "Your Houston university bursar posts next semester's international tuition and mandatory student health insurance charge - staying enrolled full-time is compulsory to keep your F-1 SEVIS record active.",
       "choices": {
         "A": {
           "label": "Enroll in University 4-Part Tuition Payment Plan",
@@ -3005,7 +3005,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "F-1 SEVIS Full-Time Credit Mandate & Bursar Tuition Bill",
-      "description": "Houston university bursar drop next term international tuition and student health bill—staying full-time mandatory to protect F-1 SEVIS status.",
+      "description": "Houston university bursar drop next term international tuition and student health bill - staying full-time mandatory to protect F-1 SEVIS status.",
       "choices": {
         "A": {
           "label": "Join University 4-Part Tuition Payment Plan",
@@ -3025,7 +3025,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "us_hou_17_campus_20hr_cap_break_planning": {
     "en": {
       "title": "F-1 On-Campus 20-Hour Cap vs. Unauthorized Off-Campus Temptation",
-      "description": "During the Houston semester, F-1 rules restrict you strictly to 20 hours/week on campus—a local acquaintance offers cash off-campus shifts that would violate US immigration law.",
+      "description": "During the Houston semester, F-1 rules restrict you strictly to 20 hours/week on campus - a local acquaintance offers cash off-campus shifts that would violate US immigration law.",
       "choices": {
         "A": {
           "label": "Decline Cash Off-Campus Work & Apply Higher-Pay Campus Lab",
@@ -3043,7 +3043,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "F-1 Strict 20-Hr Campus Cap vs. Illegal Off-Campus Cash Offer",
-      "description": "During Houston semester, F-1 visa strictly allow 20 hrs/week on campus—one acquaintance offer off-campus cash shift wey fit cancel your US visa.",
+      "description": "During Houston semester, F-1 visa strictly allow 20 hrs/week on campus - one acquaintance offer off-campus cash shift wey fit cancel your US visa.",
       "choices": {
         "A": {
           "label": "Reject Off-Campus Cash & Chase Higher-Pay Campus Lab",
@@ -3063,7 +3063,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "us_hou_18_opt_90day_unemployment_countdown": {
     "en": {
       "title": "USCIS OPT 90-Day Unemployment Clock Ticks Upward",
-      "description": "Your post-completion OPT unemployment counter climbs while Houston corporate interviews drag across multiple rounds—reaching 90 cumulative unemployment days ends OPT status.",
+      "description": "Your post-completion OPT unemployment counter climbs while Houston corporate interviews drag across multiple rounds - reaching 90 cumulative unemployment days ends OPT status.",
       "choices": {
         "A": {
           "label": "Take Qualified Contract / Unpaid Research Role in Field",
@@ -3081,7 +3081,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "USCIS OPT 90-Day Unemployment Clock Dey Count Up",
-      "description": "Your post-completion OPT unemployment days keep climbing as Houston interviews stretch across rounds—passing 90 days end OPT legal status.",
+      "description": "Your post-completion OPT unemployment days keep climbing as Houston interviews stretch across rounds - passing 90 days end OPT legal status.",
       "choices": {
         "A": {
           "label": "Take Legal Field Contract / Research Role Sharp-Sharp",
@@ -3139,7 +3139,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "us_hou_20_h1b_at_will_layoff_60day_rule": {
     "en": {
       "title": "US At-Will Restructuring & 60-Day H-1B Grace Period Anxiety",
-      "description": "Quarterly restructuring rumors ripple through Houston's energy and tech corridor—under US at-will employment, an H-1B layoff triggers a strict 60-day grace period to transfer sponsors.",
+      "description": "Quarterly restructuring rumors ripple through Houston's energy and tech corridor - under US at-will employment, an H-1B layoff triggers a strict 60-day grace period to transfer sponsors.",
       "choices": {
         "A": {
           "label": "Keep 6-Month Liquid USD Buffer & Warm Sponsor Network",
@@ -3157,7 +3157,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "US At-Will Restructuring & 60-Day H-1B Grace Period Pressure",
-      "description": "Restructuring gist enter Houston energy and tech offices—under US at-will rules, H-1B layoff leave strict 60-day window to transfer sponsor.",
+      "description": "Restructuring gist enter Houston energy and tech offices - under US at-will rules, H-1B layoff leave strict 60-day window to transfer sponsor.",
       "choices": {
         "A": {
           "label": "Hold 6-Month Liquid USD Reserve & Warm Sponsor Contacts",
@@ -3367,7 +3367,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ae_dxb_05_dubai_mandatory_health_insurance": {
     "en": {
       "title": "Dubai Health Insurance Coverage Tier & Clinic Co-Pay Check",
-      "description": "Dubai law mandates health insurance for all residents—employers must cover employees—but entry-level Essential Benefits Plans carry narrow clinic networks and co-pays.",
+      "description": "Dubai law mandates health insurance for all residents - employers must cover employees - but entry-level Essential Benefits Plans carry narrow clinic networks and co-pays.",
       "choices": {
         "A": {
           "label": "Confirm In-Network DHA Clinic Before Visiting",
@@ -3443,7 +3443,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ae_dxb_07_mohre_offer_and_scam_verification": {
     "en": {
       "title": "Job-Offer Verification & Recruitment Fee Scam Prevention",
-      "description": "During your Dubai job search, a recruitment agency demands an upfront 'visa processing fee'—which is illegal under UAE MoHRE labour law (employers must bear recruitment and work-permit costs).",
+      "description": "During your Dubai job search, a recruitment agency demands an upfront 'visa processing fee' - which is illegal under UAE MoHRE labour law (employers must bear recruitment and work-permit costs).",
       "choices": {
         "A": {
           "label": "Verify Offer Directly via MoHRE / Official Employer Portal",
@@ -3461,7 +3461,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Job Offer Check & Fake Recruitment Visa-Fee Scam Alert",
-      "description": "Inside Dubai job hunt, one agency ask you for upfront 'visa processing fee'—which illegal under UAE MoHRE labour law (employers pay visa fees).",
+      "description": "Inside Dubai job hunt, one agency ask you for upfront 'visa processing fee' - which illegal under UAE MoHRE labour law (employers pay visa fees).",
       "choices": {
         "A": {
           "label": "Check Offer Directly on MoHRE / Employer Portal",
@@ -3481,7 +3481,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ae_dxb_08_visit_to_work_visa_runway_pressure": {
     "en": {
       "title": "Job-Seeker Visa Expiry Countdown & Legal Status Renewal",
-      "description": "Your job-seeker or entry visa validity approaches its deadline before a signed employment contract clears—requiring a lawful visa extension or status change to avoid daily overstay fines.",
+      "description": "Your job-seeker or entry visa validity approaches its deadline before a signed employment contract clears - requiring a lawful visa extension or status change to avoid daily overstay fines.",
       "choices": {
         "A": {
           "label": "Apply for Lawful ICP/GDRFA Extension Before Expiry",
@@ -3499,7 +3499,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Job-Seeker Entry Visa Countdown & Legal Status Renewal",
-      "description": "Your visit or job-seeker visa expiry date dey close in before employment contract land—requiring legal extension so daily overstay fines no go start.",
+      "description": "Your visit or job-seeker visa expiry date dey close in before employment contract land - requiring legal extension so daily overstay fines no go start.",
       "choices": {
         "A": {
           "label": "Pay Lawful ICP/GDRFA Visa Extension Before Expiry",
@@ -3671,7 +3671,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ae_dxb_13_zero_personal_income_tax_advantage": {
     "en": {
       "title": "0% UAE Personal Income Tax Accelerates Savings Buffer",
-      "description": "With zero personal income tax on your Dubai salary, your gross-to-net retention is dramatically higher than in Europe or North America—creating a rare chance to stack reserves quickly.",
+      "description": "With zero personal income tax on your Dubai salary, your gross-to-net retention is dramatically higher than in Europe or North America - creating a rare chance to stack reserves quickly.",
       "choices": {
         "A": {
           "label": "Ring-Fence Next 2 Rent Cheques + 3-Month Emergency Fund",
@@ -3689,7 +3689,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "0% UAE Personal Income Tax Help You Stack Emergency Buffer Fast",
-      "description": "With zero personal income tax on Dubai salary, your take-home percentage higher well than Europe or North America—great window to lock savings.",
+      "description": "With zero personal income tax on Dubai salary, your take-home percentage higher well than Europe or North America - great window to lock savings.",
       "choices": {
         "A": {
           "label": "Lock Next 2 Rent Cheques + 3-Month Safety Reserve",
@@ -3823,7 +3823,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ae_dxb_17_student_dorm_vs_metro_commute": {
     "en": {
       "title": "Academic City Student Dorm Cost vs. Deira Flat + RTA Commute",
-      "description": "Your Dubai campus residence charges premium monthly rates, tempting a move to a cheaper shared flat in Deira or Al Nahda—with longer daily RTA Metro and feeder bus transfers.",
+      "description": "Your Dubai campus residence charges premium monthly rates, tempting a move to a cheaper shared flat in Deira or Al Nahda - with longer daily RTA Metro and feeder bus transfers.",
       "choices": {
         "A": {
           "label": "Share Verified Flat Near Metro Station With Fellow Students",
@@ -3937,7 +3937,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ae_dxb_20_uae_6month_probation_notice_law": {
     "en": {
       "title": "UAE 6-Month Probation Rules & Early Job-Switch Clause",
-      "description": "Under UAE Federal Labour Law, your 6-month probation carries a 14-day termination notice—and switching to another UAE employer during probation requires 1 month's notice and recruitment-cost rules.",
+      "description": "Under UAE Federal Labour Law, your 6-month probation carries a 14-day termination notice - and switching to another UAE employer during probation requires 1 month's notice and recruitment-cost rules.",
       "choices": {
         "A": {
           "label": "Clear 6-Month Probation Cleanly & Build WPS Salary History",
@@ -3955,7 +3955,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "UAE 6-Month Probation Notice Law & Early Switch Rules",
-      "description": "Under UAE Labour Law, 6-month probation carry 14-day termination notice—and switching UAE company inside probation trigger 1-month notice and cost rules.",
+      "description": "Under UAE Labour Law, 6-month probation carry 14-day termination notice - and switching UAE company inside probation trigger 1-month notice and cost rules.",
       "choices": {
         "A": {
           "label": "Clear 6-Month Probation Cleanly & Build WPS History",
@@ -4051,7 +4051,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ie_dub_02_revenue_emergency_tax": {
     "en": {
       "title": "Irish Emergency Tax (Up to 40%) Before PPSN & Revenue myAccount Sync",
-      "description": "You start your first Dublin job before your PPSN is issued or before registering your employment on Revenue myAccount—triggering heavy Irish Emergency Tax on your first payslip.",
+      "description": "You start your first Dublin job before your PPSN is issued or before registering your employment on Revenue myAccount - triggering heavy Irish Emergency Tax on your first payslip.",
       "choices": {
         "A": {
           "label": "Apply on MyWelfare.ie & Register Job on Revenue myAccount",
@@ -4069,7 +4069,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "40% Irish Emergency Tax Hit Before PPSN & Revenue myAccount",
-      "description": "You start Dublin job before PPSN come out or before linking your job inside Revenue myAccount—triggering heavy 40% Irish Emergency Tax on first pay.",
+      "description": "You start Dublin job before PPSN come out or before linking your job inside Revenue myAccount - triggering heavy 40% Irish Emergency Tax on first pay.",
       "choices": {
         "A": {
           "label": "Apply on MyWelfare.ie & Register Job on Revenue",
@@ -4127,7 +4127,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ie_dub_04_paye_prsi_usc_gross_to_net": {
     "en": {
       "title": "Triple Irish Payroll Deductions: PAYE, PRSI & USC",
-      "description": "Your first full Irish payslip deducts three separate statutory charges—Income Tax (PAYE), Pay Related Social Insurance (PRSI), and Universal Social Charge (USC)—making net pay lower than expected.",
+      "description": "Your first full Irish payslip deducts three separate statutory charges - Income Tax (PAYE), Pay Related Social Insurance (PRSI), and Universal Social Charge (USC) - making net pay lower than expected.",
       "choices": {
         "A": {
           "label": "Re-Baseline Monthly Budget on Net Take-Home Pay",
@@ -4145,7 +4145,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Triple Irish Payslip Deductions: PAYE, PRSI & USC",
-      "description": "Your first full Irish salary slip deduct PAYE Income Tax, PRSI social insurance, and Universal Social Charge (USC)—dropping net pay lower than expected.",
+      "description": "Your first full Irish salary slip deduct PAYE Income Tax, PRSI social insurance, and Universal Social Charge (USC) - dropping net pay lower than expected.",
       "choices": {
         "A": {
           "label": "Reset Monthly Budget Strictly on Net Take-Home Pay",
@@ -4203,7 +4203,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ie_dub_06_tfi_leap_90min_and_student_card": {
     "en": {
       "title": "TFI Leap Card 90-Minute Fare & Student / Young Adult Discount",
-      "description": "Paying cash on Dublin Bus costs significantly more and requires exact coins—switching to a TFI Leap Card (or Student/Young Adult 50%-off Leap Card) cuts daily commute spend sharply.",
+      "description": "Paying cash on Dublin Bus costs significantly more and requires exact coins - switching to a TFI Leap Card (or Student/Young Adult 50%-off Leap Card) cuts daily commute spend sharply.",
       "choices": {
         "A": {
           "label": "Order Student / Young Adult or Adult TFI Leap Card",
@@ -4221,7 +4221,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "TFI Leap Card 90-Minute Transfer & 50% Student/Youth Discount",
-      "description": "Paying cash coin on Dublin Bus cost way more—getting TFI Leap Card (or Student/Young Adult 50% discount card) slash weekly commute bills.",
+      "description": "Paying cash coin on Dublin Bus cost way more - getting TFI Leap Card (or Student/Young Adult 50% discount card) slash weekly commute bills.",
       "choices": {
         "A": {
           "label": "Apply Student / Youth or Adult TFI Leap Card",
@@ -4431,7 +4431,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ie_dub_12_dublin_rain_and_community_belonging": {
     "en": {
       "title": "Persistent Dublin Rain & Housing-Search Fatigue",
-      "description": "Weeks of Atlantic rain, crowded room viewings, and missing Lagos warmth wear down your resilience—until you tap into Ireland's welcoming Nigerian diaspora communities.",
+      "description": "Weeks of Atlantic rain, crowded room viewings, and missing Lagos warmth wear down your resilience - until you tap into Ireland's welcoming Nigerian diaspora communities.",
       "choices": {
         "A": {
           "label": "Connect With Nigerian-Irish Networks & Moore Street Markets",
@@ -4449,7 +4449,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Nonstop Dublin Rain & Crowded House-Viewing Fatigue",
-      "description": "Weeks of Atlantic drizzle and house-viewing queues drain strength—until you find Ireland's welcoming Nigerian diaspora and Moore Street.",
+      "description": "Weeks of Atlantic drizzle and house-viewing queues drain strength - until you find Ireland's welcoming Nigerian diaspora and Moore Street.",
       "choices": {
         "A": {
           "label": "Link Nigerian-Irish Circles & Moore Street Shops",
@@ -4583,7 +4583,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ie_dub_16_dublin_college_exam_attendance_85": {
     "en": {
       "title": "Irish Stamp 2 85% Attendance Mandate vs. Shift Income",
-      "description": "Your Dublin college reminds Stamp 2 students that ISD requires at least 85% class attendance and exam progression for IRP renewal—limiting how many weekday shifts you can take.",
+      "description": "Your Dublin college reminds Stamp 2 students that ISD requires at least 85% class attendance and exam progression for IRP renewal - limiting how many weekday shifts you can take.",
       "choices": {
         "A": {
           "label": "Protect 85%+ Attendance & Work Weekend Shifts Only",
@@ -4601,7 +4601,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Irish Stamp 2 Mandatory 85% Class Attendance vs. Shift Money",
-      "description": "Your Dublin school remind Stamp 2 students say ISD require at least 85% attendance and exam passes for IRP renewal—capping weekday shift flexibility.",
+      "description": "Your Dublin school remind Stamp 2 students say ISD require at least 85% attendance and exam passes for IRP renewal - capping weekday shift flexibility.",
       "choices": {
         "A": {
           "label": "Guard 85%+ Attendance & Work Weekend Shifts Only",
@@ -4735,7 +4735,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ie_dub_20_critical_skills_12month_tie": {
     "en": {
       "title": "Critical Skills Permit Probation & Initial Employer Tie",
-      "description": "On a Critical Skills Employment Permit in Dublin, you are generally expected to stay with your sponsoring employer for the initial statutory period—making clearing 6-month probation top priority.",
+      "description": "On a Critical Skills Employment Permit in Dublin, you are generally expected to stay with your sponsoring employer for the initial statutory period - making clearing 6-month probation top priority.",
       "choices": {
         "A": {
           "label": "Align Clear 6-Month Probation Milestones With Your Manager",
@@ -4753,7 +4753,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Critical Skills Permit Probation & Initial Sponsor Tie",
-      "description": "On Irish Critical Skills Permit in Dublin, you normally stay with sponsoring company through initial period—making 6-month probation top focus.",
+      "description": "On Irish Critical Skills Permit in Dublin, you normally stay with sponsoring company through initial period - making 6-month probation top focus.",
       "choices": {
         "A": {
           "label": "Set Clear 6-Month Probation Targets With Manager",
@@ -4773,7 +4773,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ie_dub_21_irish_prsi_pension_bik_setup": {
     "en": {
       "title": "Irish Benefit-in-Kind (BIK) Tax on Employer Private Health Plan",
-      "description": "Your Dublin multinational pays for VHI/Laya private health insurance—a great perk, until you notice Irish Revenue taxes the policy value as Benefit-in-Kind (BIK) on your monthly payslip.",
+      "description": "Your Dublin multinational pays for VHI/Laya private health insurance - a great perk, until you notice Irish Revenue taxes the policy value as Benefit-in-Kind (BIK) on your monthly payslip.",
       "choices": {
         "A": {
           "label": "Claim Medical Insurance Tax Relief on Revenue myAccount",
@@ -4791,7 +4791,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Irish Benefit-in-Kind (BIK) Tax on Company Private Health Plan",
-      "description": "Your Dublin employer pay VHI/Laya health cover—sweet perk, until you see Irish Revenue deduct small Benefit-in-Kind (BIK) tax on monthly payslip.",
+      "description": "Your Dublin employer pay VHI/Laya health cover - sweet perk, until you see Irish Revenue deduct small Benefit-in-Kind (BIK) tax on monthly payslip.",
       "choices": {
         "A": {
           "label": "Claim Medical Insurance Tax Relief on Revenue",
@@ -4849,7 +4849,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "au_syd_02_weekly_rent_and_nsw_rbo_bond": {
     "en": {
       "title": "Sydney Weekly Rent Quotes & 4-Week NSW Rental Bond Crunch",
-      "description": "Sydney landlords advertise rent per WEEK rather than per month—moving into a flat requires 4 weeks' bond lodged via NSW Rental Bonds Online plus 2 weeks' rent in advance.",
+      "description": "Sydney landlords advertise rent per WEEK rather than per month - moving into a flat requires 4 weeks' bond lodged via NSW Rental Bonds Online plus 2 weeks' rent in advance.",
       "choices": {
         "A": {
           "label": "Lodge Bond Directly Through NSW Rental Bonds Online",
@@ -4867,7 +4867,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Sydney Weekly Rent Pricing & 4-Week NSW Bond Squeeze",
-      "description": "Sydney landlords quote rent PER WEEK instead of monthly—moving in require 4-week bond lodged inside NSW Rental Bonds Online plus 2 weeks advance.",
+      "description": "Sydney landlords quote rent PER WEEK instead of monthly - moving in require 4-week bond lodged inside NSW Rental Bonds Online plus 2 weeks advance.",
       "choices": {
         "A": {
           "label": "Lodge Bond Directly on NSW Rental Bonds Online",
@@ -4887,7 +4887,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "au_syd_03_no_medicare_oshc_ovhc_gap": {
     "en": {
       "title": "No Nigeria–Australia Medicare RHCA: Mandatory OSHC/OVHC & Gap Fees",
-      "description": "Because Nigeria has no Reciprocal Health Care Agreement with Australia, temporary visa holders cannot enroll in Medicare and must maintain private OSHC/OVHC—which still carries specialist gap fees.",
+      "description": "Because Nigeria has no Reciprocal Health Care Agreement with Australia, temporary visa holders cannot enroll in Medicare and must maintain private OSHC/OVHC - which still carries specialist gap fees.",
       "choices": {
         "A": {
           "label": "Book Direct-Billing OSHC/OVHC Partner GP Clinic",
@@ -4905,7 +4905,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "No Nigeria–Australia Medicare Agreement: OSHC/OVHC & Gap Bills",
-      "description": "Because Nigeria no get reciprocal health pact with Australia, temporary visa holders no qualify for Medicare and gats keep OSHC/OVHC—plus specialist gap fees.",
+      "description": "Because Nigeria no get reciprocal health pact with Australia, temporary visa holders no qualify for Medicare and gats keep OSHC/OVHC - plus specialist gap fees.",
       "choices": {
         "A": {
           "label": "Visit Direct-Billing OSHC/OVHC Partner Clinic",
@@ -4963,7 +4963,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "au_syd_05_student_48hr_fortnight_cap": {
     "en": {
       "title": "Subclass 500 Student Visa 48-Hour Fortnightly Work Cap",
-      "description": "During study sessions, Australia limits Subclass 500 international students to 48 hours of work per fortnight—requiring careful roster tracking across hospitality, retail, and aged-care shifts.",
+      "description": "During study sessions, Australia limits Subclass 500 international students to 48 hours of work per fortnight - requiring careful roster tracking across hospitality, retail, and aged-care shifts.",
       "choices": {
         "A": {
           "label": "Track Fortnightly Hours Strictly Under 48 Hours",
@@ -4981,7 +4981,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Subclass 500 Student Visa 48-Hour Fortnight Work Cap",
-      "description": "During school terms, Australia limit Subclass 500 students strictly to 48 hours every two weeks—requiring tight roster tracking across shifts.",
+      "description": "During school terms, Australia limit Subclass 500 students strictly to 48 hours every two weeks - requiring tight roster tracking across shifts.",
       "choices": {
         "A": {
           "label": "Track Every Fortnight Strictly Under 48 Hours",
@@ -5039,7 +5039,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "au_syd_07_superannuation_fund_selection": {
     "en": {
       "title": "Superannuation Fund Onboarding & Avoiding Duplicate Fee Erosion",
-      "description": "When starting work in Sydney, your employer must contribute Superannuation on top of wages—failing to nominate one fund across multiple casual jobs creates duplicate fee-draining accounts.",
+      "description": "When starting work in Sydney, your employer must contribute Superannuation on top of wages - failing to nominate one fund across multiple casual jobs creates duplicate fee-draining accounts.",
       "choices": {
         "A": {
           "label": "Choose One Low-Fee Industry Super Fund & Link to myGov",
@@ -5057,7 +5057,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Superannuation Setup & Stopping Multiple-Account Fee Drain",
-      "description": "Australian employers pay Superannuation on top wages—giving different casual jobs new default funds split your money and charge double fees.",
+      "description": "Australian employers pay Superannuation on top wages - giving different casual jobs new default funds split your money and charge double fees.",
       "choices": {
         "A": {
           "label": "Pick One Low-Fee Industry Super Fund on myGov",
@@ -5323,7 +5323,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Permanent Sydney Contract or High-Rate Sunday Penalty Shifts",
-      "description": "Stepping into permanent salaried role—or locking legal Sunday/public-holiday penalty shifts—raise your monthly AUD earnings well.",
+      "description": "Stepping into permanent salaried role - or locking legal Sunday/public-holiday penalty shifts - raise your monthly AUD earnings well.",
       "choices": {
         "A": {
           "label": "Take Permanent Job With Paid Leave Perks",
@@ -5343,7 +5343,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "au_syd_15_medicare_transition_or_scholarship": {
     "en": {
       "title": "University International Merit Scholarship or PR Medicare Enrolment",
-      "description": "Academic excellence unlocks a Sydney university tuition scholarship—or permanent-residency grant unlocks Services Australia Medicare enrolment, removing private OVHC premiums.",
+      "description": "Academic excellence unlocks a Sydney university tuition scholarship - or permanent-residency grant unlocks Services Australia Medicare enrolment, removing private OVHC premiums.",
       "choices": {
         "A": {
           "label": "Enroll in Medicare / Apply Scholarship Immediately",
@@ -5361,7 +5361,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Sydney Merit Scholarship or PR Medicare Transition Savings",
-      "description": "Strong grades unlock tuition scholarship—or permanent residency grant open Services Australia Medicare enrolment, removing private OVHC cost.",
+      "description": "Strong grades unlock tuition scholarship - or permanent residency grant open Services Australia Medicare enrolment, removing private OVHC cost.",
       "choices": {
         "A": {
           "label": "Enroll in Medicare or Claim Scholarship Sharp-Sharp",
@@ -5381,7 +5381,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "au_syd_16_coe_tuition_census_date": {
     "en": {
       "title": "Australian University Census Date & CoE Tuition Instalment",
-      "description": "Your Sydney university's semester census date arrives alongside international tuition payment—missing the deadline risks cancellation of your Confirmation of Enrolment (CoE).",
+      "description": "Your Sydney university's semester census date arrives alongside international tuition payment - missing the deadline risks cancellation of your Confirmation of Enrolment (CoE).",
       "choices": {
         "A": {
           "label": "Clear Tuition Instalment Before Census Date",
@@ -5399,7 +5399,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Sydney University Census Date & CoE Tuition Instalment",
-      "description": "Semester census date reach alongside international tuition bill at your Sydney uni—missing am fit put your Confirmation of Enrolment (CoE) at risk.",
+      "description": "Semester census date reach alongside international tuition bill at your Sydney uni - missing am fit put your Confirmation of Enrolment (CoE) at risk.",
       "choices": {
         "A": {
           "label": "Pay Tuition Instalment Before Census Date Reach",
@@ -5495,7 +5495,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "au_syd_19_casual_roster_cancellation_sydney": {
     "en": {
       "title": "Western Sydney Casual Roster Cut With Zero Paid Sick Leave",
-      "description": "A slow week hits your Western Sydney warehouse/hospitality venue—as a casual employee, your shifts are trimmed with zero guaranteed minimum hours or paid sick leave.",
+      "description": "A slow week hits your Western Sydney warehouse/hospitality venue - as a casual employee, your shifts are trimmed with zero guaranteed minimum hours or paid sick leave.",
       "choices": {
         "A": {
           "label": "Add Second Casual Employer (Aged Care / Events) Right Away",
@@ -5513,7 +5513,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Western Sydney Casual Roster Cut & Zero Paid Sick Leave",
-      "description": "Slow week hit your Western Sydney warehouse/hospitality job—as casual worker, roster drop with zero guaranteed hours or paid sick leave.",
+      "description": "Slow week hit your Western Sydney warehouse/hospitality job - as casual worker, roster drop with zero guaranteed hours or paid sick leave.",
       "choices": {
         "A": {
           "label": "Add Second Casual Employer (Aged Care / Events)",
@@ -5685,7 +5685,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "rw_kgl_03_rra_paye_and_rssb_deductions": {
     "en": {
       "title": "RRA PAYE & RSSB Statutory Deductions on First Kigali Payslip",
-      "description": "Your first formal Kigali salary statement deducts progressive RRA Pay As You Earn (PAYE) income tax plus RSSB pension, maternity, and medical contributions—all settled in whole Rwandan Francs.",
+      "description": "Your first formal Kigali salary statement deducts progressive RRA Pay As You Earn (PAYE) income tax plus RSSB pension, maternity, and medical contributions - all settled in whole Rwandan Francs.",
       "choices": {
         "A": {
           "label": "Confirm Gross vs. Net Contract Terms With HR",
@@ -5837,7 +5837,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "rw_kgl_07_prepaid_cashpower_and_fibre_setup": {
     "en": {
       "title": "REG Prepaid CashPower Electricity & Home Fibre Internet Setup",
-      "description": "Kigali apartments use prepaid REG CashPower tokens (via MoMo) and reliable fibre/4G internet—requiring upfront router setup and smart monitoring for electric water heaters.",
+      "description": "Kigali apartments use prepaid REG CashPower tokens (via MoMo) and reliable fibre/4G internet - requiring upfront router setup and smart monitoring for electric water heaters.",
       "choices": {
         "A": {
           "label": "Track CashPower Tier & Share Fibre With Flatmates",
@@ -5855,7 +5855,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "REG Prepaid CashPower Light & Home Fibre Setup",
-      "description": "Kigali apartments run prepaid REG CashPower tokens via MoMo plus fast fibre/4G internet—requiring router setup and watching electric water heater usage.",
+      "description": "Kigali apartments run prepaid REG CashPower tokens via MoMo plus fast fibre/4G internet - requiring router setup and watching electric water heater usage.",
       "choices": {
         "A": {
           "label": "Watch CashPower Tier & Share Fibre Cost",
@@ -5913,7 +5913,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "rw_kgl_09_small_local_job_market_competition": {
     "en": {
       "title": "Compact Local Corporate Market & Remote/Regional Role Strategy",
-      "description": "Kigali's domestic corporate market is smaller than Lagos or London, meaning local salaried openings can be selective—pushing job hunters to pair local networking with regional or remote roles.",
+      "description": "Kigali's domestic corporate market is smaller than Lagos or London, meaning local salaried openings can be selective - pushing job hunters to pair local networking with regional or remote roles.",
       "choices": {
         "A": {
           "label": "Network at Kigali Tech Hubs (Norrsken / Innovation City)",
@@ -6027,7 +6027,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "rw_kgl_12_umuganda_and_cultural_adaptation": {
     "en": {
       "title": "Monthly Umuganda Community Day & Adjusting to Quiet Kigali Pace",
-      "description": "On the last Saturday morning of every month (Umuganda), shops and transit pause for community service—a memorable cultural shift from nonstop Lagos energy alongside Kinyarwanda/French everyday phrases.",
+      "description": "On the last Saturday morning of every month (Umuganda), shops and transit pause for community service - a memorable cultural shift from nonstop Lagos energy alongside Kinyarwanda/French everyday phrases.",
       "choices": {
         "A": {
           "label": "Join Neighbourhood Umuganda & Learn Basic Kinyarwanda",
@@ -6045,7 +6045,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Last-Saturday Umuganda Day & Adjusting to Quiet Kigali Rhythm",
-      "description": "Every last Saturday morning (Umuganda), shops and buses pause for community sanitation—big pace shift from Lagos hustle plus everyday Kinyarwanda.",
+      "description": "Every last Saturday morning (Umuganda), shops and buses pause for community sanitation - big pace shift from Lagos hustle plus everyday Kinyarwanda.",
       "choices": {
         "A": {
           "label": "Join Local Umuganda & Learn Everyday Kinyarwanda",
@@ -6217,7 +6217,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "rw_kgl_17_student_permit_renewal_dgie": {
     "en": {
       "title": "Annual Student Permit Renewal on IremboGov",
-      "description": "Your Rwandan student residence permit approaches annual renewal—requiring updated university enrolment confirmation, medical cover proof, and IremboGov billing settlement.",
+      "description": "Your Rwandan student residence permit approaches annual renewal - requiring updated university enrolment confirmation, medical cover proof, and IremboGov billing settlement.",
       "choices": {
         "A": {
           "label": "Submit Enrolment Letter & Renew Early on IremboGov",
@@ -6235,7 +6235,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Annual Rwandan Student Permit Renewal on IremboGov",
-      "description": "Your Rwandan student permit near annual renewal—requiring fresh university enrolment letter, medical cover proof, and IremboGov billing payment.",
+      "description": "Your Rwandan student permit near annual renewal - requiring fresh university enrolment letter, medical cover proof, and IremboGov billing payment.",
       "choices": {
         "A": {
           "label": "Upload Enrolment Letter & Renew Early on IremboGov",
@@ -6255,7 +6255,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "rw_kgl_18_kigali_expat_permit_sponsor_hunt": {
     "en": {
       "title": "Work Permit Sponsorship Screening Among Local Kigali Firms",
-      "description": "Several local Kigali SMEs hesitate to sponsor foreign work permits unless a role sits on Rwanda's scarce-skills occupation list—steering your search toward pan-African NGOs and regional tech hubs.",
+      "description": "Several local Kigali SMEs hesitate to sponsor foreign work permits unless a role sits on Rwanda's scarce-skills occupation list - steering your search toward pan-African NGOs and regional tech hubs.",
       "choices": {
         "A": {
           "label": "Focus on Pan-African NGOs, Fintechs & Norrsken Startups",
@@ -6273,7 +6273,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Work Permit Sponsorship Filter Among Local Kigali Firms",
-      "description": "Small local Kigali companies dey slow to sponsor foreign work permit unless role sit inside Rwanda scarce skills—steering focus to NGOs and tech hubs.",
+      "description": "Small local Kigali companies dey slow to sponsor foreign work permit unless role sit inside Rwanda scarce skills - steering focus to NGOs and tech hubs.",
       "choices": {
         "A": {
           "label": "Target Pan-African NGOs, Fintechs & Norrsken Hubs",
@@ -6293,7 +6293,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "rw_kgl_19_coworking_hub_burn_kigali": {
     "en": {
       "title": "Kigali Coworking Pass, Networking Coffee & Client Transport Costs",
-      "description": "Staying visible at Kigali innovation hubs (Norrsken, Westerwelle, Impact Hub) opens high-value leads—but coworking passes and moto trips across hills add up on a job-hunter budget.",
+      "description": "Staying visible at Kigali innovation hubs (Norrsken, Westerwelle, Impact Hub) opens high-value leads - but coworking passes and moto trips across hills add up on a job-hunter budget.",
       "choices": {
         "A": {
           "label": "Attend Free Community Demo Days & Use Home Fibre",
@@ -6311,7 +6311,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Kigali Coworking Pass, Networking Coffee & Moto Costs",
-      "description": "Showing face at Norrsken, Westerwelle, and Impact Hub open strong leads—but coworking passes and daily moto climbs across Kigali hills add up.",
+      "description": "Showing face at Norrsken, Westerwelle, and Impact Hub open strong leads - but coworking passes and daily moto climbs across Kigali hills add up.",
       "choices": {
         "A": {
           "label": "Attend Free Hub Demo Days & Work From Home Fibre",
@@ -6369,7 +6369,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "rw_kgl_21_kigali_regional_travel_per_diem": {
     "en": {
       "title": "East Africa Regional Work Assignment & Travel Per Diem Bonus",
-      "description": "Your Kigali employer sends you on a 2-week regional project sprint to Nairobi/Kampala—bringing official travel per diems and strong leadership visibility alongside tight deadlines.",
+      "description": "Your Kigali employer sends you on a 2-week regional project sprint to Nairobi/Kampala - bringing official travel per diems and strong leadership visibility alongside tight deadlines.",
       "choices": {
         "A": {
           "label": "Lead Sprint & Bank Unused Per Diem Into RWF Reserve",
@@ -6387,7 +6387,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "East Africa Regional Work Trip & Travel Per Diem Bonus",
-      "description": "Your Kigali company send you on 2-week regional project sprint to Nairobi/Kampala—bringing paid travel per diems and leadership visibility.",
+      "description": "Your Kigali company send you on 2-week regional project sprint to Nairobi/Kampala - bringing paid travel per diems and leadership visibility.",
       "choices": {
         "A": {
           "label": "Lead Sprint & Save Unused Per Diem in RWF Reserve",
@@ -6445,7 +6445,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "nl_ams_02_mandatory_zorgverzekering": {
     "en": {
       "title": "Mandatory Dutch Health Insurance (Zorgverzekering) Back-Billing",
-      "description": "Under the Dutch Zorgverzekeringswet, residents who work in the Netherlands must purchase basic Dutch health insurance within 4 months of arrival—billed retroactively to your registration date with a €385 annual Eigen Risico deductible.",
+      "description": "Under the Dutch Zorgverzekeringswet, residents who work in the Netherlands must purchase basic Dutch health insurance within 4 months of arrival - billed retroactively to your registration date with a €385 annual Eigen Risico deductible.",
       "choices": {
         "A": {
           "label": "Enroll Immediately & Apply for Zorgtoeslag Allowance",
@@ -6463,7 +6463,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Mandatory Dutch Health Insurance (Zorgverzekering) Back-Billing Wahala & Move",
-      "description": "Under Dutch Zorgverzekeringswet, residents who work in the Netherlands gats buy basic Dutch health insurance within 4 months of arrival—billed retroactively to your registration date with a €385 annual Eigen Risico deductible.",
+      "description": "Under Dutch Zorgverzekeringswet, residents who work in the Netherlands gats buy basic Dutch health insurance within 4 months of arrival - billed retroactively to your registration date with a €385 annual Eigen Risico deductible.",
       "choices": {
         "A": {
           "label": "Sign up Sharp-sharp & Go apply for Zorgtoeslag Allowance",
@@ -6597,7 +6597,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "nl_ams_06_municipal_water_waste_tax": {
     "en": {
       "title": "Waternet & Gemeente Waste Tax Annual Assessment",
-      "description": "Amsterdam tenants receive annual municipal waste (afvalstoffenheffing) and regional Waternet water-board tax bills—often surprising first-year newcomers.",
+      "description": "Amsterdam tenants receive annual municipal waste (afvalstoffenheffing) and regional Waternet water-board tax bills - often surprising first-year newcomers.",
       "choices": {
         "A": {
           "label": "Request Kwijtschelding Waiver or 10-Month Direct Debit",
@@ -6615,7 +6615,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Waternet & Gemeente Waste Tax Annual Assessment Wahala & Move",
-      "description": "Amsterdam tenants receive annual municipal waste (afvalstoffenheffing) and regional Waternet water-board tax bills—often surprising first-year new Japa arrivals.",
+      "description": "Amsterdam tenants receive annual municipal waste (afvalstoffenheffing) and regional Waternet water-board tax bills - often surprising first-year new Japa arrivals.",
       "choices": {
         "A": {
           "label": "Ask for Kwijtschelding Waiver or 10-Month Channel Debit",
@@ -6711,7 +6711,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "nl_ams_09_student_16hr_twv_cap": {
     "en": {
       "title": "Non-EU Student 16-Hour/Week Cap & Employer TWV Permit",
-      "description": "Non-EU students in the Netherlands may work at most 16 hours per week during term—and employers must first secure a UWV work permit (TWV), causing many cafes to turn away non-EU applicants.",
+      "description": "Non-EU students in the Netherlands may work at most 16 hours per week during term - and employers must first secure a UWV work permit (TWV), causing many cafes to turn away non-EU applicants.",
       "choices": {
         "A": {
           "label": "Target University TA Roles & Delivery Platforms Familiar With TWV",
@@ -6729,7 +6729,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Non-EU Student 16-Hour/Week Limit & Employer TWV Permit",
-      "description": "Non-EU students in the Netherlands fit work at most 16 hours per week during term—and employers must first secure a UWV work permit (TWV), causing many cafes to turn away non-EU applicants.",
+      "description": "Non-EU students in the Netherlands fit work at most 16 hours per week during term - and employers must first secure a UWV work permit (TWV), causing many cafes to turn away non-EU applicants.",
       "choices": {
         "A": {
           "label": "Face University TA Roles & Delivery Platforms Familiar With TWV",
@@ -6749,7 +6749,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "nl_ams_10_student_tuition_ind_bsa": {
     "en": {
       "title": "University Institutional Tuition Instalment & MoMi 50% Credit Rule",
-      "description": "Under the Dutch Modern Migration Policy (MoMi), non-EU students must pass at least 50% of annual ECTS credits to retain their IND study permit—just as the next tuition instalment falls due.",
+      "description": "Under the Dutch Modern Migration Policy (MoMi), non-EU students must pass at least 50% of annual ECTS credits to retain their IND study permit - just as the next tuition instalment falls due.",
       "choices": {
         "A": {
           "label": "Clear Tuition Instalment on Schedule & Prioritize Core Exams",
@@ -6767,7 +6767,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "University Institutional Tuition Instalment & MoMi 50% Credit Rule Wahala & Move",
-      "description": "Under Dutch Modern Migration Policy (MoMi), non-EU students gats pass at least 50% of annual ECTS credits to retain their IND study permit—just as the next tuition instalment falls due.",
+      "description": "Under Dutch Modern Migration Policy (MoMi), non-EU students gats pass at least 50% of annual ECTS credits to retain their IND study permit - just as the next tuition instalment falls due.",
       "choices": {
         "A": {
           "label": "Clear Tuition Instalment on Plan & Prioritize Core Exams",
@@ -6787,7 +6787,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "nl_ams_11_job_hunter_zoekjaar_sponsor_filter": {
     "en": {
       "title": "IND Recognised Sponsor Filter During Amsterdam Job Hunt",
-      "description": "Many Dutch SMEs decline non-EU applicants because they are not on the IND Public Register of Recognised Sponsors—narrowing your search to registered multinationals and scale-ups.",
+      "description": "Many Dutch SMEs decline non-EU applicants because they are not on the IND Public Register of Recognised Sponsors - narrowing your search to registered multinationals and scale-ups.",
       "choices": {
         "A": {
           "label": "Filter Applications Exclusively to IND Recognised Sponsors",
@@ -6805,7 +6805,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "IND Recognised Sponsor Sort During Amsterdam Job Hunt",
-      "description": "Plenty Dutch SMEs decline non-EU applicants because they are not on the IND Public Go register of Recognised Sponsors—narrowing your search to registered multinationals and scale-ups.",
+      "description": "Plenty Dutch SMEs decline non-EU applicants because they are not on the IND Public Go register of Recognised Sponsors - narrowing your search to registered multinationals and scale-ups.",
       "choices": {
         "A": {
           "label": "Sort Applications Exclusively to IND Recognised Sponsors",
@@ -6863,7 +6863,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "nl_ams_13_worker_30_percent_ruling_grant": {
     "en": {
       "title": "Belastingdienst Expat 30% Tax Ruling Approved!",
-      "description": "Your Dutch employer's joint application to the Belastingdienst for the Dutch expat tax facility (30% ruling) is approved—boosting your monthly net EUR take-home pay significantly.",
+      "description": "Your Dutch employer's joint application to the Belastingdienst for the Dutch expat tax facility (30% ruling) is approved - boosting your monthly net EUR take-home pay significantly.",
       "choices": {
         "A": {
           "label": "Direct Full Tax Windfall Into EUR Emergency Reserve",
@@ -6881,7 +6881,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Sharp Win: Belastingdienst Expat 30% Tax Ruling Approved!",
-      "description": "Your Dutch employer's joint application to the Belastingdienst for the Dutch expat tax facility (30% ruling) don approve—boosting your monthly net EUR take-home pay well-well.",
+      "description": "Your Dutch employer's joint application to the Belastingdienst for the Dutch expat tax facility (30% ruling) don approve - boosting your monthly net EUR take-home pay well-well.",
       "choices": {
         "A": {
           "label": "Channel Full Tax Windfall Into EUR Emergency Reserve",
@@ -6901,7 +6901,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "nl_ams_14_worker_kennismigrant_probation": {
     "en": {
       "title": "Kennismigrant 2-Month Proeftijd Probation & Vakantiegeld Bonus",
-      "description": "Clearing your Dutch contract's statutory probation (proeftijd) locks in your Highly Skilled Migrant status—and qualifies you for the customary May 8% holiday allowance (vakantiegeld).",
+      "description": "Clearing your Dutch contract's statutory probation (proeftijd) locks in your Highly Skilled Migrant status - and qualifies you for the customary May 8% holiday allowance (vakantiegeld).",
       "choices": {
         "A": {
           "label": "Bank Vakantiegeld Straight Into Relocation Buffer",
@@ -6919,7 +6919,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Kennismigrant 2-Month Proeftijd Probation & Vakantiegeld Bonus Wahala & Move",
-      "description": "For ground: Clearing your Dutch contract's statutory probation (proeftijd) locks in your Highly Skilled Migrant status—and qualifies you for the customary May 8% holiday allowance (vakantiegeld).",
+      "description": "For ground: Clearing your Dutch contract's statutory probation (proeftijd) locks in your Highly Skilled Migrant status - and qualifies you for the customary May 8% holiday allowance (vakantiegeld).",
       "choices": {
         "A": {
           "label": "Keep Vakantiegeld Straight Into Relocation Buffer",
@@ -7015,7 +7015,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "fr_par_02_garant_visale_housing_hurdle": {
     "en": {
       "title": "Parisian 'Dossier de Location' & French Guarantor Requirement",
-      "description": "Paris landlords rarely accept foreign bank statements without a France-based guarantor (Garant) or Action Logement's free Visale guarantee—pushing newcomers toward paid guarantor services or outer-zone studios.",
+      "description": "Paris landlords rarely accept foreign bank statements without a France-based guarantor (Garant) or Action Logement's free Visale guarantee - pushing newcomers toward paid guarantor services or outer-zone studios.",
       "choices": {
         "A": {
           "label": "Apply for Free Action Logement Visale Guarantee",
@@ -7033,7 +7033,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Parisian 'Dossier de Location' & French Guarantor Requirement Wahala & Move",
-      "description": "Paris landlords rarely accept foreign bank statements without a France-based guarantor (Garant) or Action Logement's free Visale guarantee—pushing new Japa arrivals toward paid guarantor services or outer-zone studios.",
+      "description": "Paris landlords rarely accept foreign bank statements without a France-based guarantor (Garant) or Action Logement's free Visale guarantee - pushing new Japa arrivals toward paid guarantor services or outer-zone studios.",
       "choices": {
         "A": {
           "label": "Go apply for Free Action Logement Visale Guarantee",
@@ -7053,7 +7053,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "fr_par_03_caf_apl_housing_aid": {
     "en": {
       "title": "CAF Housing Allowance (APL / ALS) Approved!",
-      "description": "France's Caisse d'Allocations Familiales (CAF) approves your housing aid application for your legal Paris lease—crediting recurring monthly rent relief directly to your French RIB account.",
+      "description": "France's Caisse d'Allocations Familiales (CAF) approves your housing aid application for your legal Paris lease - crediting recurring monthly rent relief directly to your French RIB account.",
       "choices": {
         "A": {
           "label": "Keep CAF Credit Strictly Dedicated to Rent Reserve",
@@ -7071,7 +7071,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Sharp Win: CAF Housing Allowance (APL / ALS) Approved!",
-      "description": "For ground: France's Caisse d'Allocations Familiales (CAF) approves your housing aid application for your legal Paris lease—crediting recurring monthly rent relief directly to your French RIB account.",
+      "description": "For ground: France's Caisse d'Allocations Familiales (CAF) approves your housing aid application for your legal Paris lease - crediting recurring monthly rent relief directly to your French RIB account.",
       "choices": {
         "A": {
           "label": "Hold CAF Credit Strictly Dedicated to Take Reserve",
@@ -7243,7 +7243,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "fr_par_08_french_language_admin_barrier": {
     "en": {
       "title": "French-Only Prefecture & Bank Correspondence Friction",
-      "description": "Your French bank and prefecture send registered letters (lettre recommandée) entirely in formal French—requiring certified translations or rapid French-language upskilling.",
+      "description": "Your French bank and prefecture send registered letters (lettre recommandée) entirely in formal French - requiring certified translations or rapid French-language upskilling.",
       "choices": {
         "A": {
           "label": "Enroll in Subsidized Mairie de Paris Evening French Course",
@@ -7261,7 +7261,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "French-Only Prefecture & Keep Correspondence Friction",
-      "description": "Your French bank and prefecture send registered letters (lettre recommandée) entirely in formal French—wey dey ask for certified translations or rapid French-language upskilling.",
+      "description": "Your French bank and prefecture send registered letters (lettre recommandée) entirely in formal French - wey dey ask for certified translations or rapid French-language upskilling.",
       "choices": {
         "A": {
           "label": "Sign up in Subsidized Mairie de Paris Evening French Course",
@@ -7281,7 +7281,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "fr_par_09_student_cvec_and_crous_meals": {
     "en": {
       "title": "Annual CVEC Student Levy & CROUS €3.30 Campus Meals",
-      "description": "Enrolling at a French university requires paying the annual CVEC student-life contribution (~€103)—which unlocks subsidized €3.30 CROUS hot lunches across Paris campuses.",
+      "description": "Enrolling at a French university requires paying the annual CVEC student-life contribution (~€103) - which unlocks subsidized €3.30 CROUS hot lunches across Paris campuses.",
       "choices": {
         "A": {
           "label": "Pay CVEC Early & Activate Izly Card for €3.30 CROUS Meals",
@@ -7299,7 +7299,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Annual CVEC Student Levy & CROUS €3.30 Campus Meals Wahala & Move",
-      "description": "Enrolling at a French university dey ask for paying the annual CVEC student-life contribution (~€103)—which unlocks subsidized €3.30 CROUS hot lunches across Paris campuses.",
+      "description": "Enrolling at a French university dey ask for paying the annual CVEC student-life contribution (~€103) - which unlocks subsidized €3.30 CROUS hot lunches across Paris campuses.",
       "choices": {
         "A": {
           "label": "Go pay CVEC Early & Turn on Izly Card for €3.30 CROUS Meals",
@@ -7319,7 +7319,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "fr_par_10_student_964hr_cap_and_stage": {
     "en": {
       "title": "French Student 964-Hour/Year Limit & Paid Internship (Stage)",
-      "description": "French student visas permit up to 964 hours/year of part-time work—and mandatory internships longer than 2 months carry a statutory minimum monthly gratification (~€600+).",
+      "description": "French student visas permit up to 964 hours/year of part-time work - and mandatory internships longer than 2 months carry a statutory minimum monthly gratification (~€600+).",
       "choices": {
         "A": {
           "label": "Secure Paid Corporate Stage With 50% Navigo Reimbursement",
@@ -7337,7 +7337,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "French Student 964-Hour/Year Limit & Paid Internship (Stage) Wahala & Move",
-      "description": "For ground: French student visas permit up to 964 hours/year of part-time work—and mandatory internships longer than 2 months carry a statutory minimum monthly gratification (~€600+).",
+      "description": "For ground: French student visas permit up to 964 hours/year of part-time work - and mandatory internships longer than 2 months carry a statutory minimum monthly gratification (~€600+).",
       "choices": {
         "A": {
           "label": "Secure Paid Corporate Stage With 50% Navigo Reimbursement (Sharp Move)",
@@ -7357,7 +7357,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "fr_par_11_job_hunter_cdi_vs_cdd_filter": {
     "en": {
       "title": "French CDI vs. CDD Hiring Wall & B2 French Interview Test",
-      "description": "Permanent French CDI contracts come with strong worker protections, making employers cautious—especially when work authorization change-of-status or B2 French fluency is required.",
+      "description": "Permanent French CDI contracts come with strong worker protections, making employers cautious - especially when work authorization change-of-status or B2 French fluency is required.",
       "choices": {
         "A": {
           "label": "Target Station F Startups & English-First Tech Multinationals",
@@ -7375,7 +7375,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "French CDI vs. CDD Hiring Wall & B2 French Interview Test Wahala & Move",
-      "description": "For ground: Permanent French CDI contracts come with strong worker protections, making employers cautious—especially when work authorization change-of-status or B2 French fluency is required.",
+      "description": "For ground: Permanent French CDI contracts come with strong worker protections, making employers cautious - especially when work authorization change-of-status or B2 French fluency is required.",
       "choices": {
         "A": {
           "label": "Face Station F Startups & English-First Tech Multinationals",
@@ -7395,7 +7395,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "fr_par_12_job_hunter_auto_entrepreneur_bridge": {
     "en": {
       "title": "Interim Freelance & Delivery Shift Income Dip in August",
-      "description": "Paris slows dramatically in August as corporate hiring managers leave on annual congés payés holidays—stalling final interview rounds for 3 weeks.",
+      "description": "Paris slows dramatically in August as corporate hiring managers leave on annual congés payés holidays - stalling final interview rounds for 3 weeks.",
       "choices": {
         "A": {
           "label": "Pick Up August Hospitality/Tourism Event Shifts",
@@ -7413,7 +7413,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Interim Freelance & Delivery Shift Income Dip in August Wahala & Move",
-      "description": "Paris slows well-well in August as corporate hiring managers leave on annual congés payés holidays—stalling final interview rounds for 3 weeks.",
+      "description": "Paris slows well-well in August as corporate hiring managers leave on annual congés payés holidays - stalling final interview rounds for 3 weeks.",
       "choices": {
         "A": {
           "label": "Pick August Hospitality/Tourism Event Shifts",
@@ -7433,7 +7433,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "fr_par_13_worker_passeport_talent_periode_essai": {
     "en": {
       "title": "Cadre 4-Month Période d'Essai & 50% Navigo + Tickets Restaurant",
-      "description": "In France, employers legally reimburse 50% of your monthly Navigo transit pass and often provide subsidized Tickets Restaurant meal vouchers—softening Paris living costs during probation.",
+      "description": "In France, employers legally reimburse 50% of your monthly Navigo transit pass and often provide subsidized Tickets Restaurant meal vouchers - softening Paris living costs during probation.",
       "choices": {
         "A": {
           "label": "Submit Navigo Receipt to HR & Use Swile Meal Card for Groceries",
@@ -7451,7 +7451,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Cadre 4-Month Période d'Essai & 50% Navigo + Tickets Restaurant Wahala & Move",
-      "description": "For ground: In France, employers legally reimburse 50% of your monthly Navigo transit pass and often provide subsidized Tickets Restaurant meal vouchers—softening Paris living costs during probation.",
+      "description": "For ground: In France, employers legally reimburse 50% of your monthly Navigo transit pass and often provide subsidized Tickets Restaurant meal vouchers - softening Paris living costs during probation.",
       "choices": {
         "A": {
           "label": "Drop Navigo Receipt to HR & Go use Swile Meal Card for Groceries",
@@ -7471,7 +7471,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "fr_par_14_worker_prelevement_a_la_source": {
     "en": {
       "title": "Default Neutral Tax Rate (Taux Neutre) on First Paris Payslips",
-      "description": "Before your French tax ID (Numéro Fiscal) is generated by impots.gouv.fr, payroll withholds at the default single-earner taux neutre—temporarily trimming your early net pay.",
+      "description": "Before your French tax ID (Numéro Fiscal) is generated by impots.gouv.fr, payroll withholds at the default single-earner taux neutre - temporarily trimming your early net pay.",
       "choices": {
         "A": {
           "label": "Request Numéro Fiscal at Local SIP Tax Office Early",
@@ -7489,7 +7489,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Default Neutral Tax Rate (Taux Neutre) on First Paris Payslips Wahala & Move",
-      "description": "Before your French tax ID (Numéro Fiscal) don come out by impots.gouv.fr, payroll withholds at the default single-earner taux neutre—temporarily trimming your early net pay.",
+      "description": "Before your French tax ID (Numéro Fiscal) don come out by impots.gouv.fr, payroll withholds at the default single-earner taux neutre - temporarily trimming your early net pay.",
       "choices": {
         "A": {
           "label": "Ask for Numéro Fiscal at Local SIP Tax Office Early",
@@ -7547,7 +7547,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "fi_hel_01_dvv_henkilotunnus_setup": {
     "en": {
       "title": "DVV Personal Identity Code (Henkilötunnus) & Strong Bank ID",
-      "description": "In Finland, nearly every digital service—from Vero tax cards to Kela and lease signing—requires Finnish strong banking credentials (Tunnistautuminen), which depend on DVV registration and a Police ID card.",
+      "description": "In Finland, nearly every digital service - from Vero tax cards to Kela and lease signing - requires Finnish strong banking credentials (Tunnistautuminen), which depend on DVV registration and a Police ID card.",
       "choices": {
         "A": {
           "label": "Book International House Helsinki One-Stop Visit + Police ID",
@@ -7565,7 +7565,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "DVV Personal Identity Code (Henkilötunnus) & Strong Keep ID",
-      "description": "In Finland, nearly every digital service—from Vero tax cards to Kela and lease signing—dey ask for Finnish strong banking credentials (Tunnistautuminen), which depend on DVV registration and a Police ID card.",
+      "description": "In Finland, nearly every digital service - from Vero tax cards to Kela and lease signing - dey ask for Finnish strong banking credentials (Tunnistautuminen), which depend on DVV registration and a Police ID card.",
       "choices": {
         "A": {
           "label": "Go book International House Helsinki One-Stop Waka go + Police ID",
@@ -7585,7 +7585,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "fi_hel_02_arctic_winter_gear_subzero": {
     "en": {
       "title": "Sub-Zero -18°C Helsinki Winter & Ice-Grip Boots",
-      "description": "Helsinki's icy coastal wind and -15°C to -20°C cold snaps require thermal merino layers, insulated parka, and slip-resistant winter boots—light coats from Lagos won't survive a single tram wait.",
+      "description": "Helsinki's icy coastal wind and -15°C to -20°C cold snaps require thermal merino layers, insulated parka, and slip-resistant winter boots - light coats from Lagos won't survive a single tram wait.",
       "choices": {
         "A": {
           "label": "Shop UFF / Fida Second-Hand Parka + New Ice-Grip Boots",
@@ -7603,7 +7603,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Sub-Zero -18°C Helsinki Winter & Ice-Grip Boots Wahala & Move",
-      "description": "Helsinki's icy coastal wind and -15°C to -20°C cold snaps dey ask for thermal merino layers, insulated parka, and slip-resistant winter boots—light coats from Lagos no go survive a single tram wait.",
+      "description": "Helsinki's icy coastal wind and -15°C to -20°C cold snaps dey ask for thermal merino layers, insulated parka, and slip-resistant winter boots - light coats from Lagos no go survive a single tram wait.",
       "choices": {
         "A": {
           "label": "Market-run UFF / Fida Second-Hand Parka + New Ice-Grip Boots",
@@ -7699,7 +7699,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "fi_hel_05_hsl_zone_ticket_inspection": {
     "en": {
       "title": "HSL AB vs. ABC Commuter Zone & €100 Inspection Fine",
-      "description": "Helsinki's HSL transit network uses open honor-system boarding—crossing from Zone B into Zone C (Vantaa/Airport) on an AB ticket triggers an automatic €100 penalty fare if inspected.",
+      "description": "Helsinki's HSL transit network uses open honor-system boarding - crossing from Zone B into Zone C (Vantaa/Airport) on an AB ticket triggers an automatic €100 penalty fare if inspected.",
       "choices": {
         "A": {
           "label": "Set Auto-Renew HSL App Season Ticket With Zone Alerts",
@@ -7717,7 +7717,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "HSL AB vs. ABC Commuter Zone & €100 Inspection Fine Wahala & Move",
-      "description": "For ground: Helsinki's HSL transit network uses open honor-system boarding—crossing from Zone B into Zone C (Vantaa/Airport) on an AB ticket triggers an automatic €100 penalty fare if inspected.",
+      "description": "For ground: Helsinki's HSL transit network uses open honor-system boarding - crossing from Zone B into Zone C (Vantaa/Airport) on an AB ticket triggers an automatic €100 penalty fare if inspected.",
       "choices": {
         "A": {
           "label": "Fix Auto-Renew HSL App Season Ticket With Zone Alerts",
@@ -7889,7 +7889,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "fi_hel_10_student_30hr_cap_and_tuition": {
     "en": {
       "title": "Non-EU Tuition Scholarship Check & 30-Hour/Week Average Work Cap",
-      "description": "Finland allows non-EU students up to an average of 30 hours/week of work—but keeping your university tuition waiver requires completing 55–60 ECTS credits per academic year.",
+      "description": "Finland allows non-EU students up to an average of 30 hours/week of work - but keeping your university tuition waiver requires completing 55–60 ECTS credits per academic year.",
       "choices": {
         "A": {
           "label": "Cap Part-Time Shifts During Exam Months to Protect 55 ECTS",
@@ -7907,7 +7907,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Non-EU Tuition Scholarship Cross-check & 30-Hour/Week Average Hustle Limit",
-      "description": "Finland allows non-EU students up to an average of 30 hours/week of work—but keeping your university tuition waiver dey ask for completing 55–60 ECTS credits per academic year.",
+      "description": "Finland allows non-EU students up to an average of 30 hours/week of work - but keeping your university tuition waiver dey ask for completing 55–60 ECTS credits per academic year.",
       "choices": {
         "A": {
           "label": "Limit Part-Time Shifts During Exam Months to Protect 55 ECTS",
@@ -7927,7 +7927,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "fi_hel_11_job_hunter_hidden_job_market": {
     "en": {
       "title": "Finland's Hidden Job Market & TE-Palvelut Employment Support",
-      "description": "Many Finnish roles are filled through referrals rather than public ads, and non-Finnish speakers face tough competition—making Maria 01 tech networking and Helsinki Employment Services essential.",
+      "description": "Many Finnish roles are filled through referrals rather than public ads, and non-Finnish speakers face tough competition - making Maria 01 tech networking and Helsinki Employment Services essential.",
       "choices": {
         "A": {
           "label": "Register With Helsinki Employment Services & Network at Maria 01",
@@ -7945,7 +7945,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Finland's Hidden Job Market & TE-Palvelut Employment Support Wahala & Move",
-      "description": "Plenty Finnish roles dey fill through referrals rather than public ads, and non-Finnish speakers face tough competition—making Maria 01 tech networking and Helsinki Employment Services essential.",
+      "description": "Plenty Finnish roles dey fill through referrals rather than public ads, and non-Finnish speakers face tough competition - making Maria 01 tech networking and Helsinki Employment Services essential.",
       "choices": {
         "A": {
           "label": "Go register With Helsinki Employment Services & Network at Maria 01",
@@ -7965,7 +7965,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "fi_hel_12_job_hunter_migri_income_threshold": {
     "en": {
       "title": "Migri Permit Renewal Income Threshold Pressure",
-      "description": "Renewing a Finnish work or job-seeker residence permit requires meeting Migri's strict monthly income or savings threshold—pushing you to lock in a formal contract before renewal.",
+      "description": "Renewing a Finnish work or job-seeker residence permit requires meeting Migri's strict monthly income or savings threshold - pushing you to lock in a formal contract before renewal.",
       "choices": {
         "A": {
           "label": "Prepare Enter Finland Renewal Dossier & Secure Formal Hours",
@@ -7983,7 +7983,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Migri Permit Renewal Income Threshold Pressure Wahala & Move",
-      "description": "Renewing a Finnish work or job-seeker residence permit dey ask for meeting Migri's strict monthly income or savings threshold—pushing you to lock in a formal contract before renewal.",
+      "description": "Renewing a Finnish work or job-seeker residence permit dey ask for meeting Migri's strict monthly income or savings threshold - pushing you to lock in a formal contract before renewal.",
       "choices": {
         "A": {
           "label": "Pack Enter Finland Renewal Dossier & Secure Formal Hours",
@@ -8231,7 +8231,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "qa_doh_04_summer_45c_ac_and_taxi_surge": {
     "en": {
       "title": "45°C Doha Summer Heatwave, Cooling Bills & Karwa/Uber Reliance",
-      "description": "From June to September, daytime temperatures in Doha exceed 44°C with high humidity—making even 10-minute walks tough and pushing up AC electricity and ride-hailing spend.",
+      "description": "From June to September, daytime temperatures in Doha exceed 44°C with high humidity - making even 10-minute walks tough and pushing up AC electricity and ride-hailing spend.",
       "choices": {
         "A": {
           "label": "Use Air-Conditioned Doha Metro + Free Metrolink Feeder Buses",
@@ -8249,7 +8249,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "45°C Doha Summer Heatwave, Cooling Bills & Karwa/Uber Reliance Wahala & Move",
-      "description": "For ground: From June to September, daytime temperatures in Doha exceed 44°C with high humidity—making even 10-minute walks tough and pushing up AC electricity and ride-hailing spend.",
+      "description": "For ground: From June to September, daytime temperatures in Doha exceed 44°C with high humidity - making even 10-minute walks tough and pushing up AC electricity and ride-hailing spend.",
       "choices": {
         "A": {
           "label": "Go use Air-Conditioned Doha Metro + Free Metrolink Feeder Buses",
@@ -8497,7 +8497,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "qa_doh_11_job_hunter_visit_visa_extension": {
     "en": {
       "title": "Visit-to-Work Sponsorship Conversion & Visa Extension Fee",
-      "description": "Job hunting in Doha requires securing a licensed Qatari employer sponsor before your entry/visit stay expires—extending stay or doing a visa run carries real QAR costs.",
+      "description": "Job hunting in Doha requires securing a licensed Qatari employer sponsor before your entry/visit stay expires - extending stay or doing a visa run carries real QAR costs.",
       "choices": {
         "A": {
           "label": "Extend Legally on Hayya/MOI Portal & Target Tier-1 Sponsors",
@@ -8515,7 +8515,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Waka go-to-Hustle Sponsorship Conversion & Visa Extension Fee",
-      "description": "Job hunting in Doha dey ask for securing a licensed Qatari employer sponsor before your entry/visit stay expires—extending stay or doing a visa run carries real QAR costs.",
+      "description": "Job hunting in Doha dey ask for securing a licensed Qatari employer sponsor before your entry/visit stay expires - extending stay or doing a visa run carries real QAR costs.",
       "choices": {
         "A": {
           "label": "Renew Legally on Hayya/MOI Portal & Face Tier-1 Sponsors",
@@ -8573,7 +8573,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "qa_doh_13_worker_wps_probation_protection": {
     "en": {
       "title": "Qatar Wage Protection System (WPS) & 6-Month Probation Check",
-      "description": "Under Qatar's Wage Protection System (WPS), salaries must be paid electronically into a Qatari bank account on time—and passing probation unlocks full end-of-service gratuity accrual.",
+      "description": "Under Qatar's Wage Protection System (WPS), salaries must be paid electronically into a Qatari bank account on time - and passing probation unlocks full end-of-service gratuity accrual.",
       "choices": {
         "A": {
           "label": "Verify WPS Salary Transfers & Contract Registered on ADLSA",
@@ -8591,7 +8591,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Qatar Wage Protection System (WPS) & 6-Month Probation Cross-check",
-      "description": "Under Qatar's Wage Protection System (WPS), salaries gats land electronically into a Qatari bank account on time—and passing probation unlocks full end-of-service gratuity accrual.",
+      "description": "Under Qatar's Wage Protection System (WPS), salaries gats land electronically into a Qatari bank account on time - and passing probation unlocks full end-of-service gratuity accrual.",
       "choices": {
         "A": {
           "label": "Cross-check well WPS Salary Transfers & Contract Registered on ADLSA",
@@ -8611,7 +8611,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "qa_doh_14_worker_annual_flight_allowance": {
     "en": {
       "title": "Employer Housing/Transport Allowance & Annual Home Ticket",
-      "description": "Your Doha employment package includes an annual return ticket allowance to Lagos (LOS) or housing-furnishing reimbursement—providing a welcome QAR windfall.",
+      "description": "Your Doha employment package includes an annual return ticket allowance to Lagos (LOS) or housing-furnishing reimbursement - providing a welcome QAR windfall.",
       "choices": {
         "A": {
           "label": "Encash Allowance Into QAR/USD Emergency Savings",
@@ -8629,7 +8629,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Employer Housing/Transport Allowance & Annual Home Ticket Wahala & Move",
-      "description": "For ground: Your Doha employment package includes an annual return ticket allowance to Lagos (LOS) or housing-furnishing reimbursement—providing a welcome QAR windfall.",
+      "description": "For ground: Your Doha employment package includes an annual return ticket allowance to Lagos (LOS) or housing-furnishing reimbursement - providing a welcome QAR windfall.",
       "choices": {
         "A": {
           "label": "Collect cash Allowance Into QAR/USD Emergency Savings",
@@ -8649,7 +8649,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "qa_doh_15_doha_family_remittance_rate": {
     "en": {
       "title": "QAR-to-NGN Remittance Corridor & Family Support",
-      "description": "Relatives in Nigeria celebrate your Doha move and request support for a family project—comparing licensed exchange houses (Al Fardan / Alfardan / fintech) saves steep fees.",
+      "description": "Relatives in Nigeria celebrate your Doha move and request support for a family project - comparing licensed exchange houses (Al Fardan / Alfardan / fintech) saves steep fees.",
       "choices": {
         "A": {
           "label": "Send a Capped, Planned Amount via Licensed Low-Fee Exchange",
@@ -8667,7 +8667,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "QAR-to-NGN Remittance Corridor & Family Support Wahala & Move",
-      "description": "For ground: Relatives in Nigeria celebrate your Doha move and request support for a family project—comparing licensed exchange houses (Al Fardan / Alfardan / fintech) saves steep fees.",
+      "description": "For ground: Relatives in Nigeria celebrate your Doha move and request support for a family project - comparing licensed exchange houses (Al Fardan / Alfardan / fintech) saves steep fees.",
       "choices": {
         "A": {
           "label": "Wire a Capped, Planned Amount via Licensed Low-Fee Exchange",
@@ -8801,7 +8801,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "za_jnb_04_gautrain_vs_ehailing_commute": {
     "en": {
       "title": "Sandton / Midrand Commute: Gautrain Gold Card vs. Daily Uber",
-      "description": "Johannesburg is spread out and private safety matters—relying on daily Bolt/Uber rides between Midrand, Rosebank, and Sandton quickly exceeds a structured Gautrain pass.",
+      "description": "Johannesburg is spread out and private safety matters - relying on daily Bolt/Uber rides between Midrand, Rosebank, and Sandton quickly exceeds a structured Gautrain pass.",
       "choices": {
         "A": {
           "label": "Load 44-Trip Gautrain Commuter Pass + Feeder Bus",
@@ -8819,7 +8819,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Sandton / Midrand Commute: Gautrain Gold Card vs. Daily Uber Wahala & Move",
-      "description": "Johannesburg wide well and private safety matters—relying on daily Bolt/Uber rides between Midrand, Rosebank, and Sandton sharp-sharp exceeds a structured Gautrain pass.",
+      "description": "Johannesburg wide well and private safety matters - relying on daily Bolt/Uber rides between Midrand, Rosebank, and Sandton sharp-sharp exceeds a structured Gautrain pass.",
       "choices": {
         "A": {
           "label": "Top up 44-Trip Gautrain Commuter Pass + Feeder Bus",
@@ -8877,7 +8877,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "za_jnb_06_highveld_winter_cold_snap": {
     "en": {
       "title": "June–July Highveld Frosty Nights & Prepaid Heater Spike",
-      "description": "At 1,750m altitude, Johannesburg's dry June–July winter nights drop near 1°C inside uninsulated tiled flats—driving up prepaid electricity token purchases.",
+      "description": "At 1,750m altitude, Johannesburg's dry June–July winter nights drop near 1°C inside uninsulated tiled flats - driving up prepaid electricity token purchases.",
       "choices": {
         "A": {
           "label": "Buy Electric Blanket, Thick Duvet & Fleece Layers",
@@ -8895,7 +8895,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "June–July Highveld Frosty Nights & Prepaid Heater Spike Wahala & Move",
-      "description": "For ground: At 1,750m altitude, Johannesburg's dry June–July winter nights drop near 1°C inside uninsulated tiled flats—driving up prepaid electricity token purchases.",
+      "description": "For ground: At 1,750m altitude, Johannesburg's dry June–July winter nights drop near 1°C inside uninsulated tiled flats - driving up prepaid electricity token purchases.",
       "choices": {
         "A": {
           "label": "Go buy Electric Blanket, Thick Duvet & Fleece Layers",
@@ -8953,7 +8953,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "za_jnb_08_family_remittance_zar_ngn": {
     "en": {
       "title": "Urgent Family Transfer Back to Lagos (ZAR → NGN)",
-      "description": "Family back home requests urgent help with school fees or medical bills—comparing licensed South African ADLA remittance providers saves steep bank wire charges.",
+      "description": "Family back home requests urgent help with school fees or medical bills - comparing licensed South African ADLA remittance providers saves steep bank wire charges.",
       "choices": {
         "A": {
           "label": "Send Budgeted Amount via Licensed Low-Fee Remittance App",
@@ -8971,7 +8971,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Urgent Family Transfer Back to Lagos (ZAR → NGN) Wahala & Move",
-      "description": "For ground: Family back home requests urgent help with school fees or medical bills—comparing licensed South African ADLA remittance providers saves steep bank wire charges.",
+      "description": "For ground: Family back home requests urgent help with school fees or medical bills - comparing licensed South African ADLA remittance providers saves steep bank wire charges.",
       "choices": {
         "A": {
           "label": "Wire Budgeted Amount via Licensed Low-Fee Remittance App",
@@ -8991,7 +8991,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "za_jnb_09_student_wits_uj_20hr_cap": {
     "en": {
       "title": "South African Study Visa 20-Hour/Week Cap & Campus Tutoring",
-      "description": "Higher-education study visa holders in South Africa are legally permitted up to 20 hours/week of part-time work—making Wits/UJ tutoring or lab assistantships ideal compliant income.",
+      "description": "Higher-education study visa holders in South Africa are legally permitted up to 20 hours/week of part-time work - making Wits/UJ tutoring or lab assistantships ideal compliant income.",
       "choices": {
         "A": {
           "label": "Apply for Wits/UJ Department Tutoring Within 20h/wk Cap",
@@ -9009,7 +9009,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "South African Study Visa 20-Hour/Week Limit & Campus Tutoring",
-      "description": "For ground: Higher-education study visa holders in South Africa are legally permitted up to 20 hours/week of part-time work—making Wits/UJ tutoring or lab assistantships ideal compliant income.",
+      "description": "For ground: Higher-education study visa holders in South Africa are legally permitted up to 20 hours/week of part-time work - making Wits/UJ tutoring or lab assistantships ideal compliant income.",
       "choices": {
         "A": {
           "label": "Go apply for Wits/UJ Department Tutoring Within 20h/wk Limit",
@@ -9181,7 +9181,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "za_jnb_14_worker_13th_cheque_bonus": {
     "en": {
       "title": "Annual Performance Bonus / 13th Cheque & SARS Tax Planning",
-      "description": "Strong delivery during your first Johannesburg year earns a corporate performance bonus—giving you a major ZAR cushion heading into Year 2.",
+      "description": "Strong delivery during your first Johannesburg year earns a corporate performance bonus - giving you a major ZAR cushion heading into Year 2.",
       "choices": {
         "A": {
           "label": "Save Bonus in High-Yield ZAR/USD Reserve Account",
@@ -9199,7 +9199,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Annual Performance Bonus / 13th Cheque & SARS Tax Planning Wahala & Move",
-      "description": "For ground: Strong delivery during your first Johannesburg year earns a corporate performance bonus—giving you a major ZAR cushion heading into Year 2.",
+      "description": "For ground: Strong delivery during your first Johannesburg year earns a corporate performance bonus - giving you a major ZAR cushion heading into Year 2.",
       "choices": {
         "A": {
           "label": "Hold Bonus in High-Yield ZAR/USD Reserve Account",
@@ -9295,7 +9295,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ke_nbo_02_sha_health_registration": {
     "en": {
       "title": "Social Health Authority (SHA) Registration & Clinic Visit",
-      "description": "Kenya transitioned from NHIF to the Social Health Authority (SHA)—registering early ensures coverage at accredited Nairobi hospitals when seasonal flu or altitude fatigue strikes.",
+      "description": "Kenya transitioned from NHIF to the Social Health Authority (SHA) - registering early ensures coverage at accredited Nairobi hospitals when seasonal flu or altitude fatigue strikes.",
       "choices": {
         "A": {
           "label": "Register on SHA Portal & Use Accredited Nairobi Clinic",
@@ -9313,7 +9313,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Social Health Authority (SHA) Registration & Clinic Waka go",
-      "description": "For ground: Kenya transitioned from NHIF to the Social Health Authority (SHA)—registering early ensures coverage at accredited Nairobi hospitals when seasonal flu or altitude fatigue strikes.",
+      "description": "For ground: Kenya transitioned from NHIF to the Social Health Authority (SHA) - registering early ensures coverage at accredited Nairobi hospitals when seasonal flu or altitude fatigue strikes.",
       "choices": {
         "A": {
           "label": "Go register on SHA Portal & Go use Accredited Nairobi Clinic",
@@ -9371,7 +9371,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ke_nbo_04_nairobi_rainy_season_traffic": {
     "en": {
       "title": "April–May Long Rains, Surge-Priced Bolt & Expressway Tolls",
-      "description": "Heavy Nairobi rains flood junctions along Mombasa Road and Ngong Road—doubling Uber/Bolt surge pricing and making Nairobi Expressway tolls tempting to avoid 2-hour gridlock.",
+      "description": "Heavy Nairobi rains flood junctions along Mombasa Road and Ngong Road - doubling Uber/Bolt surge pricing and making Nairobi Expressway tolls tempting to avoid 2-hour gridlock.",
       "choices": {
         "A": {
           "label": "Adjust Commute Off-Peak & Use Reliable Matatu/SuperMetro",
@@ -9389,7 +9389,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "April–May Long Rains, Surge-Priced Bolt & Expressway Tolls Wahala & Move",
-      "description": "For ground: Heavy Nairobi rains flood junctions along Mombasa Road and Ngong Road—doubling Uber/Bolt surge pricing and making Nairobi Expressway tolls tempting to avoid 2-hour gridlock.",
+      "description": "For ground: Heavy Nairobi rains flood junctions along Mombasa Road and Ngong Road - doubling Uber/Bolt surge pricing and making Nairobi Expressway tolls tempting to avoid 2-hour gridlock.",
       "choices": {
         "A": {
           "label": "Shift Commute Off-Peak & Go use Reliable Matatu/SuperMetro",
@@ -9409,7 +9409,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ke_nbo_05_kplc_tokens_and_borehole_water": {
     "en": {
       "title": "KPLC Prepaid Token Adjustment & Estate Water Tanker Fee",
-      "description": "A dry spell brings extra estate water-bowser charges alongside higher KPLC fuel-cost electricity tariffs—catching unprepared tenants off guard.",
+      "description": "A dry spell brings extra estate water-bowser charges alongside higher KPLC fuel-cost electricity tariffs - catching unprepared tenants off guard.",
       "choices": {
         "A": {
           "label": "Install Energy-Saving Bulbs & Switch Cooking to LPG Gas",
@@ -9427,7 +9427,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "KPLC Prepaid Token Adjustment & Estate Water Tanker Fee Wahala & Move",
-      "description": "For ground: A dry spell brings extra estate water-bowser charges alongside higher KPLC fuel-cost electricity tariffs—catching unprepared tenants off guard.",
+      "description": "For ground: A dry spell brings extra estate water-bowser charges alongside higher KPLC fuel-cost electricity tariffs - catching unprepared tenants off guard.",
       "choices": {
         "A": {
           "label": "Fix Energy-Saving Bulbs & Switch Cooking to LPG Gas",
@@ -9447,7 +9447,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ke_nbo_06_mpesa_ecosystem_and_scam_shield": {
     "en": {
       "title": "Mastering M-Pesa Ecosystem & Avoiding Fake Rental Agents",
-      "description": "Nairobi runs on M-Pesa—from groceries to rent—and new arrivals must stay sharp against 'viewing fee' fake house agents and social-engineering SMS scams.",
+      "description": "Nairobi runs on M-Pesa - from groceries to rent - and new arrivals must stay sharp against 'viewing fee' fake house agents and social-engineering SMS scams.",
       "choices": {
         "A": {
           "label": "Verify Caretaker & Property Office Physically Before M-Pesa",
@@ -9465,7 +9465,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Mastering M-Pesa Ecosystem & Avoiding Fake Rental Agents Wahala & Move",
-      "description": "For ground: Nairobi runs on M-Pesa—from groceries to rent—and new arrivals must stay sharp against 'viewing fee' fake house agents and social-engineering SMS scams.",
+      "description": "For ground: Nairobi runs on M-Pesa - from groceries to rent - and new arrivals must stay sharp against 'viewing fee' fake house agents and social-engineering SMS scams.",
       "choices": {
         "A": {
           "label": "Cross-check well Caretaker & Property Office Physically Before M-Pesa",
@@ -9523,7 +9523,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ke_nbo_08_lagos_family_remittance_kes": {
     "en": {
       "title": "Cross-Border Africa Remittance to Lagos",
-      "description": "Relatives in Lagos reach out for support—using fast pan-African fintech corridors (M-Pesa Global / licensed transfer apps) avoids heavy correspondent bank fees.",
+      "description": "Relatives in Lagos reach out for support - using fast pan-African fintech corridors (M-Pesa Global / licensed transfer apps) avoids heavy correspondent bank fees.",
       "choices": {
         "A": {
           "label": "Send Planned Sum via Low-Fee M-Pesa Global / Fintech",
@@ -9541,7 +9541,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Cross-Border Africa Remittance to Lagos Wahala & Move",
-      "description": "For ground: Relatives in Lagos reach out for support—using fast pan-African fintech corridors (M-Pesa Global / licensed transfer apps) avoids heavy correspondent bank fees.",
+      "description": "For ground: Relatives in Lagos reach out for support - using fast pan-African fintech corridors (M-Pesa Global / licensed transfer apps) avoids heavy correspondent bank fees.",
       "choices": {
         "A": {
           "label": "Wire Planned Sum via Low-Fee M-Pesa Global / Fintech",
@@ -9637,7 +9637,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ke_nbo_11_job_hunter_class_d_permit_wall": {
     "en": {
       "title": "Class D Work Permit Sponsorship Filter & iHub Networking",
-      "description": "Local Kenyan SMEs rarely sponsor foreign Class D work permits because of statutory fees and local-understudy rules—making regional NGOs, UN agencies, and pan-African fintechs your best targets.",
+      "description": "Local Kenyan SMEs rarely sponsor foreign Class D work permits because of statutory fees and local-understudy rules - making regional NGOs, UN agencies, and pan-African fintechs your best targets.",
       "choices": {
         "A": {
           "label": "Focus on UN/NGOs, Regional Banks & Silicon Savannah Fintechs",
@@ -9655,7 +9655,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Class D Hustle Permit Sponsorship Sort & iHub Networking",
-      "description": "For ground: Local Kenyan SMEs rarely sponsor foreign Class D work permits because of statutory fees and local-understudy rules—making regional NGOs, UN agencies, and pan-African fintechs your best targets.",
+      "description": "For ground: Local Kenyan SMEs rarely sponsor foreign Class D work permits because of statutory fees and local-understudy rules - making regional NGOs, UN agencies, and pan-African fintechs your best targets.",
       "choices": {
         "A": {
           "label": "Face UN/NGOs, Regional Banks & Silicon Savannah Fintechs",
@@ -9675,7 +9675,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ke_nbo_12_job_hunter_coworking_and_pitch_burn": {
     "en": {
       "title": "Westlands / Kilimani Coworking & Client Coffee Burn",
-      "description": "Networking across Nairobi Garage, Ikigai, and Westlands cafes brings strong startup leads—but daily coffee meetings and Uber hops silently add up.",
+      "description": "Networking across Nairobi Garage, Ikigai, and Westlands cafes brings strong startup leads - but daily coffee meetings and Uber hops silently add up.",
       "choices": {
         "A": {
           "label": "Use Home Fibre & Attend Free Tech Demo Days Only",
@@ -9693,7 +9693,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Westlands / Kilimani Coworking & Client Coffee Burn Wahala & Move",
-      "description": "For ground: Networking across Nairobi Garage, Ikigai, and Westlands cafes brings strong startup leads—but daily coffee meetings and Uber hops silently add up.",
+      "description": "For ground: Networking across Nairobi Garage, Ikigai, and Westlands cafes brings strong startup leads - but daily coffee meetings and Uber hops silently add up.",
       "choices": {
         "A": {
           "label": "Go use Home Fibre & Attend Free Tech Demo Days Only",
@@ -9751,7 +9751,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ke_nbo_14_worker_east_africa_per_diem": {
     "en": {
       "title": "East Africa Regional Work Trip & Per Diem Allowance",
-      "description": "Your Nairobi employer sends you on a regional client rollout to Kampala or Dar es Salaam—bringing paid travel per diems and strong leadership visibility.",
+      "description": "Your Nairobi employer sends you on a regional client rollout to Kampala or Dar es Salaam - bringing paid travel per diems and strong leadership visibility.",
       "choices": {
         "A": {
           "label": "Save Unused Per Diem in KES/USD Reserve",
@@ -9769,7 +9769,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "East Africa Regional Hustle Trip & Per Diem Allowance",
-      "description": "For ground: Your Nairobi employer sends you on a regional client rollout to Kampala or Dar es Salaam—bringing paid travel per diems and strong leadership visibility.",
+      "description": "For ground: Your Nairobi employer sends you on a regional client rollout to Kampala or Dar es Salaam - bringing paid travel per diems and strong leadership visibility.",
       "choices": {
         "A": {
           "label": "Hold Unused Per Diem in KES/USD Reserve",
@@ -9789,7 +9789,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "ke_nbo_15_sacco_or_mmf_yield_boost": {
     "en": {
       "title": "Regulated Kenyan Money Market Fund (MMF) Yield Credit",
-      "description": "Parking your emergency KES buffer in a CMA-regulated Kenyan Money Market Fund earns competitive interest—helping offset inflation smoothly.",
+      "description": "Parking your emergency KES buffer in a CMA-regulated Kenyan Money Market Fund earns competitive interest - helping offset inflation smoothly.",
       "choices": {
         "A": {
           "label": "Compound MMF Interest Into Emergency Runway",
@@ -9807,7 +9807,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Regulated Kenyan Money Market Sponsor (MMF) Yield Credit",
-      "description": "Parking your emergency KES buffer in a CMA-regulated Kenyan Money Market Sponsor earns competitive interest—helping offset inflation smoothly.",
+      "description": "Parking your emergency KES buffer in a CMA-regulated Kenyan Money Market Sponsor earns competitive interest - helping offset inflation smoothly.",
       "choices": {
         "A": {
           "label": "Grow MMF Interest Into Emergency Runway",
@@ -9865,7 +9865,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "sg_sin_02_hdb_stamp_duty_and_aircon": {
     "en": {
       "title": "IRAS Tenancy Stamp Duty & Mandatory Quarterly Aircon Servicing",
-      "description": "Singapore residential leases legally require IRAS Stamp Duty within 14 days of signing—and almost every HDB/condo contract mandates quarterly professional aircon servicing with receipts.",
+      "description": "Singapore residential leases legally require IRAS Stamp Duty within 14 days of signing - and almost every HDB/condo contract mandates quarterly professional aircon servicing with receipts.",
       "choices": {
         "A": {
           "label": "Pay IRAS Stamp Duty Online & Split Quarterly Aircon Service",
@@ -9883,7 +9883,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "IRAS Tenancy Stamp Duty & Mandatory Quarterly Aircon Servicing Wahala & Move",
-      "description": "Singapore residential leases legally dey ask for IRAS Stamp Duty within 14 days of signing—and almost every HDB/condo contract mandates quarterly professional aircon servicing with receipts.",
+      "description": "Singapore residential leases legally dey ask for IRAS Stamp Duty within 14 days of signing - and almost every HDB/condo contract mandates quarterly professional aircon servicing with receipts.",
       "choices": {
         "A": {
           "label": "Go pay IRAS Stamp Duty Online & Share Quarterly Aircon Service",
@@ -9941,7 +9941,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "sg_sin_04_mrt_simplygo_and_tropical_rain": {
     "en": {
       "title": "Monsoon Downpours, Grab Surge & MRT Distance-Based Fares",
-      "description": "Sudden equatorial thunderstorms trigger 2x Grab car surges across Singapore—while covered MRT walkways and SimplyGo transit keep commutes dry and cheap.",
+      "description": "Sudden equatorial thunderstorms trigger 2x Grab car surges across Singapore - while covered MRT walkways and SimplyGo transit keep commutes dry and cheap.",
       "choices": {
         "A": {
           "label": "Carry Compact Umbrella & Stick to Covered MRT/Bus Network",
@@ -9959,7 +9959,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Monsoon Downpours, Pick Surge & MRT Distance-Based Fares",
-      "description": "Sudden equatorial thunderstorms trigger 2x Pick car surges across Singapore—while covered MRT walkways and SimplyGo transit keep commutes dry and cheap.",
+      "description": "Sudden equatorial thunderstorms trigger 2x Pick car surges across Singapore - while covered MRT walkways and SimplyGo transit keep commutes dry and cheap.",
       "choices": {
         "A": {
           "label": "Hold Compact Umbrella & Stick to Covered MRT/Bus Network",
@@ -9979,7 +9979,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "sg_sin_05_private_clinic_vs_polyclinic": {
     "en": {
       "title": "Uninsured GP Clinic Visit & Dental Checkup in Singapore",
-      "description": "Foreign residents do not receive Singapore citizen healthcare subsidies—so an unexpected fever, dental filling, or specialist referral requires clear insurance awareness.",
+      "description": "Foreign residents do not receive Singapore citizen healthcare subsidies - so an unexpected fever, dental filling, or specialist referral requires clear insurance awareness.",
       "choices": {
         "A": {
           "label": "Use Employer/University Panel GP Clinic & Verify Cover",
@@ -9997,7 +9997,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Uninsured GP Clinic Waka go & Dental Checkup in Singapore",
-      "description": "Foreign residents no dey get Singapore citizen healthcare subsidies—so an unexpected fever, dental filling, or specialist referral dey ask for clear insurance awareness.",
+      "description": "Foreign residents no dey get Singapore citizen healthcare subsidies - so an unexpected fever, dental filling, or specialist referral dey ask for clear insurance awareness.",
       "choices": {
         "A": {
           "label": "Go use Employer/University Panel GP Clinic & Cross-check well Cover",
@@ -10017,7 +10017,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "sg_sin_06_hdb_landlord_house_rules": {
     "en": {
       "title": "Live-In HDB Landlord 'Light Cooking Only' Rule & Room Switch",
-      "description": "Many live-in HDB room landlords restrict heavy frying or jollof/stew cooking—pushing Nigerian newcomers to either adapt with hawker meals or move to a co-living flat with full kitchen access.",
+      "description": "Many live-in HDB room landlords restrict heavy frying or jollof/stew cooking - pushing Nigerian newcomers to either adapt with hawker meals or move to a co-living flat with full kitchen access.",
       "choices": {
         "A": {
           "label": "Share Full-Cooking Co-Living Flat With Expat Flatmates",
@@ -10035,7 +10035,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Live-In HDB Landlord 'Light Cooking Only' Rule & Room Switch Wahala & Move",
-      "description": "Plenty live-in HDB room landlords restrict heavy frying or jollof/stew cooking—pushing Nigerian new Japa arrivals to either adapt with hawker meals or move to a co-living flat with full kitchen access.",
+      "description": "Plenty live-in HDB room landlords restrict heavy frying or jollof/stew cooking - pushing Nigerian new Japa arrivals to either adapt with hawker meals or move to a co-living flat with full kitchen access.",
       "choices": {
         "A": {
           "label": "Share Full-Cooking Co-Living Flat With Expat Flatmates (Sharp Move)",
@@ -10093,7 +10093,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "sg_sin_08_family_remittance_sgd_ngn": {
     "en": {
       "title": "High-Value SGD → NGN Family Support Transfer",
-      "description": "With the strong Singapore Dollar, family back home requests help for an urgent bill—comparing MAS-licensed digital remittance apps saves steep wire spreads.",
+      "description": "With the strong Singapore Dollar, family back home requests help for an urgent bill - comparing MAS-licensed digital remittance apps saves steep wire spreads.",
       "choices": {
         "A": {
           "label": "Send Fixed Budgeted Transfer via MAS-Licensed Fintech",
@@ -10111,7 +10111,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "High-Value SGD → NGN Family Support Transfer Wahala & Move",
-      "description": "For ground: With the strong Singapore Dollar, family back home requests help for an urgent bill—comparing MAS-licensed digital remittance apps saves steep wire spreads.",
+      "description": "For ground: With the strong Singapore Dollar, family back home requests help for an urgent bill - comparing MAS-licensed digital remittance apps saves steep wire spreads.",
       "choices": {
         "A": {
           "label": "Wire Fixed Budgeted Transfer via MAS-Licensed Fintech",
@@ -10131,7 +10131,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "sg_sin_09_student_16hr_mom_cap": {
     "en": {
       "title": "Student Pass 16-Hour/Week Term Cap & NUS/NTU Campus Role",
-      "description": "Under MOM rules, full-time Student Pass holders at approved Singapore universities may work up to 16 hours/week during term—private-school students face stricter work bans.",
+      "description": "Under MOM rules, full-time Student Pass holders at approved Singapore universities may work up to 16 hours/week during term - private-school students face stricter work bans.",
       "choices": {
         "A": {
           "label": "Take Authorized University TA / Lab Hours (<= 16h/wk)",
@@ -10149,7 +10149,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Student Pass 16-Hour/Week Term Limit & NUS/NTU Campus Role",
-      "description": "Under MOM rules, full-time Student Pass holders at approved Singapore universities fit work up to 16 hours/week during term—private-school students face stricter work bans.",
+      "description": "Under MOM rules, full-time Student Pass holders at approved Singapore universities fit work up to 16 hours/week during term - private-school students face stricter work bans.",
       "choices": {
         "A": {
           "label": "Collect Authorized University TA / Lab Hours (<= 16h/wk)",
@@ -10245,7 +10245,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "sg_sin_12_job_hunter_short_stay_burn": {
     "en": {
       "title": "High Short-Term Co-Living Burn During Final Interview Loops",
-      "description": "Singapore law enforces a 3-month minimum residential lease on private properties (6 months on HDB)—making short-term hotel/serviced-residence stays expensive while waiting for EP approval.",
+      "description": "Singapore law enforces a 3-month minimum residential lease on private properties (6 months on HDB) - making short-term hotel/serviced-residence stays expensive while waiting for EP approval.",
       "choices": {
         "A": {
           "label": "Book Licensed Co-Living Room (3-Month Minimum) in Heartland MRT Zone",
@@ -10263,7 +10263,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "High Short-Term Co-Living Burn During Final Interview Loops Wahala & Move",
-      "description": "For ground: Singapore law enforces a 3-month minimum residential lease on private properties (6 months on HDB)—making short-term hotel/serviced-residence stays expensive while waiting for EP approval.",
+      "description": "For ground: Singapore law enforces a 3-month minimum residential lease on private properties (6 months on HDB) - making short-term hotel/serviced-residence stays expensive while waiting for EP approval.",
       "choices": {
         "A": {
           "label": "Go book Licensed Co-Living Room (3-Month Minimum) in Heartland MRT Zone",
@@ -10283,7 +10283,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "sg_sin_13_worker_low_iras_tax_advantage": {
     "en": {
       "title": "Singapore Low Progressive Tax & No Monthly PAYE Withholding",
-      "description": "Singapore does not deduct monthly income tax from EP salaries (IRAS bills annually in Year 2) and rates are among the lowest globally—meaning you MUST set aside a small tax reserve while enjoying high net cashflow.",
+      "description": "Singapore does not deduct monthly income tax from EP salaries (IRAS bills annually in Year 2) and rates are among the lowest globally - meaning you MUST set aside a small tax reserve while enjoying high net cashflow.",
       "choices": {
         "A": {
           "label": "Automate 8% Monthly IRAS Tax Reserve + High-Yield DBS Savings",
@@ -10301,7 +10301,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Singapore Low Progressive Tax & No Monthly PAYE Withholding Wahala & Move",
-      "description": "Singapore no dey commot monthly income tax from EP salaries (IRAS bills annually in Year 2) and rates are among the lowest globally—meaning you MUST set aside a small tax reserve while enjoying high net cashflow.",
+      "description": "Singapore no dey commot monthly income tax from EP salaries (IRAS bills annually in Year 2) and rates are among the lowest globally - meaning you MUST set aside a small tax reserve while enjoying high net cashflow.",
       "choices": {
         "A": {
           "label": "Fix auto 8% Monthly IRAS Tax Reserve + High-Yield DBS Savings",
@@ -10321,7 +10321,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "sg_sin_14_worker_aws_13th_month_bonus": {
     "en": {
       "title": "Singapore Annual Wage Supplement (AWS / 13th-Month Bonus)",
-      "description": "Many Singapore employers pay a customary Annual Wage Supplement (AWS) or year-end performance bonus—giving your Year-1 SGD buffer a major lift.",
+      "description": "Many Singapore employers pay a customary Annual Wage Supplement (AWS) or year-end performance bonus - giving your Year-1 SGD buffer a major lift.",
       "choices": {
         "A": {
           "label": "Park AWS in Liquid SGD Reserve & Pre-Fund IRAS Tax",
@@ -10339,7 +10339,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Singapore Annual Wage Supplement (AWS / 13th-Month Bonus) Wahala & Move",
-      "description": "Plenty Singapore employers pay a customary Annual Wage Supplement (AWS) or year-end performance bonus—giving your Year-1 SGD buffer a major lift.",
+      "description": "Plenty Singapore employers pay a customary Annual Wage Supplement (AWS) or year-end performance bonus - giving your Year-1 SGD buffer a major lift.",
       "choices": {
         "A": {
           "label": "Keep AWS in Liquid SGD Reserve & Pre-Sponsor IRAS Tax",
@@ -10473,7 +10473,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "nz_akl_03_auckland_groceries_paknsave": {
     "en": {
       "title": "Island Grocery Prices: Pak'nSave Bulk vs. Convenience Shopping",
-      "description": "Because New Zealand is an island nation, imported groceries and fresh produce in winter are notoriously pricey—shopping smart at Pak'nSave and Avondale Sunday Market saves hundreds.",
+      "description": "Because New Zealand is an island nation, imported groceries and fresh produce in winter are notoriously pricey - shopping smart at Pak'nSave and Avondale Sunday Market saves hundreds.",
       "choices": {
         "A": {
           "label": "Shop Avondale Sunday Market + Pak'nSave Weekly Bulk Run",
@@ -10491,7 +10491,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Island Grocery Prices: Pak'nSave Bulk vs. Convenience Shopping Wahala & Move",
-      "description": "As New Zealand is an island nation, imported groceries and fresh produce in winter cost well-well—shopping smart at Pak'nSave and Avondale Sunday Market saves hundreds.",
+      "description": "As New Zealand is an island nation, imported groceries and fresh produce in winter cost well-well - shopping smart at Pak'nSave and Avondale Sunday Market saves hundreds.",
       "choices": {
         "A": {
           "label": "Market-run Avondale Sunday Market + Pak'nSave Weekly Bulk Leave",
@@ -10511,7 +10511,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "nz_akl_04_at_hop_weekly_cap_and_rain": {
     "en": {
       "title": "Auckland AT HOP NZ$50 Weekly Fare Cap & Rainy Commutes",
-      "description": "Auckland Transport's AT HOP card caps weekly bus/train/inner-ferry fares at NZ$50—far cheaper than buying a used car plus WOF, Rego, and Auckland petrol right away.",
+      "description": "Auckland Transport's AT HOP card caps weekly bus/train/inner-ferry fares at NZ$50 - far cheaper than buying a used car plus WOF, Rego, and Auckland petrol right away.",
       "choices": {
         "A": {
           "label": "Register AT HOP Card & Leverage the NZ$50 Weekly Fare Cap",
@@ -10529,7 +10529,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Auckland AT HOP NZ$50 Weekly Fare Limit & Rainy Commutes",
-      "description": "For ground: Auckland Transport's AT HOP card caps weekly bus/train/inner-ferry fares at NZ$50—far cheaper than buying a used car plus WOF, Rego, and Auckland petrol right away.",
+      "description": "For ground: Auckland Transport's AT HOP card caps weekly bus/train/inner-ferry fares at NZ$50 - far cheaper than buying a used car plus WOF, Rego, and Auckland petrol right away.",
       "choices": {
         "A": {
           "label": "Go register AT HOP Card & Leverage the NZ$50 Weekly Fare Limit",
@@ -10549,7 +10549,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "nz_akl_05_damp_winter_flat_dehumidifier": {
     "en": {
       "title": "June–August Wet Auckland Winter & Dehumidifier / Power Bill",
-      "description": "Auckland's rainy Southern Hemisphere winter (June–August) brings chilly dampness inside older timber houses—making a dehumidifier and warm bedding essential for health.",
+      "description": "Auckland's rainy Southern Hemisphere winter (June–August) brings chilly dampness inside older timber houses - making a dehumidifier and warm bedding essential for health.",
       "choices": {
         "A": {
           "label": "Get Kmart Thermal Layers + Energy-Efficient Dehumidifier",
@@ -10567,7 +10567,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "June–August Wet Auckland Winter & Dehumidifier / Power Bill Wahala & Move",
-      "description": "For ground: Auckland's rainy Southern Hemisphere winter (June–August) brings chilly dampness inside older timber houses—making a dehumidifier and warm bedding essential for health.",
+      "description": "For ground: Auckland's rainy Southern Hemisphere winter (June–August) brings chilly dampness inside older timber houses - making a dehumidifier and warm bedding essential for health.",
       "choices": {
         "A": {
           "label": "Buy Kmart Thermal Layers + Energy-Efficient Dehumidifier",
@@ -10625,7 +10625,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "nz_akl_07_nigerian_community_auckland": {
     "en": {
       "title": "Auckland Nigerian Community & 11-Hour Time-Zone Homesickness",
-      "description": "Being 11–12 hours ahead of Lagos means family is asleep when your day peaks—linking up with the warm Nigerian community in Auckland (Mt Roskill / Albany) eases the distance.",
+      "description": "Being 11–12 hours ahead of Lagos means family is asleep when your day peaks - linking up with the warm Nigerian community in Auckland (Mt Roskill / Albany) eases the distance.",
       "choices": {
         "A": {
           "label": "Join Auckland Nigerian Fellowship & Weekend Harbour Walk",
@@ -10643,7 +10643,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Auckland Nigerian Community & 11-Hour Time-Zone Homesickness Wahala & Move",
-      "description": "For ground: Being 11–12 hours ahead of Lagos means family is asleep when your day peaks—linking up with the warm Nigerian community in Auckland (Mt Roskill / Albany) eases the distance.",
+      "description": "For ground: Being 11–12 hours ahead of Lagos means family is asleep when your day peaks - linking up with the warm Nigerian community in Auckland (Mt Roskill / Albany) eases the distance.",
       "choices": {
         "A": {
           "label": "Enter Auckland Nigerian Fellowship & Weekend Harbour Walk",
@@ -10663,7 +10663,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "nz_akl_08_family_remittance_nzd_ngn": {
     "en": {
       "title": "Family Support Transfer From Auckland to Lagos",
-      "description": "Family back home asks for assistance with an urgent bill in Nigeria—comparing low-fee NZD transfer corridors protects your weekly Auckland rent.",
+      "description": "Family back home asks for assistance with an urgent bill in Nigeria - comparing low-fee NZD transfer corridors protects your weekly Auckland rent.",
       "choices": {
         "A": {
           "label": "Send Capped Support via Low-Fee Digital FX Provider",
@@ -10681,7 +10681,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Family Support Transfer From Auckland to Lagos Wahala & Move",
-      "description": "For ground: Family back home asks for assistance with an urgent bill in Nigeria—comparing low-fee NZD transfer corridors protects your weekly Auckland rent.",
+      "description": "For ground: Family back home asks for assistance with an urgent bill in Nigeria - comparing low-fee NZD transfer corridors protects your weekly Auckland rent.",
       "choices": {
         "A": {
           "label": "Wire Capped Support via Low-Fee Digital FX Provider",
@@ -10739,7 +10739,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "nz_akl_10_student_summer_holiday_fulltime": {
     "en": {
       "title": "Scheduled University Break Full-Time Work Sprint",
-      "description": "During scheduled New Zealand university breaks, eligible full-time students can legally work full-time hours at or above NZ's strong adult minimum wage (NZ$23+/hr)—supercharging savings.",
+      "description": "During scheduled New Zealand university breaks, eligible full-time students can legally work full-time hours at or above NZ's strong adult minimum wage (NZ$23+/hr) - supercharging savings.",
       "choices": {
         "A": {
           "label": "Work Full-Time Break Shifts & Bank Surplus Into Rent Reserve",
@@ -10757,7 +10757,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Scheduled University Break Full-Time Hustle Sprint",
-      "description": "During scheduled New Zealand university breaks, eligible full-time students fit legally work full-time hours at or above NZ's strong adult minimum wage (NZ$23+/hr)—supercharging savings.",
+      "description": "During scheduled New Zealand university breaks, eligible full-time students fit legally work full-time hours at or above NZ's strong adult minimum wage (NZ$23+/hr) - supercharging savings.",
       "choices": {
         "A": {
           "label": "Hustle Full-Time Break Shifts & Keep Surplus Into Take Reserve",
@@ -10777,7 +10777,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "nz_akl_11_job_hunter_aewv_accredited_filter": {
     "en": {
       "title": "Accredited Employer Work Visa (AEWV) & Kiwi Experience Filter",
-      "description": "To sponsor a skilled migrant in New Zealand, an employer must be INZ-Accredited with an approved Job Check—filtering your Auckland job hunt early saves months of frustration.",
+      "description": "To sponsor a skilled migrant in New Zealand, an employer must be INZ-Accredited with an approved Job Check - filtering your Auckland job hunt early saves months of frustration.",
       "choices": {
         "A": {
           "label": "Check INZ Accredited Employer Tool Before Every Application",
@@ -10795,7 +10795,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Accredited Employer Hustle Visa (AEWV) & Kiwi Experience Sort",
-      "description": "To sponsor a skilled migrant in New Zealand, an employer gats be INZ-Accredited with an approved Job Cross-check—filtering your Auckland job hunt early saves months of frustration.",
+      "description": "To sponsor a skilled migrant in New Zealand, an employer gats be INZ-Accredited with an approved Job Cross-check - filtering your Auckland job hunt early saves months of frustration.",
       "choices": {
         "A": {
           "label": "Cross-check INZ Accredited Employer Tool Before Every single Application",
@@ -10891,7 +10891,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
   "nz_akl_14_worker_green_list_bonus_review": {
     "en": {
       "title": "Annual Salary Band Review & Relocation Settling Reimbursement",
-      "description": "Following a strong first 6 months in Auckland, your employer processes a settling-in reimbursement or mid-year performance bonus—lifting your NZD reserve.",
+      "description": "Following a strong first 6 months in Auckland, your employer processes a settling-in reimbursement or mid-year performance bonus - lifting your NZD reserve.",
       "choices": {
         "A": {
           "label": "Save Bonus Straight Into High-Interest NZ Term/Notice Account",
@@ -10909,7 +10909,7 @@ export const SCENARIO_TRANSLATIONS: Record<string, BilingualScenarioEntry> = {
     },
     "pg": {
       "title": "Annual Salary Band Check & Relocation Settling Reimbursement",
-      "description": "For ground: Following a strong first 6 months in Auckland, your employer processes a settling-in reimbursement or mid-year performance bonus—lifting your NZD reserve.",
+      "description": "For ground: Following a strong first 6 months in Auckland, your employer processes a settling-in reimbursement or mid-year performance bonus - lifting your NZD reserve.",
       "choices": {
         "A": {
           "label": "Hold Bonus Straight Into High-Interest NZ Term/Notice Account",

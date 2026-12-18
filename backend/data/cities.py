@@ -544,7 +544,7 @@ DEMO_PRESETS: List[DemoPreset] = [
     DemoPreset(
         id="preset_manchester_student",
         badge="🇬🇧 UK Study Visa",
-        title="Student in Manchester — ₦18M",
+        title="Student in Manchester - ₦18M",
         subtitle="20-hr work cap vs. winter heating & rent burn",
         destination="manchester",
         starting_naira=18_000_000,
@@ -554,7 +554,7 @@ DEMO_PRESETS: List[DemoPreset] = [
     DemoPreset(
         id="preset_toronto_hunter",
         badge="🇨🇦 Express Entry / OWP",
-        title="Job Hunter in Toronto — ₦25M",
+        title="Job Hunter in Toronto - ₦25M",
         subtitle="Racing C$2,040/mo burn vs. 'Canadian Experience'",
         destination="toronto",
         starting_naira=25_000_000,
@@ -564,7 +564,7 @@ DEMO_PRESETS: List[DemoPreset] = [
     DemoPreset(
         id="preset_berlin_worker",
         badge="🇩🇪 EU Blue Card",
-        title="Skilled Worker in Berlin — ₦14M",
+        title="Skilled Worker in Berlin - ₦14M",
         subtitle="3-month Kaution crunch + Tax Class VI + Pidgin mode",
         destination="berlin",
         starting_naira=14_000_000,
@@ -895,7 +895,7 @@ def _split_destination_parts(query: str) -> Tuple[List[str], List[str]]:
     Split a raw destination string into display-friendly raw parts and normalized parts.
     Supports comma, semicolon, slash, pipe, and spaced-dash delimiters.
     """
-    unified = re.sub(r"\s+[-–—]\s+|[;/|]", ",", query.strip())
+    unified = re.sub(r"\s+[-– - ]\s+|[;/|]", ",", query.strip())
     raw_parts: List[str] = []
     norm_parts: List[str] = []
     for chunk in unified.split(","):
@@ -1202,11 +1202,11 @@ def get_fallback_shock_event(
             "brain_en": f"Factoring NGN/{profile.currency_code} Volatility • Diaspora Remittance Pressure • Month {month}",
             "brain_pg": f"NGN/{profile.currency_code} FX Swing • Home Support Pressure • Month {month}",
             "nar_en": (
-                f"Your WhatsApp rings at 2 AM — an urgent family hospital deposit is needed back in Nigeria. "
+                f"Your WhatsApp rings at 2 AM - an urgent family hospital deposit is needed back in Nigeria. "
                 f"Everyone assumes that because you just landed in {country}, you're already printing {profile.currency_code}."
             ),
             "nar_pg": (
-                f"WhatsApp call enter 2 AM — urgent hospital deposit show for house for Naija. "
+                f"WhatsApp call enter 2 AM - urgent hospital deposit show for house for Naija. "
                 f"Everybody believe say since you don enter {country}, you don dey pluck {profile.currency_code} for tree."
             ),
             "choices": [

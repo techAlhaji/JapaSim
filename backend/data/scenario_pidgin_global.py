@@ -15,7 +15,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'nl_ams_02_mandatory_zorgverzekering': {
         'title': 'Mandatory Dutch Health Insurance (Zorgverzekering) Back-Billing Wahala & Move',
-        'description': 'Under Dutch Zorgverzekeringswet, residents who work in the Netherlands gats buy basic Dutch health insurance within 4 months of arrival—billed retroactively to your registration date with a €385 annual Eigen Risico deductible.',
+        'description': 'Under Dutch Zorgverzekeringswet, residents who work in the Netherlands gats buy basic Dutch health insurance within 4 months of arrival - billed retroactively to your registration date with a €385 annual Eigen Risico deductible.',
         'choices': {
             'A': {'label': 'Sign up Sharp-sharp & Go apply for Zorgtoeslag Allowance', 'summary': 'Dey block CAK penalty fines and offsets part of premiums if eligible.'},
             'B': {'label': 'Pick Higher Voluntary Deductible for Lower Premium', 'summary': 'Dey cut monthly outflow but raises risk if a hospital visit occurs.'},
@@ -51,7 +51,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'nl_ams_06_municipal_water_waste_tax': {
         'title': 'Waternet & Gemeente Waste Tax Annual Assessment Wahala & Move',
-        'description': 'Amsterdam tenants receive annual municipal waste (afvalstoffenheffing) and regional Waternet water-board tax bills—often surprising first-year new Japa arrivals.',
+        'description': 'Amsterdam tenants receive annual municipal waste (afvalstoffenheffing) and regional Waternet water-board tax bills - often surprising first-year new Japa arrivals.',
         'choices': {
             'A': {'label': 'Ask for Kwijtschelding Waiver or 10-Month Channel Debit', 'summary': 'Na so e go be: low-income students/hunters may qualify for remission or easy instalments.'},
             'B': {'label': 'Go pay Full Annual Tax Notice Sharp-sharp', 'summary': 'Dey clear obligation cleanly with a lump-sum cash hit.'},
@@ -78,7 +78,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'nl_ams_09_student_16hr_twv_cap': {
         'title': 'Non-EU Student 16-Hour/Week Limit & Employer TWV Permit',
-        'description': 'Non-EU students in the Netherlands fit work at most 16 hours per week during term—and employers must first secure a UWV work permit (TWV), causing many cafes to turn away non-EU applicants.',
+        'description': 'Non-EU students in the Netherlands fit work at most 16 hours per week during term - and employers must first secure a UWV work permit (TWV), causing many cafes to turn away non-EU applicants.',
         'choices': {
             'A': {'label': 'Face University TA Roles & Delivery Platforms Familiar With TWV', 'summary': 'Dey keep student visa 100% compliant while unlocking steady income.'},
             'B': {'label': 'Go register as Freelance ZZP Student (No TWV Required)', 'summary': 'Opens flexible projects while wey dey ask for clean BTW/tax filing.'},
@@ -87,7 +87,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'nl_ams_10_student_tuition_ind_bsa': {
         'title': 'University Institutional Tuition Instalment & MoMi 50% Credit Rule Wahala & Move',
-        'description': 'Under Dutch Modern Migration Policy (MoMi), non-EU students gats pass at least 50% of annual ECTS credits to retain their IND study permit—just as the next tuition instalment falls due.',
+        'description': 'Under Dutch Modern Migration Policy (MoMi), non-EU students gats pass at least 50% of annual ECTS credits to retain their IND study permit - just as the next tuition instalment falls due.',
         'choices': {
             'A': {'label': 'Clear Tuition Instalment on Plan & Prioritize Core Exams', 'summary': 'Dey protect both IND MoMi compliance and academic standing.'},
             'B': {'label': 'Go book Student Counsellor & Spread Fee via Channel Debit', 'summary': 'Dey balance cash pressure and safeguards study progress.'},
@@ -96,7 +96,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'nl_ams_11_job_hunter_zoekjaar_sponsor_filter': {
         'title': 'IND Recognised Sponsor Sort During Amsterdam Job Hunt',
-        'description': 'Plenty Dutch SMEs decline non-EU applicants because they are not on the IND Public Go register of Recognised Sponsors—narrowing your search to registered multinationals and scale-ups.',
+        'description': 'Plenty Dutch SMEs decline non-EU applicants because they are not on the IND Public Go register of Recognised Sponsors - narrowing your search to registered multinationals and scale-ups.',
         'choices': {
             'A': {'label': 'Sort Applications Exclusively to IND Recognised Sponsors', 'summary': 'Dey save months of dead-end interviews and lifts callback quality.'},
             'B': {'label': 'Put money for Dutch A2 Language Evening Class + Tech Meetups', 'summary': 'Na so e go be: expands eligible Amsterdam roles at a modest upfront fee.'},
@@ -114,7 +114,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'nl_ams_13_worker_30_percent_ruling_grant': {
         'title': 'Sharp Win: Belastingdienst Expat 30% Tax Ruling Approved!',
-        'description': "Your Dutch employer's joint application to the Belastingdienst for the Dutch expat tax facility (30% ruling) don approve—boosting your monthly net EUR take-home pay well-well.",
+        'description': "Your Dutch employer's joint application to the Belastingdienst for the Dutch expat tax facility (30% ruling) don approve - boosting your monthly net EUR take-home pay well-well.",
         'choices': {
             'A': {'label': 'Channel Full Tax Windfall Into EUR Emergency Reserve', 'summary': 'Dey build strong multi-month survival cushion sharp-sharp.'},
             'B': {'label': 'Share Gains Between Reserve & Lagos Family Support', 'summary': 'Dey balance personal security with family goodwill.'},
@@ -123,7 +123,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'nl_ams_14_worker_kennismigrant_probation': {
         'title': 'Kennismigrant 2-Month Proeftijd Probation & Vakantiegeld Bonus Wahala & Move',
-        'description': "For ground: Clearing your Dutch contract's statutory probation (proeftijd) locks in your Highly Skilled Migrant status—and qualifies you for the customary May 8% holiday allowance (vakantiegeld).",
+        'description': "For ground: Clearing your Dutch contract's statutory probation (proeftijd) locks in your Highly Skilled Migrant status - and qualifies you for the customary May 8% holiday allowance (vakantiegeld).",
         'choices': {
             'A': {'label': 'Keep Vakantiegeld Straight Into Relocation Buffer', 'summary': 'Dey make strong financial resilience for the rest of Year 1.'},
             'B': {'label': 'Go use Bonus for Channel Flight Home or Family Support', 'summary': 'Dey lift morale well-well while keeping monthly budget intact.'},
@@ -150,7 +150,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'fr_par_02_garant_visale_housing_hurdle': {
         'title': "Parisian 'Dossier de Location' & French Guarantor Requirement Wahala & Move",
-        'description': "Paris landlords rarely accept foreign bank statements without a France-based guarantor (Garant) or Action Logement's free Visale guarantee—pushing new Japa arrivals toward paid guarantor services or outer-zone studios.",
+        'description': "Paris landlords rarely accept foreign bank statements without a France-based guarantor (Garant) or Action Logement's free Visale guarantee - pushing new Japa arrivals toward paid guarantor services or outer-zone studios.",
         'choices': {
             'A': {'label': 'Go apply for Free Action Logement Visale Guarantee', 'summary': 'Replaces a French guarantor at €0 fee for eligible new Japa arrivals.'},
             'B': {'label': 'Go pay Commercial Guarantor Service (Garantme / Smartgarant)', 'summary': 'Dey open private Paris apartments faster for an upfront fee.'},
@@ -159,7 +159,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'fr_par_03_caf_apl_housing_aid': {
         'title': 'Sharp Win: CAF Housing Allowance (APL / ALS) Approved!',
-        'description': "For ground: France's Caisse d'Allocations Familiales (CAF) approves your housing aid application for your legal Paris lease—crediting recurring monthly rent relief directly to your French RIB account.",
+        'description': "For ground: France's Caisse d'Allocations Familiales (CAF) approves your housing aid application for your legal Paris lease - crediting recurring monthly rent relief directly to your French RIB account.",
         'choices': {
             'A': {'label': 'Hold CAF Credit Strictly Dedicated to Take Reserve', 'summary': 'Na so e go be: locks in lower effective Paris housing burn for 6 months.'},
             'B': {'label': 'Go use CAF Relief to Step up Groceries & Warm Winter Food', 'summary': 'Na so e go be: improves wellbeing and nutrition while staying balanced.'},
@@ -204,7 +204,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'fr_par_08_french_language_admin_barrier': {
         'title': 'French-Only Prefecture & Keep Correspondence Friction',
-        'description': 'Your French bank and prefecture send registered letters (lettre recommandée) entirely in formal French—wey dey ask for certified translations or rapid French-language upskilling.',
+        'description': 'Your French bank and prefecture send registered letters (lettre recommandée) entirely in formal French - wey dey ask for certified translations or rapid French-language upskilling.',
         'choices': {
             'A': {'label': 'Sign up in Subsidized Mairie de Paris Evening French Course', 'summary': 'Dey build long-term independence at minimal municipal cost.'},
             'B': {'label': 'Go pay Sworn Translator (Traducteur Assermenté) for Key Docs', 'summary': 'Dey clear urgent prefecture files cleanly.'},
@@ -213,7 +213,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'fr_par_09_student_cvec_and_crous_meals': {
         'title': 'Annual CVEC Student Levy & CROUS €3.30 Campus Meals Wahala & Move',
-        'description': 'Enrolling at a French university dey ask for paying the annual CVEC student-life contribution (~€103)—which unlocks subsidized €3.30 CROUS hot lunches across Paris campuses.',
+        'description': 'Enrolling at a French university dey ask for paying the annual CVEC student-life contribution (~€103) - which unlocks subsidized €3.30 CROUS hot lunches across Paris campuses.',
         'choices': {
             'A': {'label': 'Go pay CVEC Early & Turn on Izly Card for €3.30 CROUS Meals', 'summary': 'Dey keep daily student lunches affordable and nutritious.'},
             'B': {'label': 'Go pay CVEC & Batch-Pack Groceries at Home', 'summary': 'Na so e go be: steady savings with more evening prep time.'},
@@ -222,7 +222,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'fr_par_10_student_964hr_cap_and_stage': {
         'title': 'French Student 964-Hour/Year Limit & Paid Internship (Stage) Wahala & Move',
-        'description': 'For ground: French student visas permit up to 964 hours/year of part-time work—and mandatory internships longer than 2 months carry a statutory minimum monthly gratification (~€600+).',
+        'description': 'For ground: French student visas permit up to 964 hours/year of part-time work - and mandatory internships longer than 2 months carry a statutory minimum monthly gratification (~€600+).',
         'choices': {
             'A': {'label': 'Secure Paid Corporate Stage With 50% Navigo Reimbursement (Sharp Move)', 'summary': 'Dey add lawful income and French work experience.'},
             'B': {'label': 'Hold Flexible Campus/Tutoring Hours Below 964h Limit', 'summary': 'Dey protect dissertation grades with steady earnings.'},
@@ -231,7 +231,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'fr_par_11_job_hunter_cdi_vs_cdd_filter': {
         'title': 'French CDI vs. CDD Hiring Wall & B2 French Interview Test Wahala & Move',
-        'description': 'For ground: Permanent French CDI contracts come with strong worker protections, making employers cautious—especially when work authorization change-of-status or B2 French fluency is required.',
+        'description': 'For ground: Permanent French CDI contracts come with strong worker protections, making employers cautious - especially when work authorization change-of-status or B2 French fluency is required.',
         'choices': {
             'A': {'label': 'Face Station F Startups & English-First Tech Multinationals', 'summary': 'Na so e go be: dramatically improves interview-to-offer conversion.'},
             'B': {'label': 'Collect TCF/DELF B2 Prep As Working Short CDD Missions', 'summary': 'Na so e go be: bridges income while upgrading French credentials.'},
@@ -240,7 +240,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'fr_par_12_job_hunter_auto_entrepreneur_bridge': {
         'title': 'Interim Freelance & Delivery Shift Income Dip in August Wahala & Move',
-        'description': 'Paris slows well-well in August as corporate hiring managers leave on annual congés payés holidays—stalling final interview rounds for 3 weeks.',
+        'description': 'Paris slows well-well in August as corporate hiring managers leave on annual congés payés holidays - stalling final interview rounds for 3 weeks.',
         'choices': {
             'A': {'label': 'Pick August Hospitality/Tourism Event Shifts', 'summary': 'Na so e go be: bridges August rent while hiring managers return in September.'},
             'B': {'label': 'Cut down Non-Essential Flex & Refine Portfolio for La Rentrée', 'summary': 'Na so e go be: positions you first in line for September hiring surge.'},
@@ -249,7 +249,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'fr_par_13_worker_passeport_talent_periode_essai': {
         'title': "Cadre 4-Month Période d'Essai & 50% Navigo + Tickets Restaurant Wahala & Move",
-        'description': 'For ground: In France, employers legally reimburse 50% of your monthly Navigo transit pass and often provide subsidized Tickets Restaurant meal vouchers—softening Paris living costs during probation.',
+        'description': 'For ground: In France, employers legally reimburse 50% of your monthly Navigo transit pass and often provide subsidized Tickets Restaurant meal vouchers - softening Paris living costs during probation.',
         'choices': {
             'A': {'label': 'Drop Navigo Receipt to HR & Go use Swile Meal Card for Groceries', 'summary': 'Dey collect every lawful EUR of employer commuter and food subsidy.'},
             'B': {'label': 'Collect Navigo 50% Only & Bring Home-Cooked Lunch', 'summary': 'Dey keep budget steady with lighter admin.'},
@@ -258,7 +258,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'fr_par_14_worker_prelevement_a_la_source': {
         'title': 'Default Neutral Tax Rate (Taux Neutre) on First Paris Payslips Wahala & Move',
-        'description': 'Before your French tax ID (Numéro Fiscal) don come out by impots.gouv.fr, payroll withholds at the default single-earner taux neutre—temporarily trimming your early net pay.',
+        'description': 'Before your French tax ID (Numéro Fiscal) don come out by impots.gouv.fr, payroll withholds at the default single-earner taux neutre - temporarily trimming your early net pay.',
         'choices': {
             'A': {'label': 'Ask for Numéro Fiscal at Local SIP Tax Office Early', 'summary': 'Na so e go be: corrects withholding rate promptly and speeds up refund.'},
             'B': {'label': 'Wait make Annual Spring Tax Declaration Reconciliation', 'summary': 'Na so e go be: simple, though excess tax sits with the treasury until next year.'},
@@ -276,7 +276,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'fi_hel_01_dvv_henkilotunnus_setup': {
         'title': 'DVV Personal Identity Code (Henkilötunnus) & Strong Keep ID',
-        'description': 'In Finland, nearly every digital service—from Vero tax cards to Kela and lease signing—dey ask for Finnish strong banking credentials (Tunnistautuminen), which depend on DVV registration and a Police ID card.',
+        'description': 'In Finland, nearly every digital service - from Vero tax cards to Kela and lease signing - dey ask for Finnish strong banking credentials (Tunnistautuminen), which depend on DVV registration and a Police ID card.',
         'choices': {
             'A': {'label': 'Go book International House Helsinki One-Stop Waka go + Police ID', 'summary': 'Dey open DVV, Vero tax card, and Finnish strong bank ID fastest.'},
             'B': {'label': 'Go use Foreign Fintech Card As Waiting Months for Local Keep', 'summary': 'Na so e go be: works for groceries but delays local strong authentication.'},
@@ -285,7 +285,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'fi_hel_02_arctic_winter_gear_subzero': {
         'title': 'Sub-Zero -18°C Helsinki Winter & Ice-Grip Boots Wahala & Move',
-        'description': "Helsinki's icy coastal wind and -15°C to -20°C cold snaps dey ask for thermal merino layers, insulated parka, and slip-resistant winter boots—light coats from Lagos no go survive a single tram wait.",
+        'description': "Helsinki's icy coastal wind and -15°C to -20°C cold snaps dey ask for thermal merino layers, insulated parka, and slip-resistant winter boots - light coats from Lagos no go survive a single tram wait.",
         'choices': {
             'A': {'label': 'Market-run UFF / Fida Second-Hand Parka + New Ice-Grip Boots', 'summary': 'Dey keep you warm and safe at half retail price.'},
             'B': {'label': 'Go buy Brand-New Nordic Thermal Kit at Kamppi Mall', 'summary': 'Top warmth sharp-sharp with a steeper EUR hit.'},
@@ -312,7 +312,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'fi_hel_05_hsl_zone_ticket_inspection': {
         'title': 'HSL AB vs. ABC Commuter Zone & €100 Inspection Fine Wahala & Move',
-        'description': "For ground: Helsinki's HSL transit network uses open honor-system boarding—crossing from Zone B into Zone C (Vantaa/Airport) on an AB ticket triggers an automatic €100 penalty fare if inspected.",
+        'description': "For ground: Helsinki's HSL transit network uses open honor-system boarding - crossing from Zone B into Zone C (Vantaa/Airport) on an AB ticket triggers an automatic €100 penalty fare if inspected.",
         'choices': {
             'A': {'label': 'Fix Auto-Renew HSL App Season Ticket With Zone Alerts', 'summary': 'Dey avoid €100 penalty fares and lowers per-ride cost.'},
             'B': {'label': 'Go buy Extension Ticket on HSL App Whenever Crossing to Zone C', 'summary': 'Go pay-as-you-go discipline keeps fares accurate.'},
@@ -357,7 +357,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'fi_hel_10_student_30hr_cap_and_tuition': {
         'title': 'Non-EU Tuition Scholarship Cross-check & 30-Hour/Week Average Hustle Limit',
-        'description': 'Finland allows non-EU students up to an average of 30 hours/week of work—but keeping your university tuition waiver dey ask for completing 55–60 ECTS credits per academic year.',
+        'description': 'Finland allows non-EU students up to an average of 30 hours/week of work - but keeping your university tuition waiver dey ask for completing 55–60 ECTS credits per academic year.',
         'choices': {
             'A': {'label': 'Limit Part-Time Shifts During Exam Months to Protect 55 ECTS', 'summary': 'Na so e go be: safeguards multi-thousand-euro tuition waiver.'},
             'B': {'label': 'Collect Paid University Research Assistantship', 'summary': 'Na so e go be: aligns income directly with degree credits.'},
@@ -366,7 +366,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'fi_hel_11_job_hunter_hidden_job_market': {
         'title': "Finland's Hidden Job Market & TE-Palvelut Employment Support Wahala & Move",
-        'description': 'Plenty Finnish roles dey fill through referrals rather than public ads, and non-Finnish speakers face tough competition—making Maria 01 tech networking and Helsinki Employment Services essential.',
+        'description': 'Plenty Finnish roles dey fill through referrals rather than public ads, and non-Finnish speakers face tough competition - making Maria 01 tech networking and Helsinki Employment Services essential.',
         'choices': {
             'A': {'label': 'Go register With Helsinki Employment Services & Network at Maria 01', 'summary': 'Na so e go be: opens free coaching, Finnish classes, and startup referrals.'},
             'B': {'label': 'Collect Part-Time Logistics/Warehouse Shifts As Applying', 'summary': 'Dey protect EUR bankroll during longer search.'},
@@ -375,7 +375,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'fi_hel_12_job_hunter_migri_income_threshold': {
         'title': 'Migri Permit Renewal Income Threshold Pressure Wahala & Move',
-        'description': "Renewing a Finnish work or job-seeker residence permit dey ask for meeting Migri's strict monthly income or savings threshold—pushing you to lock in a formal contract before renewal.",
+        'description': "Renewing a Finnish work or job-seeker residence permit dey ask for meeting Migri's strict monthly income or savings threshold - pushing you to lock in a formal contract before renewal.",
         'choices': {
             'A': {'label': 'Pack Enter Finland Renewal Dossier & Secure Formal Hours', 'summary': 'Dey keep permit renewal smooth and compliant.'},
             'B': {'label': 'Go book Legal/Union Contract Check Before Signing Offer', 'summary': 'Na so e go be: verifies salary meets Finnish collective agreement (TES) rules.'},
@@ -438,7 +438,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'qa_doh_04_summer_45c_ac_and_taxi_surge': {
         'title': '45°C Doha Summer Heatwave, Cooling Bills & Karwa/Uber Reliance Wahala & Move',
-        'description': 'For ground: From June to September, daytime temperatures in Doha exceed 44°C with high humidity—making even 10-minute walks tough and pushing up AC electricity and ride-hailing spend.',
+        'description': 'For ground: From June to September, daytime temperatures in Doha exceed 44°C with high humidity - making even 10-minute walks tough and pushing up AC electricity and ride-hailing spend.',
         'choices': {
             'A': {'label': 'Go use Air-Conditioned Doha Metro + Free Metrolink Feeder Buses', 'summary': 'Dey keep summer commute cool for just QR 2 per metro trip.'},
             'B': {'label': 'Fix AC to 24°C Eco Mode & Market-run Late Evenings', 'summary': 'Dey balance comfort with controlled Kahramaa bills.'},
@@ -501,7 +501,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'qa_doh_11_job_hunter_visit_visa_extension': {
         'title': 'Waka go-to-Hustle Sponsorship Conversion & Visa Extension Fee',
-        'description': 'Job hunting in Doha dey ask for securing a licensed Qatari employer sponsor before your entry/visit stay expires—extending stay or doing a visa run carries real QAR costs.',
+        'description': 'Job hunting in Doha dey ask for securing a licensed Qatari employer sponsor before your entry/visit stay expires - extending stay or doing a visa run carries real QAR costs.',
         'choices': {
             'A': {'label': 'Renew Legally on Hayya/MOI Portal & Face Tier-1 Sponsors', 'summary': 'Na so e go be: maintains spotless immigration record while closing interviews.'},
             'B': {'label': 'Yarn well for Fast-Track Employment Offer With Channel QID Transfer', 'summary': 'Dey commot visa-extension burn sharp-sharp.'},
@@ -519,7 +519,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'qa_doh_13_worker_wps_probation_protection': {
         'title': 'Qatar Wage Protection System (WPS) & 6-Month Probation Cross-check',
-        'description': "Under Qatar's Wage Protection System (WPS), salaries gats land electronically into a Qatari bank account on time—and passing probation unlocks full end-of-service gratuity accrual.",
+        'description': "Under Qatar's Wage Protection System (WPS), salaries gats land electronically into a Qatari bank account on time - and passing probation unlocks full end-of-service gratuity accrual.",
         'choices': {
             'A': {'label': 'Cross-check well WPS Salary Transfers & Contract Registered on ADLSA', 'summary': 'Dey protect all statutory labour rights and gratuity.'},
             'B': {'label': 'Grow Cross-Team Visibility During 6-Month Probation', 'summary': 'Dey make strong long-term career trajectory in Doha.'},
@@ -528,7 +528,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'qa_doh_14_worker_annual_flight_allowance': {
         'title': 'Employer Housing/Transport Allowance & Annual Home Ticket Wahala & Move',
-        'description': 'For ground: Your Doha employment package includes an annual return ticket allowance to Lagos (LOS) or housing-furnishing reimbursement—providing a welcome QAR windfall.',
+        'description': 'For ground: Your Doha employment package includes an annual return ticket allowance to Lagos (LOS) or housing-furnishing reimbursement - providing a welcome QAR windfall.',
         'choices': {
             'A': {'label': 'Collect cash Allowance Into QAR/USD Emergency Savings', 'summary': 'Dey max out financial security for Year 2.'},
             'B': {'label': 'Go book Channel Qatar Airways Trip Home to Waka go Family', 'summary': 'Na so e go be: huge emotional recharge with zero salary dent.'},
@@ -537,7 +537,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'qa_doh_15_doha_family_remittance_rate': {
         'title': 'QAR-to-NGN Remittance Corridor & Family Support Wahala & Move',
-        'description': 'For ground: Relatives in Nigeria celebrate your Doha move and request support for a family project—comparing licensed exchange houses (Al Fardan / Alfardan / fintech) saves steep fees.',
+        'description': 'For ground: Relatives in Nigeria celebrate your Doha move and request support for a family project - comparing licensed exchange houses (Al Fardan / Alfardan / fintech) saves steep fees.',
         'choices': {
             'A': {'label': 'Wire a Capped, Planned Amount via Licensed Low-Fee Exchange', 'summary': 'Dey support loved ones while keeping your QAR runway intact.'},
             'B': {'label': 'Wire Larger Unplanned Transfer Sharp-sharp', 'summary': 'Na so e go be: eases family urgency while shrinking Doha buffer.'},
@@ -573,7 +573,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'za_jnb_04_gautrain_vs_ehailing_commute': {
         'title': 'Sandton / Midrand Commute: Gautrain Gold Card vs. Daily Uber Wahala & Move',
-        'description': 'Johannesburg wide well and private safety matters—relying on daily Bolt/Uber rides between Midrand, Rosebank, and Sandton sharp-sharp exceeds a structured Gautrain pass.',
+        'description': 'Johannesburg wide well and private safety matters - relying on daily Bolt/Uber rides between Midrand, Rosebank, and Sandton sharp-sharp exceeds a structured Gautrain pass.',
         'choices': {
             'A': {'label': 'Top up 44-Trip Gautrain Commuter Pass + Feeder Bus', 'summary': 'Na so e go be: safe, punctual commute at controlled monthly ZAR cost.'},
             'B': {'label': 'Share Carpool With Trusted Estate Colleagues', 'summary': 'Dey cut transport spend and builds workplace community.'},
@@ -591,7 +591,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'za_jnb_06_highveld_winter_cold_snap': {
         'title': 'June–July Highveld Frosty Nights & Prepaid Heater Spike Wahala & Move',
-        'description': "For ground: At 1,750m altitude, Johannesburg's dry June–July winter nights drop near 1°C inside uninsulated tiled flats—driving up prepaid electricity token purchases.",
+        'description': "For ground: At 1,750m altitude, Johannesburg's dry June–July winter nights drop near 1°C inside uninsulated tiled flats - driving up prepaid electricity token purchases.",
         'choices': {
             'A': {'label': 'Go buy Electric Blanket, Thick Duvet & Fleece Layers', 'summary': 'Dey keep warm cheaply without burning prepaid electricity units.'},
             'B': {'label': 'Leave Oil-Fin Heater Only in Evening Hours', 'summary': 'Na so e go be: comfortable with moderate prepaid electricity rise.'},
@@ -609,7 +609,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'za_jnb_08_family_remittance_zar_ngn': {
         'title': 'Urgent Family Transfer Back to Lagos (ZAR → NGN) Wahala & Move',
-        'description': 'For ground: Family back home requests urgent help with school fees or medical bills—comparing licensed South African ADLA remittance providers saves steep bank wire charges.',
+        'description': 'For ground: Family back home requests urgent help with school fees or medical bills - comparing licensed South African ADLA remittance providers saves steep bank wire charges.',
         'choices': {
             'A': {'label': 'Wire Budgeted Amount via Licensed Low-Fee Remittance App', 'summary': 'Dey protect local rent while helping family reliably.'},
             'B': {'label': 'Wire Full Requested Sum Sharp-sharp', 'summary': 'Dey choke your Joburg monthly reserve.'},
@@ -618,7 +618,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'za_jnb_09_student_wits_uj_20hr_cap': {
         'title': 'South African Study Visa 20-Hour/Week Limit & Campus Tutoring',
-        'description': 'For ground: Higher-education study visa holders in South Africa are legally permitted up to 20 hours/week of part-time work—making Wits/UJ tutoring or lab assistantships ideal compliant income.',
+        'description': 'For ground: Higher-education study visa holders in South Africa are legally permitted up to 20 hours/week of part-time work - making Wits/UJ tutoring or lab assistantships ideal compliant income.',
         'choices': {
             'A': {'label': 'Go apply for Wits/UJ Department Tutoring Within 20h/wk Limit', 'summary': 'Dey add lawful ZAR income and builds academic references.'},
             'B': {'label': 'Collect Weekend Retail Shifts Within Legal Hours', 'summary': 'Na so e go be: steady cash with slightly more fatigue.'},
@@ -663,7 +663,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'za_jnb_14_worker_13th_cheque_bonus': {
         'title': 'Annual Performance Bonus / 13th Cheque & SARS Tax Planning Wahala & Move',
-        'description': 'For ground: Strong delivery during your first Johannesburg year earns a corporate performance bonus—giving you a major ZAR cushion heading into Year 2.',
+        'description': 'For ground: Strong delivery during your first Johannesburg year earns a corporate performance bonus - giving you a major ZAR cushion heading into Year 2.',
         'choices': {
             'A': {'label': 'Hold Bonus in High-Yield ZAR/USD Reserve Account', 'summary': 'Na so e go be: locks in strong Year-2 financial security.'},
             'B': {'label': 'Sponsor Channel Flight Home to Lagos & Hold Rest in Savings', 'summary': 'Na so e go be: celebrates survival with family responsibly.'},
@@ -690,7 +690,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'ke_nbo_02_sha_health_registration': {
         'title': 'Social Health Authority (SHA) Registration & Clinic Waka go',
-        'description': 'For ground: Kenya transitioned from NHIF to the Social Health Authority (SHA)—registering early ensures coverage at accredited Nairobi hospitals when seasonal flu or altitude fatigue strikes.',
+        'description': 'For ground: Kenya transitioned from NHIF to the Social Health Authority (SHA) - registering early ensures coverage at accredited Nairobi hospitals when seasonal flu or altitude fatigue strikes.',
         'choices': {
             'A': {'label': 'Go register on SHA Portal & Go use Accredited Nairobi Clinic', 'summary': 'Dey keep healthcare compliant and affordable.'},
             'B': {'label': 'Go pay Cash at Private Westlands / Kilimani Clinic', 'summary': 'Na so e go be: fast care at higher immediate KES outlay.'},
@@ -708,7 +708,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'ke_nbo_04_nairobi_rainy_season_traffic': {
         'title': 'April–May Long Rains, Surge-Priced Bolt & Expressway Tolls Wahala & Move',
-        'description': 'For ground: Heavy Nairobi rains flood junctions along Mombasa Road and Ngong Road—doubling Uber/Bolt surge pricing and making Nairobi Expressway tolls tempting to avoid 2-hour gridlock.',
+        'description': 'For ground: Heavy Nairobi rains flood junctions along Mombasa Road and Ngong Road - doubling Uber/Bolt surge pricing and making Nairobi Expressway tolls tempting to avoid 2-hour gridlock.',
         'choices': {
             'A': {'label': 'Shift Commute Off-Peak & Go use Reliable Matatu/SuperMetro', 'summary': 'Dey cut rainy-season transit spend well-well.'},
             'B': {'label': 'Share Bolt/Expressway Carpool With Colleagues', 'summary': 'Na so e go be: fast dry commute at shared KES cost.'},
@@ -717,7 +717,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'ke_nbo_05_kplc_tokens_and_borehole_water': {
         'title': 'KPLC Prepaid Token Adjustment & Estate Water Tanker Fee Wahala & Move',
-        'description': 'For ground: A dry spell brings extra estate water-bowser charges alongside higher KPLC fuel-cost electricity tariffs—catching unprepared tenants off guard.',
+        'description': 'For ground: A dry spell brings extra estate water-bowser charges alongside higher KPLC fuel-cost electricity tariffs - catching unprepared tenants off guard.',
         'choices': {
             'A': {'label': 'Fix Energy-Saving Bulbs & Switch Cooking to LPG Gas', 'summary': 'Dey cut KPLC electricity token burn noticeably.'},
             'B': {'label': 'Go pay Estate Water & KPLC Buffer via M-Pesa Paybill', 'summary': 'Dey keep home running smoothly with predictable cash outflow.'},
@@ -726,7 +726,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'ke_nbo_06_mpesa_ecosystem_and_scam_shield': {
         'title': 'Mastering M-Pesa Ecosystem & Avoiding Fake Rental Agents Wahala & Move',
-        'description': "For ground: Nairobi runs on M-Pesa—from groceries to rent—and new arrivals must stay sharp against 'viewing fee' fake house agents and social-engineering SMS scams.",
+        'description': "For ground: Nairobi runs on M-Pesa - from groceries to rent - and new arrivals must stay sharp against 'viewing fee' fake house agents and social-engineering SMS scams.",
         'choices': {
             'A': {'label': 'Cross-check well Caretaker & Property Office Physically Before M-Pesa', 'summary': 'Dey protect your KES capital with zero fraud losses.'},
             'B': {'label': 'Go use Verified Real-Estate Portals With Receipted Viewing', 'summary': 'Na so e go be: small legitimate fee for safe apartment vetting.'},
@@ -744,7 +744,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'ke_nbo_08_lagos_family_remittance_kes': {
         'title': 'Cross-Border Africa Remittance to Lagos Wahala & Move',
-        'description': 'For ground: Relatives in Lagos reach out for support—using fast pan-African fintech corridors (M-Pesa Global / licensed transfer apps) avoids heavy correspondent bank fees.',
+        'description': 'For ground: Relatives in Lagos reach out for support - using fast pan-African fintech corridors (M-Pesa Global / licensed transfer apps) avoids heavy correspondent bank fees.',
         'choices': {
             'A': {'label': 'Wire Planned Sum via Low-Fee M-Pesa Global / Fintech', 'summary': 'Na so e go be: fast Naira delivery without breaking Nairobi rent.'},
             'B': {'label': 'Wire Full Requested Amount Sharp-sharp', 'summary': 'Dey choke your monthly KES cushion.'},
@@ -771,7 +771,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'ke_nbo_11_job_hunter_class_d_permit_wall': {
         'title': 'Class D Hustle Permit Sponsorship Sort & iHub Networking',
-        'description': 'For ground: Local Kenyan SMEs rarely sponsor foreign Class D work permits because of statutory fees and local-understudy rules—making regional NGOs, UN agencies, and pan-African fintechs your best targets.',
+        'description': 'For ground: Local Kenyan SMEs rarely sponsor foreign Class D work permits because of statutory fees and local-understudy rules - making regional NGOs, UN agencies, and pan-African fintechs your best targets.',
         'choices': {
             'A': {'label': 'Face UN/NGOs, Regional Banks & Silicon Savannah Fintechs', 'summary': 'Na so e go be: targets employers experienced with Class D permits.'},
             'B': {'label': 'Present Short Paid Advisory Pilot to Demonstrate Impact', 'summary': 'Na so e go be: converts hesitant founders into committed sponsors.'},
@@ -780,7 +780,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'ke_nbo_12_job_hunter_coworking_and_pitch_burn': {
         'title': 'Westlands / Kilimani Coworking & Client Coffee Burn Wahala & Move',
-        'description': 'For ground: Networking across Nairobi Garage, Ikigai, and Westlands cafes brings strong startup leads—but daily coffee meetings and Uber hops silently add up.',
+        'description': 'For ground: Networking across Nairobi Garage, Ikigai, and Westlands cafes brings strong startup leads - but daily coffee meetings and Uber hops silently add up.',
         'choices': {
             'A': {'label': 'Go use Home Fibre & Attend Free Tech Demo Days Only', 'summary': 'Dey build Nairobi network without draining KES.'},
             'B': {'label': 'Go buy 5-Day Flex Coworking Pass for Key Interviews', 'summary': 'Na so e go be: sharp professional presence at controlled spend.'},
@@ -798,7 +798,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'ke_nbo_14_worker_east_africa_per_diem': {
         'title': 'East Africa Regional Hustle Trip & Per Diem Allowance',
-        'description': 'For ground: Your Nairobi employer sends you on a regional client rollout to Kampala or Dar es Salaam—bringing paid travel per diems and strong leadership visibility.',
+        'description': 'For ground: Your Nairobi employer sends you on a regional client rollout to Kampala or Dar es Salaam - bringing paid travel per diems and strong leadership visibility.',
         'choices': {
             'A': {'label': 'Hold Unused Per Diem in KES/USD Reserve', 'summary': 'Na so e go be: directly strengthens Year-1 financial cushion.'},
             'B': {'label': 'Go use Trip to Grow Pan-African Industry Alliances', 'summary': 'Na so e go be: high career upside with solid cash gain.'},
@@ -807,7 +807,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'ke_nbo_15_sacco_or_mmf_yield_boost': {
         'title': 'Regulated Kenyan Money Market Sponsor (MMF) Yield Credit',
-        'description': 'Parking your emergency KES buffer in a CMA-regulated Kenyan Money Market Sponsor earns competitive interest—helping offset inflation smoothly.',
+        'description': 'Parking your emergency KES buffer in a CMA-regulated Kenyan Money Market Sponsor earns competitive interest - helping offset inflation smoothly.',
         'choices': {
             'A': {'label': 'Grow MMF Interest Into Emergency Runway', 'summary': 'Na so e go be: smart, liquid protection for Year 1.'},
             'B': {'label': 'Pull Interest to Cover Monthly KPLC & Fibre Bills', 'summary': 'Na so e go be: directly eases recurring monthly burn.'},
@@ -825,7 +825,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'sg_sin_02_hdb_stamp_duty_and_aircon': {
         'title': 'IRAS Tenancy Stamp Duty & Mandatory Quarterly Aircon Servicing Wahala & Move',
-        'description': 'Singapore residential leases legally dey ask for IRAS Stamp Duty within 14 days of signing—and almost every HDB/condo contract mandates quarterly professional aircon servicing with receipts.',
+        'description': 'Singapore residential leases legally dey ask for IRAS Stamp Duty within 14 days of signing - and almost every HDB/condo contract mandates quarterly professional aircon servicing with receipts.',
         'choices': {
             'A': {'label': 'Go pay IRAS Stamp Duty Online & Share Quarterly Aircon Service', 'summary': 'Dey protect your full refundable deposit cleanly.'},
             'B': {'label': 'Go book Standard Servicing Only Before Lease Inspection', 'summary': 'Dey save a bit now but risks landlord pushback.'},
@@ -843,7 +843,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'sg_sin_04_mrt_simplygo_and_tropical_rain': {
         'title': 'Monsoon Downpours, Pick Surge & MRT Distance-Based Fares',
-        'description': 'Sudden equatorial thunderstorms trigger 2x Pick car surges across Singapore—while covered MRT walkways and SimplyGo transit keep commutes dry and cheap.',
+        'description': 'Sudden equatorial thunderstorms trigger 2x Pick car surges across Singapore - while covered MRT walkways and SimplyGo transit keep commutes dry and cheap.',
         'choices': {
             'A': {'label': 'Hold Compact Umbrella & Stick to Covered MRT/Bus Network', 'summary': 'Dey save hundreds of SGD during monsoon months.'},
             'B': {'label': 'Go use Pick Only for Late-Night Trips After MRT Closes', 'summary': 'Na so e go be: smart balance of safety and budget.'},
@@ -852,7 +852,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'sg_sin_05_private_clinic_vs_polyclinic': {
         'title': 'Uninsured GP Clinic Waka go & Dental Checkup in Singapore',
-        'description': 'Foreign residents no dey get Singapore citizen healthcare subsidies—so an unexpected fever, dental filling, or specialist referral dey ask for clear insurance awareness.',
+        'description': 'Foreign residents no dey get Singapore citizen healthcare subsidies - so an unexpected fever, dental filling, or specialist referral dey ask for clear insurance awareness.',
         'choices': {
             'A': {'label': 'Go use Employer/University Panel GP Clinic & Cross-check well Cover', 'summary': 'Dey keep co-pays tiny and paperwork smooth.'},
             'B': {'label': 'Waka go Neighbourhood GP Clinic for Prompt Treatment', 'summary': 'Na so e go be: reasonable flat fee for quick recovery.'},
@@ -861,7 +861,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'sg_sin_06_hdb_landlord_house_rules': {
         'title': "Live-In HDB Landlord 'Light Cooking Only' Rule & Room Switch Wahala & Move",
-        'description': 'Plenty live-in HDB room landlords restrict heavy frying or jollof/stew cooking—pushing Nigerian new Japa arrivals to either adapt with hawker meals or move to a co-living flat with full kitchen access.',
+        'description': 'Plenty live-in HDB room landlords restrict heavy frying or jollof/stew cooking - pushing Nigerian new Japa arrivals to either adapt with hawker meals or move to a co-living flat with full kitchen access.',
         'choices': {
             'A': {'label': 'Share Full-Cooking Co-Living Flat With Expat Flatmates (Sharp Move)', 'summary': 'Na so e go be: restores full kitchen freedom and comfort.'},
             'B': {'label': 'Obey Light-Cooking Rule & Chop Affordable Hawker Food', 'summary': 'Dey keep lower HDB rent intact smoothly.'},
@@ -879,7 +879,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'sg_sin_08_family_remittance_sgd_ngn': {
         'title': 'High-Value SGD → NGN Family Support Transfer Wahala & Move',
-        'description': 'For ground: With the strong Singapore Dollar, family back home requests help for an urgent bill—comparing MAS-licensed digital remittance apps saves steep wire spreads.',
+        'description': 'For ground: With the strong Singapore Dollar, family back home requests help for an urgent bill - comparing MAS-licensed digital remittance apps saves steep wire spreads.',
         'choices': {
             'A': {'label': 'Wire Fixed Budgeted Transfer via MAS-Licensed Fintech', 'summary': 'Na so e go be: best exchange rate while protecting Singapore rent.'},
             'B': {'label': 'Wire Larger Unplanned Transfer Sharp-sharp', 'summary': 'Na so e go be: relieves home urgency at higher runway pressure.'},
@@ -888,7 +888,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'sg_sin_09_student_16hr_mom_cap': {
         'title': 'Student Pass 16-Hour/Week Term Limit & NUS/NTU Campus Role',
-        'description': 'Under MOM rules, full-time Student Pass holders at approved Singapore universities fit work up to 16 hours/week during term—private-school students face stricter work bans.',
+        'description': 'Under MOM rules, full-time Student Pass holders at approved Singapore universities fit work up to 16 hours/week during term - private-school students face stricter work bans.',
         'choices': {
             'A': {'label': 'Collect Authorized University TA / Lab Hours (<= 16h/wk)', 'summary': 'Dey add lawful SGD income while safeguarding Student Pass.'},
             'B': {'label': 'Face Full-Time Vacation Internship During Term Break', 'summary': 'Na so e go be: higher break earnings with zero term-time overload.'},
@@ -915,7 +915,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'sg_sin_12_job_hunter_short_stay_burn': {
         'title': 'High Short-Term Co-Living Burn During Final Interview Loops Wahala & Move',
-        'description': 'For ground: Singapore law enforces a 3-month minimum residential lease on private properties (6 months on HDB)—making short-term hotel/serviced-residence stays expensive while waiting for EP approval.',
+        'description': 'For ground: Singapore law enforces a 3-month minimum residential lease on private properties (6 months on HDB) - making short-term hotel/serviced-residence stays expensive while waiting for EP approval.',
         'choices': {
             'A': {'label': 'Go book Licensed Co-Living Room (3-Month Minimum) in Heartland MRT Zone', 'summary': 'Na so e go be: compliant and far cheaper than downtown hotels.'},
             'B': {'label': 'Yarn well for Remote Final Rounds Before Extending Chill', 'summary': 'Na so e go be: preserves SGD runway cleanly.'},
@@ -924,7 +924,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'sg_sin_13_worker_low_iras_tax_advantage': {
         'title': 'Singapore Low Progressive Tax & No Monthly PAYE Withholding Wahala & Move',
-        'description': 'Singapore no dey commot monthly income tax from EP salaries (IRAS bills annually in Year 2) and rates are among the lowest globally—meaning you MUST set aside a small tax reserve while enjoying high net cashflow.',
+        'description': 'Singapore no dey commot monthly income tax from EP salaries (IRAS bills annually in Year 2) and rates are among the lowest globally - meaning you MUST set aside a small tax reserve while enjoying high net cashflow.',
         'choices': {
             'A': {'label': 'Fix auto 8% Monthly IRAS Tax Reserve + High-Yield DBS Savings', 'summary': 'Na so e go be: zero Year-2 tax shock while growing net worth fast.'},
             'B': {'label': 'Fix Up IRAS 12-Month Interest-Free GIRO Plan Early', 'summary': 'Dey balance future tax payments painlessly.'},
@@ -933,7 +933,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'sg_sin_14_worker_aws_13th_month_bonus': {
         'title': 'Singapore Annual Wage Supplement (AWS / 13th-Month Bonus) Wahala & Move',
-        'description': 'Plenty Singapore employers pay a customary Annual Wage Supplement (AWS) or year-end performance bonus—giving your Year-1 SGD buffer a major lift.',
+        'description': 'Plenty Singapore employers pay a customary Annual Wage Supplement (AWS) or year-end performance bonus - giving your Year-1 SGD buffer a major lift.',
         'choices': {
             'A': {'label': 'Keep AWS in Liquid SGD Reserve & Pre-Sponsor IRAS Tax', 'summary': 'Na so e go be: bulletproofs your Year-2 relocation finances.'},
             'B': {'label': 'Wire Celebration Support to Family & Keep Majority', 'summary': 'Na so e go be: shares joy while staying financially strong.'},
@@ -969,7 +969,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'nz_akl_03_auckland_groceries_paknsave': {
         'title': "Island Grocery Prices: Pak'nSave Bulk vs. Convenience Shopping Wahala & Move",
-        'description': "As New Zealand is an island nation, imported groceries and fresh produce in winter cost well-well—shopping smart at Pak'nSave and Avondale Sunday Market saves hundreds.",
+        'description': "As New Zealand is an island nation, imported groceries and fresh produce in winter cost well-well - shopping smart at Pak'nSave and Avondale Sunday Market saves hundreds.",
         'choices': {
             'A': {'label': "Market-run Avondale Sunday Market + Pak'nSave Weekly Bulk Leave", 'summary': 'Trims monthly grocery burn well-well.'},
             'B': {'label': 'Pack Seasonal Produce & Share Bulk Rice With Flatmates', 'summary': 'Na so e go be: steady savings and home-cooked nutrition.'},
@@ -978,7 +978,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'nz_akl_04_at_hop_weekly_cap_and_rain': {
         'title': 'Auckland AT HOP NZ$50 Weekly Fare Limit & Rainy Commutes',
-        'description': "For ground: Auckland Transport's AT HOP card caps weekly bus/train/inner-ferry fares at NZ$50—far cheaper than buying a used car plus WOF, Rego, and Auckland petrol right away.",
+        'description': "For ground: Auckland Transport's AT HOP card caps weekly bus/train/inner-ferry fares at NZ$50 - far cheaper than buying a used car plus WOF, Rego, and Auckland petrol right away.",
         'choices': {
             'A': {'label': 'Go register AT HOP Card & Leverage the NZ$50 Weekly Fare Limit', 'summary': 'Na so e go be: predictable transit budget with zero car-repair shocks.'},
             'B': {'label': 'Pair AT HOP With Occasional Shared Ride on Storm Days', 'summary': 'Na so e go be: good comfort at modest extra cost.'},
@@ -987,7 +987,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'nz_akl_05_damp_winter_flat_dehumidifier': {
         'title': 'June–August Wet Auckland Winter & Dehumidifier / Power Bill Wahala & Move',
-        'description': "For ground: Auckland's rainy Southern Hemisphere winter (June–August) brings chilly dampness inside older timber houses—making a dehumidifier and warm bedding essential for health.",
+        'description': "For ground: Auckland's rainy Southern Hemisphere winter (June–August) brings chilly dampness inside older timber houses - making a dehumidifier and warm bedding essential for health.",
         'choices': {
             'A': {'label': 'Buy Kmart Thermal Layers + Energy-Efficient Dehumidifier', 'summary': 'Dey keep room dry, healthy, and cheaper to heat.'},
             'B': {'label': 'Cross-check Healthy Homes Heating Standard With Landlord', 'summary': 'Na so e go be: ensures legal heat pump is working properly.'},
@@ -1005,7 +1005,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'nz_akl_07_nigerian_community_auckland': {
         'title': 'Auckland Nigerian Community & 11-Hour Time-Zone Homesickness Wahala & Move',
-        'description': 'For ground: Being 11–12 hours ahead of Lagos means family is asleep when your day peaks—linking up with the warm Nigerian community in Auckland (Mt Roskill / Albany) eases the distance.',
+        'description': 'For ground: Being 11–12 hours ahead of Lagos means family is asleep when your day peaks - linking up with the warm Nigerian community in Auckland (Mt Roskill / Albany) eases the distance.',
         'choices': {
             'A': {'label': 'Enter Auckland Nigerian Fellowship & Weekend Harbour Walk', 'summary': 'Na so e go be: recharges mood and builds trusted Kiwi-Nigerian network.'},
             'B': {'label': 'Plan Fixed Morning/Evening Video Calls With Lagos', 'summary': 'Dey keep home bonds warm around the 11-hour gap.'},
@@ -1014,7 +1014,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'nz_akl_08_family_remittance_nzd_ngn': {
         'title': 'Family Support Transfer From Auckland to Lagos Wahala & Move',
-        'description': 'For ground: Family back home asks for assistance with an urgent bill in Nigeria—comparing low-fee NZD transfer corridors protects your weekly Auckland rent.',
+        'description': 'For ground: Family back home asks for assistance with an urgent bill in Nigeria - comparing low-fee NZD transfer corridors protects your weekly Auckland rent.',
         'choices': {
             'A': {'label': 'Wire Capped Support via Low-Fee Digital FX Provider', 'summary': 'Dey help family while preserving weekly rent buffer.'},
             'B': {'label': 'Wire Full Requested Sum Sharp-sharp', 'summary': 'Dey choke your Auckland survival cushion.'},
@@ -1032,7 +1032,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'nz_akl_10_student_summer_holiday_fulltime': {
         'title': 'Scheduled University Break Full-Time Hustle Sprint',
-        'description': "During scheduled New Zealand university breaks, eligible full-time students fit legally work full-time hours at or above NZ's strong adult minimum wage (NZ$23+/hr)—supercharging savings.",
+        'description': "During scheduled New Zealand university breaks, eligible full-time students fit legally work full-time hours at or above NZ's strong adult minimum wage (NZ$23+/hr) - supercharging savings.",
         'choices': {
             'A': {'label': 'Hustle Full-Time Break Shifts & Keep Surplus Into Take Reserve', 'summary': 'Dey build a multi-month Auckland survival buffer.'},
             'B': {'label': 'Collect Paid Degree-Relevant Summer Internship', 'summary': 'Na so e go be: combines NZD income with local Kiwi work experience.'},
@@ -1041,7 +1041,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'nz_akl_11_job_hunter_aewv_accredited_filter': {
         'title': 'Accredited Employer Hustle Visa (AEWV) & Kiwi Experience Sort',
-        'description': 'To sponsor a skilled migrant in New Zealand, an employer gats be INZ-Accredited with an approved Job Cross-check—filtering your Auckland job hunt early saves months of frustration.',
+        'description': 'To sponsor a skilled migrant in New Zealand, an employer gats be INZ-Accredited with an approved Job Cross-check - filtering your Auckland job hunt early saves months of frustration.',
         'choices': {
             'A': {'label': 'Cross-check INZ Accredited Employer Tool Before Every single Application', 'summary': 'Dey focus energy solely on sponsors who can legally hire you.'},
             'B': {'label': 'Finish NZQA International Qualification Assessment (IQA)', 'summary': 'Dey make strong Green List / skilled residency eligibility.'},
@@ -1068,7 +1068,7 @@ GLOBAL_EXPANSION_PIDGIN: Dict[str, Dict[str, Any]] = {
     },
     'nz_akl_14_worker_green_list_bonus_review': {
         'title': 'Annual Salary Band Check & Relocation Settling Reimbursement',
-        'description': 'For ground: Following a strong first 6 months in Auckland, your employer processes a settling-in reimbursement or mid-year performance bonus—lifting your NZD reserve.',
+        'description': 'For ground: Following a strong first 6 months in Auckland, your employer processes a settling-in reimbursement or mid-year performance bonus - lifting your NZD reserve.',
         'choices': {
             'A': {'label': 'Hold Bonus Straight Into High-Interest NZ Term/Notice Account', 'summary': 'Dey build serious long-term relocation wealth.'},
             'B': {'label': 'Go use Portion for Residency Document Prep & Keep Remainder', 'summary': 'Na so e go be: invests directly in permanent NZ future.'},

@@ -243,14 +243,14 @@ export default function FlightTakeoffOverlay({
         `Cabin crew don lock door for Murtala Muhammed Int'l (LOS). We dey convert ${formatNairaShort(flight.startingNaira)} enter ${flight.currencyCode}...`,
         `Engine don roar! Plane don lift off Lagos runway heading straight to ${flight.cityName} (${flight.airportCode})...`,
         `We dey cruise smooth at 38,000 ft. Day-1 flight ticket, rent deposit & landing setup don settle for ${flight.currencyCode}...`,
-        `Seatbelt on! We dey descend enter ${flight.cityName} (${flight.airportCode}) — border & immigration clearance ready...`,
+        `Seatbelt on! We dey descend enter ${flight.cityName} (${flight.airportCode}) - border & immigration clearance ready...`,
         `Touchdown! Welcome to ${flight.cityName}, ${flight.country}. Month 01 cockpit don ready!`,
       ]
     : [
         `Cabin doors armed at Murtala Muhammed Int'l (LOS). Converting ${formatNairaShort(flight.startingNaira)} into ${flight.currencyCode}...`,
         `Full thrust on Runway 18R! Climbing out of Lagos toward ${flight.cityName} (${flight.airportCode})...`,
         `Cruising smoothly at 38,000 ft. Upfront flight, housing deposit & Day-1 settlement locked in ${flight.currencyCode}...`,
-        `Fasten seatbelts — descending into ${flight.cityName} (${flight.airportCode}). Preparing immigration & Month 01 ledger...`,
+        `Fasten seatbelts - descending into ${flight.cityName} (${flight.airportCode}). Preparing immigration & Month 01 ledger...`,
         `Touchdown confirmed in ${flight.cityName}, ${flight.country}. Handing over to Month 01 cockpit!`,
       ];
 
@@ -272,36 +272,36 @@ export default function FlightTakeoffOverlay({
     flight.pathway === "student"
       ? isPidgin
         ? [
-            `Student Intel: Your visa get strict term-time work hour cap for ${flight.country}—guard your tuition instalment & rent first.`,
-            `FX Reality: Every Naira wey you change enter ${flight.currencyCode} matter—watch upfront deposits and monthly bills closely.`,
+            `Student Intel: Your visa get strict term-time work hour cap for ${flight.country} - guard your tuition instalment & rent first.`,
+            `FX Reality: Every Naira wey you change enter ${flight.currencyCode} matter - watch upfront deposits and monthly bills closely.`,
             `Survival Tip: Stress fit kill run just like zero balance. Balance study deadlines, part-time shifts, and rest.`,
           ]
         : [
-            `Student Briefing: Term-time work-hour caps in ${flight.country} are strictly enforced—prioritize tuition deadlines and core rent.`,
-            `FX Telemetry: Your Naira capital converts into ${flight.currencyCode} upfront—protect your runway from early settlement shocks.`,
+            `Student Briefing: Term-time work-hour caps in ${flight.country} are strictly enforced - prioritize tuition deadlines and core rent.`,
+            `FX Telemetry: Your Naira capital converts into ${flight.currencyCode} upfront - protect your runway from early settlement shocks.`,
             `Wellbeing Watch: Reaching 100% stress ends the flight just like ₦0 balance. Pace academics, shifts, and recovery.`,
           ]
       : flight.pathway === "job_hunter"
       ? isPidgin
         ? [
-            `Job Hunter Intel: First local role for ${flight.cityName} fit take time—protect your ${flight.currencyCode} buffer from Day 1.`,
+            `Job Hunter Intel: First local role for ${flight.cityName} fit take time - protect your ${flight.currencyCode} buffer from Day 1.`,
             `Local Reality: Many employers go check local references, tax ID, and work permit status before permanent offer land.`,
             `Survival Tip: Side hustle cash fit extend your runway, but watch burnout and visa compliance every month.`,
           ]
         : [
-            `Job Hunter Briefing: Landing your first full role in ${flight.cityName} takes runway—guard your ${flight.currencyCode} reserve from Day 1.`,
+            `Job Hunter Briefing: Landing your first full role in ${flight.cityName} takes runway - guard your ${flight.currencyCode} reserve from Day 1.`,
             `Market Reality: Expect credential checks, local reference hurdles, and tax onboarding before steady income stabilizes.`,
             `Wellbeing Watch: Every decision trades cash against stress. Keep both your bank balance and mental energy above redline.`,
           ]
       : isPidgin
       ? [
-          `Sponsored Worker Intel: First salary fit delay or enter emergency tax band—keep Day-1 ${flight.currencyCode} buffer intact.`,
-          `Probation Focus: Your first 3–6 months for ${flight.cityName} na probation window—protect work permit standing and deliverables.`,
+          `Sponsored Worker Intel: First salary fit delay or enter emergency tax band - keep Day-1 ${flight.currencyCode} buffer intact.`,
+          `Probation Focus: Your first 3–6 months for ${flight.cityName} na probation window - protect work permit standing and deliverables.`,
           `Survival Tip: Even with solid salary, rent deposits, utility bills, and home remittances fit squeeze cashflow fast.`,
         ]
       : [
-          `Sponsored Job Briefing: First payslips often face tax-code delays or upfront deductions—keep a Day-1 ${flight.currencyCode} cushion.`,
-          `Probation Focus: Months 1–6 in ${flight.cityName} set your long-term visa security—balance high performance with sustainable rest.`,
+          `Sponsored Job Briefing: First payslips often face tax-code delays or upfront deductions - keep a Day-1 ${flight.currencyCode} cushion.`,
+          `Probation Focus: Months 1–6 in ${flight.cityName} set your long-term visa security - balance high performance with sustainable rest.`,
           `Cashflow Watch: High salaries still face steep rent deposits, statutory deductions, and Naira remittance pressure.`,
         ];
 

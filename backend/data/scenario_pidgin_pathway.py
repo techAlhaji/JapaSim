@@ -25,7 +25,7 @@ PATHWAY_EXCLUSIVE_PIDGIN: Dict[str, ScenarioPidgin] = {
     # =========================================================================
     "uk_man_16_tuition_instalment_fx_squeeze": {
         "title": "UK School Fees Instalment Jam Naira/Pound FX Spread Jump",
-        "description": "Your Manchester university second-semester tuition instalment don due as Naira-to-Pound rate spread widen—if you miss am, school fit lock library and portal.",
+        "description": "Your Manchester university second-semester tuition instalment don due as Naira-to-Pound rate spread widen - if you miss am, school fit lock library and portal.",
         "choices": {
             "A": {"label": "Pay Tuition Sharp-Sharp via Approved Portal", "summary": "Clear school hold cleanly even though pound balance go drop."},
             "B": {"label": "Ask University Finance Office for Extra Split", "summary": "Spread payment across extra weeks with small admin follow-up."},
@@ -70,7 +70,7 @@ PATHWAY_EXCLUSIVE_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "uk_man_21_skilled_worker_probation_lockin": {
         "title": "6-Month UK Sponsored Probation & 60-Day Curtailment Pressure",
-        "description": "Your Manchester team enter tight sprint just before 6-month probation review—and you know Skilled Worker job loss trigger 60-day UKVI clock.",
+        "description": "Your Manchester team enter tight sprint just before 6-month probation review - and you know Skilled Worker job loss trigger 60-day UKVI clock.",
         "choices": {
             "A": {"label": "Lock Clear Check-Ins With Manager & Document Work", "summary": "Pass probation cleanly without destroying your health."},
             "B": {"label": "Invest Small Cash in UK Domain Coaching", "summary": "Sharpen delivery fast for strong review and pay rise."},
@@ -92,7 +92,7 @@ PATHWAY_EXCLUSIVE_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "ca_tor_17_pgwp_fulltime_status_risk": {
         "title": "Full-Time Study Load Rule Guard Your Future PGWP",
-        "description": "Inside tough Toronto winter term, mind dey tell you drop one course work more shifts—but dropping part-time fit scatter your PGWP eligibility.",
+        "description": "Inside tough Toronto winter term, mind dey tell you drop one course work more shifts - but dropping part-time fit scatter your PGWP eligibility.",
         "choices": {
             "A": {"label": "Keep Full-Time Load & Use Free Campus Tutoring", "summary": "Guard Post-Graduation Work Permit eligibility 100%."},
             "B": {"label": "Trim Shifts 3 Weeks & Tighten Flex Spending", "summary": "Pass every required course without touching legal status."},
@@ -110,7 +110,7 @@ PATHWAY_EXCLUSIVE_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "ca_tor_19_express_entry_crs_ielts_retake": {
         "title": "High Express Entry CRS Cut-Off Push CELPIP/IELTS or French Prep",
-        "description": "Recent IRCC Express Entry draws stay high—making you weigh paying CAD for CELPIP/IELTS retake or structured French TEF lessons.",
+        "description": "Recent IRCC Express Entry draws stay high - making you weigh paying CAD for CELPIP/IELTS retake or structured French TEF lessons.",
         "choices": {
             "A": {"label": "Pay CELPIP/IELTS Retake After Solid Self-Prep", "summary": "Push CRS score higher with reasonable exam cost."},
             "B": {"label": "Use Free Toronto Public Library French & Job Labs", "summary": "Save cash today while building long-term PR points."},
@@ -119,7 +119,7 @@ PATHWAY_EXCLUSIVE_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "ca_tor_20_cpp_ei_payroll_deduction_surprise": {
         "title": "CPP & EI Statutory Cuts Shrink Bi-Weekly Toronto Paycheck",
-        "description": "Your salaried Toronto payslip deduct Canada Pension Plan (CPP) and Employment Insurance (EI) plus tax—making net pay feel tighter early in the year.",
+        "description": "Your salaried Toronto payslip deduct Canada Pension Plan (CPP) and Employment Insurance (EI) plus tax - making net pay feel tighter early in the year.",
         "choices": {
             "A": {"label": "Budget Strictly on 2 Net Paychecks Per Month", "summary": "Stay calm and bank the 2 bonus bi-weekly paychecks each year."},
             "B": {"label": "Check TD1 / TD1ON Tax Credit Forms With HR", "summary": "Confirm federal and Ontario tax credits active properly."},
@@ -141,7 +141,7 @@ PATHWAY_EXCLUSIVE_PIDGIN: Dict[str, ScenarioPidgin] = {
     # =========================================================================
     "de_ber_16_semesterbeitrag_re_enrolment": {
         "title": "Berlin University Semesterbeitrag (Re-Enrolment) Payment Due",
-        "description": "Even though Berlin public university no charge tuition, compulsory Semesterbeitrag (union + Semesterticket fee) due—missing am mean exmatriculation.",
+        "description": "Even though Berlin public university no charge tuition, compulsory Semesterbeitrag (union + Semesterticket fee) due - missing am mean exmatriculation.",
         "choices": {
             "A": {"label": "Send Semesterbeitrag Sharp-Sharp via SEPA", "summary": "Lock next term registration and nationwide student transit pass."},
             "B": {"label": "Ask University Social Office for Short Extension", "summary": "Get extra weeks with student hardship paperwork."},
@@ -168,7 +168,7 @@ PATHWAY_EXCLUSIVE_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "de_ber_19_minijob_538_cap_juggle": {
         "title": "Managing Berlin Minijob Pay + Voluntary GKV Health Insurance",
-        "description": "While hunting full-time Berlin job, Minijob pay cover food and BVG—but paying voluntary GKV health insurance yourself keep cash margin very tight.",
+        "description": "While hunting full-time Berlin job, Minijob pay cover food and BVG - but paying voluntary GKV health insurance yourself keep cash margin very tight.",
         "choices": {
             "A": {"label": "Move to Midi-Job Role With Employer Health Split", "summary": "Unlock company-shared GKV health cover while interviewing."},
             "B": {"label": "Keep Lean WG Spending & Bridge From Arrival Cash", "summary": "Protect full-time interview focus cleanly."},
@@ -177,7 +177,7 @@ PATHWAY_EXCLUSIVE_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "de_ber_20_blue_card_employer_change_lea": {
         "title": "Year-1 EU Blue Card Job Switch Notice to Berlin LEA",
-        "description": "Another Berlin tech firm offer better salary in Month 8—changing company inside first 12 months on EU Blue Card require formal LEA Ausländerbehörde notice.",
+        "description": "Another Berlin tech firm offer better salary in Month 8 - changing company inside first 12 months on EU Blue Card require formal LEA Ausländerbehörde notice.",
         "choices": {
             "A": {"label": "File LEA Notice Cleanly & Ask Current Firm Match", "summary": "Secure stronger monthly Euro pay with zero permit drama."},
             "B": {"label": "Take New Offer & Submit LEA Change Online", "summary": "Jump salary smoothly while waiting 30-day LEA review."},
@@ -199,7 +199,7 @@ PATHWAY_EXCLUSIVE_PIDGIN: Dict[str, ScenarioPidgin] = {
     # =========================================================================
     "us_hou_16_f1_sevis_full_course_load": {
         "title": "F-1 SEVIS Full-Time Credit Mandate & Bursar Tuition Bill",
-        "description": "Houston university bursar drop next term international tuition and student health bill—staying full-time mandatory to protect F-1 SEVIS status.",
+        "description": "Houston university bursar drop next term international tuition and student health bill - staying full-time mandatory to protect F-1 SEVIS status.",
         "choices": {
             "A": {"label": "Join University 4-Part Tuition Payment Plan", "summary": "Keep SEVIS active cleanly while easing single-month USD hit."},
             "B": {"label": "Pay Full Semester Balance Once", "summary": "Avoid instalment fees with heavier upfront cash bite."},
@@ -208,7 +208,7 @@ PATHWAY_EXCLUSIVE_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "us_hou_17_campus_20hr_cap_break_planning": {
         "title": "F-1 Strict 20-Hr Campus Cap vs. Illegal Off-Campus Cash Offer",
-        "description": "During Houston semester, F-1 visa strictly allow 20 hrs/week on campus—one acquaintance offer off-campus cash shift wey fit cancel your US visa.",
+        "description": "During Houston semester, F-1 visa strictly allow 20 hrs/week on campus - one acquaintance offer off-campus cash shift wey fit cancel your US visa.",
         "choices": {
             "A": {"label": "Reject Off-Campus Cash & Chase Higher-Pay Campus Lab", "summary": "Keep F-1 record spotless for future CPT, OPT, and H-1B."},
             "B": {"label": "Meet DSO Early to Plan Legal CPT Next Term", "summary": "Line up authorized paid industry internship cleanly."},
@@ -217,7 +217,7 @@ PATHWAY_EXCLUSIVE_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "us_hou_18_opt_90day_unemployment_countdown": {
         "title": "USCIS OPT 90-Day Unemployment Clock Dey Count Up",
-        "description": "Your post-completion OPT unemployment days keep climbing as Houston interviews stretch across rounds—passing 90 days end OPT legal status.",
+        "description": "Your post-completion OPT unemployment days keep climbing as Houston interviews stretch across rounds - passing 90 days end OPT legal status.",
         "choices": {
             "A": {"label": "Take Legal Field Contract / Research Role Sharp-Sharp", "summary": "Pause the 90-day OPT clock cleanly while closing salaried offers."},
             "B": {"label": "Pay Houston Career Coach for Mock Interviews", "summary": "Spend modest USD to convert final rounds faster."},
@@ -235,7 +235,7 @@ PATHWAY_EXCLUSIVE_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "us_hou_20_h1b_at_will_layoff_60day_rule": {
         "title": "US At-Will Restructuring & 60-Day H-1B Grace Period Pressure",
-        "description": "Restructuring gist enter Houston energy and tech offices—under US at-will rules, H-1B layoff leave strict 60-day window to transfer sponsor.",
+        "description": "Restructuring gist enter Houston energy and tech offices - under US at-will rules, H-1B layoff leave strict 60-day window to transfer sponsor.",
         "choices": {
             "A": {"label": "Hold 6-Month Liquid USD Reserve & Warm Sponsor Contacts", "summary": "Kill layoff fear with solid backup readiness."},
             "B": {"label": "Lead High-Impact Project & Document Wins", "summary": "Strengthen internal value ahead of company review."},
@@ -293,7 +293,7 @@ PATHWAY_EXCLUSIVE_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "ae_dxb_20_uae_6month_probation_notice_law": {
         "title": "UAE 6-Month Probation Notice Law & Early Switch Rules",
-        "description": "Under UAE Labour Law, 6-month probation carry 14-day termination notice—and switching UAE company inside probation trigger 1-month notice and cost rules.",
+        "description": "Under UAE Labour Law, 6-month probation carry 14-day termination notice - and switching UAE company inside probation trigger 1-month notice and cost rules.",
         "choices": {
             "A": {"label": "Clear 6-Month Probation Cleanly & Build WPS History", "summary": "Unlock full UAE worker rights and stronger bank credit."},
             "B": {"label": "Read MoHRE Contract Carefully Before Any Move", "summary": "Avoid recruitment-cost dispute inside Year 1."},
@@ -315,7 +315,7 @@ PATHWAY_EXCLUSIVE_PIDGIN: Dict[str, ScenarioPidgin] = {
     # =========================================================================
     "ie_dub_16_dublin_college_exam_attendance_85": {
         "title": "Irish Stamp 2 Mandatory 85% Class Attendance vs. Shift Money",
-        "description": "Your Dublin school remind Stamp 2 students say ISD require at least 85% attendance and exam passes for IRP renewal—capping weekday shift flexibility.",
+        "description": "Your Dublin school remind Stamp 2 students say ISD require at least 85% attendance and exam passes for IRP renewal - capping weekday shift flexibility.",
         "choices": {
             "A": {"label": "Guard 85%+ Attendance & Work Weekend Shifts Only", "summary": "Keep Stamp 2 renewal and Stamp 1G route spotless."},
             "B": {"label": "Swap Weekday Shifts With Coworkers Early", "summary": "Keep class record and 20-hour pay balanced cleanly."},
@@ -351,7 +351,7 @@ PATHWAY_EXCLUSIVE_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "ie_dub_20_critical_skills_12month_tie": {
         "title": "Critical Skills Permit Probation & Initial Sponsor Tie",
-        "description": "On Irish Critical Skills Permit in Dublin, you normally stay with sponsoring company through initial period—making 6-month probation top focus.",
+        "description": "On Irish Critical Skills Permit in Dublin, you normally stay with sponsoring company through initial period - making 6-month probation top focus.",
         "choices": {
             "A": {"label": "Set Clear 6-Month Probation Targets With Manager", "summary": "Pass probation cleanly and stay right on Stamp 4 track."},
             "B": {"label": "Take Role Certification to Ramp Fast", "summary": "Spend modest Euro once to shine inside Dublin team."},
@@ -360,7 +360,7 @@ PATHWAY_EXCLUSIVE_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "ie_dub_21_irish_prsi_pension_bik_setup": {
         "title": "Irish Benefit-in-Kind (BIK) Tax on Company Private Health Plan",
-        "description": "Your Dublin employer pay VHI/Laya health cover—sweet perk, until you see Irish Revenue deduct small Benefit-in-Kind (BIK) tax on monthly payslip.",
+        "description": "Your Dublin employer pay VHI/Laya health cover - sweet perk, until you see Irish Revenue deduct small Benefit-in-Kind (BIK) tax on monthly payslip.",
         "choices": {
             "A": {"label": "Claim Medical Insurance Tax Relief on Revenue", "summary": "Recover part of BIK cleanly while keeping private hospital cover."},
             "B": {"label": "Keep Full Plan & Budget Small Monthly BIK Tax", "summary": "Stay shielded from out-of-pocket Dublin GP and clinic fees."},
@@ -373,7 +373,7 @@ PATHWAY_EXCLUSIVE_PIDGIN: Dict[str, ScenarioPidgin] = {
     # =========================================================================
     "au_syd_16_coe_tuition_census_date": {
         "title": "Sydney University Census Date & CoE Tuition Instalment",
-        "description": "Semester census date reach alongside international tuition bill at your Sydney uni—missing am fit put your Confirmation of Enrolment (CoE) at risk.",
+        "description": "Semester census date reach alongside international tuition bill at your Sydney uni - missing am fit put your Confirmation of Enrolment (CoE) at risk.",
         "choices": {
             "A": {"label": "Pay Tuition Instalment Before Census Date Reach", "summary": "Keep CoE and Subclass 500 student visa 100% secure."},
             "B": {"label": "Apply Official University Payment Instalment Plan", "summary": "Spread AUD tuition payment cleanly across semester."},
@@ -400,7 +400,7 @@ PATHWAY_EXCLUSIVE_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "au_syd_19_casual_roster_cancellation_sydney": {
         "title": "Western Sydney Casual Roster Cut & Zero Paid Sick Leave",
-        "description": "Slow week hit your Western Sydney warehouse/hospitality job—as casual worker, roster drop with zero guaranteed hours or paid sick leave.",
+        "description": "Slow week hit your Western Sydney warehouse/hospitality job - as casual worker, roster drop with zero guaranteed hours or paid sick leave.",
         "choices": {
             "A": {"label": "Add Second Casual Employer (Aged Care / Events)", "summary": "Keep weekly AUD earnings smooth without gap."},
             "B": {"label": "Use Casual Loading Reserve Pay Weekly Rent", "summary": "Stay calm and use free days chase permanent interviews."},
@@ -440,7 +440,7 @@ PATHWAY_EXCLUSIVE_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "rw_kgl_17_student_permit_renewal_dgie": {
         "title": "Annual Rwandan Student Permit Renewal on IremboGov",
-        "description": "Your Rwandan student permit near annual renewal—requiring fresh university enrolment letter, medical cover proof, and IremboGov billing payment.",
+        "description": "Your Rwandan student permit near annual renewal - requiring fresh university enrolment letter, medical cover proof, and IremboGov billing payment.",
         "choices": {
             "A": {"label": "Upload Enrolment Letter & Renew Early on IremboGov", "summary": "Keep legal student stay smooth with zero rush."},
             "B": {"label": "Use Campus International Office Batch Filing", "summary": "Avoid document mistakes with university guidance."},
@@ -449,7 +449,7 @@ PATHWAY_EXCLUSIVE_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "rw_kgl_18_kigali_expat_permit_sponsor_hunt": {
         "title": "Work Permit Sponsorship Filter Among Local Kigali Firms",
-        "description": "Small local Kigali companies dey slow to sponsor foreign work permit unless role sit inside Rwanda scarce skills—steering focus to NGOs and tech hubs.",
+        "description": "Small local Kigali companies dey slow to sponsor foreign work permit unless role sit inside Rwanda scarce skills - steering focus to NGOs and tech hubs.",
         "choices": {
             "A": {"label": "Target Pan-African NGOs, Fintechs & Norrsken Hubs", "summary": "Focus on employers experienced with DGIE foreign permits."},
             "B": {"label": "Pitch Short Paid Pilot Project Prove Value", "summary": "Turn hesitant Kigali founders into solid sponsors."},
@@ -458,7 +458,7 @@ PATHWAY_EXCLUSIVE_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "rw_kgl_19_coworking_hub_burn_kigali": {
         "title": "Kigali Coworking Pass, Networking Coffee & Moto Costs",
-        "description": "Showing face at Norrsken, Westerwelle, and Impact Hub open strong leads—but coworking passes and daily moto climbs across Kigali hills add up.",
+        "description": "Showing face at Norrsken, Westerwelle, and Impact Hub open strong leads - but coworking passes and daily moto climbs across Kigali hills add up.",
         "choices": {
             "A": {"label": "Attend Free Hub Demo Days & Work From Home Fibre", "summary": "Build solid Kigali network without heavy monthly desk rent."},
             "B": {"label": "Buy 10-Day Flex Coworking Pass for Client Meetings", "summary": "Balance sharp visibility with disciplined RWF spending."},
@@ -476,7 +476,7 @@ PATHWAY_EXCLUSIVE_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "rw_kgl_21_kigali_regional_travel_per_diem": {
         "title": "East Africa Regional Work Trip & Travel Per Diem Bonus",
-        "description": "Your Kigali company send you on 2-week regional project sprint to Nairobi/Kampala—bringing paid travel per diems and leadership visibility.",
+        "description": "Your Kigali company send you on 2-week regional project sprint to Nairobi/Kampala - bringing paid travel per diems and leadership visibility.",
         "choices": {
             "A": {"label": "Lead Sprint & Save Unused Per Diem in RWF Reserve", "summary": "Boost cash buffer and strengthen promotion case."},
             "B": {"label": "Use Trip Build Pan-African Industry Network", "summary": "Turn work travel into lasting regional career leverage."},

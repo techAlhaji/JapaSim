@@ -107,7 +107,7 @@ def _build_country_bundle(
             },
         }
 
-    # 1. Administrative — Registration & Local ID
+    # 1. Administrative - Registration & Local ID
     add(
         suffix="01_admin_id_registration",
         title_en=f"{c.admin_agency}: {c.admin_id_name} Queue",
@@ -133,7 +133,7 @@ def _build_country_bundle(
         ],
     )
 
-    # 2. Financial — Local Housing Market Reality
+    # 2. Financial - Local Housing Market Reality
     add(
         suffix="02_housing_lease_pressure",
         title_en=f"{c.city_name} Rental Market & Lease Terms ({c.housing_districts})",
@@ -159,13 +159,13 @@ def _build_country_bundle(
         ],
     )
 
-    # 3. Financial — Local Transit Optimization
+    # 3. Financial - Local Transit Optimization
     add(
         suffix="03_local_transit_setup",
         title_en=f"{c.city_name} Mobility: {c.transit_system} vs. Daily Rides",
         title_pg=f"{c.city_name} Waka: {c.transit_system} vs. Daily Cab",
         desc_en=f"Mastering {c.transit_system} keeps daily movement around {c.city_name} predictable, whereas leaning on ride-hailing apps silently multiplies monthly transport burn.",
-        desc_pg=f"Once you sabi {c.transit_system}, waka around {c.city_name} dey cheap well—if you dey enter cab every day, your {c.currency_code} go finish quick.",
+        desc_pg=f"Once you sabi {c.transit_system}, waka around {c.city_name} dey cheap well - if you dey enter cab every day, your {c.currency_code} go finish quick.",
         category="financial",
         pathways=["student", "job_hunter", "relocating_with_job"],
         likelihood="common",
@@ -185,13 +185,13 @@ def _build_country_bundle(
         ],
     )
 
-    # 4. Financial — Healthcare Access
+    # 4. Financial - Healthcare Access
     add(
         suffix="04_healthcare_access",
         title_en=f"{c.country} Healthcare Onboarding: {c.healthcare_system}",
         title_pg=f"{c.country} Hospital Matter: {c.healthcare_system}",
-        desc_en=f"An unexpected clinic visit or prescription in {c.city_name} puts {c.healthcare_system} to the test—enrolling properly prevents steep uninsured private bills.",
-        desc_pg=f"Small body breakdown or pharmacy run for {c.city_name} go test your {c.healthcare_system}—if you register early, private hospital bill no go shock you.",
+        desc_en=f"An unexpected clinic visit or prescription in {c.city_name} puts {c.healthcare_system} to the test - enrolling properly prevents steep uninsured private bills.",
+        desc_pg=f"Small body breakdown or pharmacy run for {c.city_name} go test your {c.healthcare_system} - if you register early, private hospital bill no go shock you.",
         category="financial",
         pathways=["student", "job_hunter", "relocating_with_job"],
         likelihood="common",
@@ -211,13 +211,13 @@ def _build_country_bundle(
         ],
     )
 
-    # 5. Social/Personal — Local Climate Adaptation
+    # 5. Social/Personal - Local Climate Adaptation
     add(
         suffix="05_climate_adaptation",
         title_en=f"{c.city_name} Seasonal Weather & Utility Reality",
         title_pg=f"{c.city_name} Weather Shock & Light/Heating Bill",
-        desc_en=f"Newcomers from Lagos quickly feel {c.climate_reality}—requiring proper seasonal gear and smart apartment utility habits in {c.city_name}.",
-        desc_pg=f"Person wey just land from Lagos go feel am: {c.climate_reality}—you gats buy proper gear and manage house light/heat well for {c.city_name}.",
+        desc_en=f"Newcomers from Lagos quickly feel {c.climate_reality} - requiring proper seasonal gear and smart apartment utility habits in {c.city_name}.",
+        desc_pg=f"Person wey just land from Lagos go feel am: {c.climate_reality} - you gats buy proper gear and manage house light/heat well for {c.city_name}.",
         category="social_personal",
         pathways=["student", "job_hunter", "relocating_with_job"],
         likelihood="common",
@@ -237,13 +237,13 @@ def _build_country_bundle(
         ],
     )
 
-    # 6. Financial — Groceries & Home Cooking
+    # 6. Financial - Groceries & Home Cooking
     add(
         suffix="06_grocery_market_adaptation",
         title_en=f"{c.city_name} Supermarket Sticker Shock vs. Local Markets",
         title_pg=f"{c.city_name} Food Price Shock vs. Local Market Run",
-        desc_en=f"Converting every supermarket receipt in {c.city_name} back into Naira causes instant panic—learning local discount grocers and weekly meal prep stabilizes your {c.currency_code} food burn.",
-        desc_pg=f"If you dey convert every {c.city_name} supermarket receipt enter Naira, your BP go rise—learning discount market and Sunday meal-prep go save your {c.currency_code} well.",
+        desc_en=f"Converting every supermarket receipt in {c.city_name} back into Naira causes instant panic - learning local discount grocers and weekly meal prep stabilizes your {c.currency_code} food burn.",
+        desc_pg=f"If you dey convert every {c.city_name} supermarket receipt enter Naira, your BP go rise - learning discount market and Sunday meal-prep go save your {c.currency_code} well.",
         category="financial",
         pathways=["student", "job_hunter", "relocating_with_job"],
         likelihood="common",
@@ -263,7 +263,7 @@ def _build_country_bundle(
         ],
     )
 
-    # 7. Social/Personal — Diaspora Community & Belonging
+    # 7. Social/Personal - Diaspora Community & Belonging
     add(
         suffix="07_diaspora_community_boost",
         title_en=f"{c.city_name} Nigerian Diaspora & Community Connection",
@@ -289,13 +289,13 @@ def _build_country_bundle(
         ],
     )
 
-    # 8. Social/Personal — Family Remittance Back to Nigeria
+    # 8. Social/Personal - Family Remittance Back to Nigeria
     add(
         suffix="08_lagos_family_remittance",
         title_en=f"{c.city_name} Remittance: Family Support Back to Lagos ({c.currency_code} → NGN)",
         title_pg=f"{c.city_name} Transfer: Naija Family Billing From Lagos ({c.currency_code} → NGN)",
-        desc_en=f"Relatives back home celebrate your move to {c.city_name} and ask for urgent financial help—balancing family love with {c.country} rent requires clear boundaries and low-fee transfer rails.",
-        desc_pg=f"People for house feel say since you dey {c.city_name}, money dey flow—you gats balance family love with {c.country} rent using cheap FX transfer.",
+        desc_en=f"Relatives back home celebrate your move to {c.city_name} and ask for urgent financial help - balancing family love with {c.country} rent requires clear boundaries and low-fee transfer rails.",
+        desc_pg=f"People for house feel say since you dey {c.city_name}, money dey flow - you gats balance family love with {c.country} rent using cheap FX transfer.",
         category="social_personal",
         pathways=["student", "job_hunter", "relocating_with_job"],
         likelihood="common",
@@ -315,13 +315,13 @@ def _build_country_bundle(
         ],
     )
 
-    # 9. Student-Exclusive — Statutory Work Rule & Study Balance
+    # 9. Student-Exclusive - Statutory Work Rule & Study Balance
     add(
         suffix="09_student_visa_work_rule",
         title_en=f"{c.country} Student Visa Work Rule & Semester Balance",
         title_pg=f"{c.country} Student Visa Work Limit & Exam Balance",
-        desc_en=f"As an international student in {c.city_name}, you must navigate {c.student_rule}—balancing compliant part-time earnings with academic progression.",
-        desc_pg=f"As student for {c.city_name}, you gats obey rule well: {c.student_rule}—no allow hustle spoil your grades or visa.",
+        desc_en=f"As an international student in {c.city_name}, you must navigate {c.student_rule} - balancing compliant part-time earnings with academic progression.",
+        desc_pg=f"As student for {c.city_name}, you gats obey rule well: {c.student_rule} - no allow hustle spoil your grades or visa.",
         category="employment_education",
         pathways=["student"],
         likelihood="common",
@@ -341,13 +341,13 @@ def _build_country_bundle(
         ],
     )
 
-    # 10. Student-Exclusive — Campus Opportunity / Stipend
+    # 10. Student-Exclusive - Campus Opportunity / Stipend
     add(
         suffix="10_student_campus_stipend",
         title_en=f"{c.city_name} University Research / TA Stipend & Student Discounts",
         title_pg=f"{c.city_name} Campus Research Stipend & Student Discount Win",
-        desc_en=f"Strong academic focus in {c.city_name} opens a paid campus assistantship or student grant—plus activating student transit and meal discounts cuts monthly burn.",
-        desc_pg=f"Better study focus for {c.city_name} don open paid campus assistant role or grant—plus student transit and food discount go cool your burn.",
+        desc_en=f"Strong academic focus in {c.city_name} opens a paid campus assistantship or student grant - plus activating student transit and meal discounts cuts monthly burn.",
+        desc_pg=f"Better study focus for {c.city_name} don open paid campus assistant role or grant - plus student transit and food discount go cool your burn.",
         category="positive_opportunity",
         pathways=["student"],
         likelihood="conditional",
@@ -367,13 +367,13 @@ def _build_country_bundle(
         ],
     )
 
-    # 11. Job-Hunter-Exclusive — Local Sponsorship & Language Filter
+    # 11. Job-Hunter-Exclusive - Local Sponsorship & Language Filter
     add(
         suffix="11_job_hunter_sponsor_filter",
         title_en=f"{c.city_name} Job Hunt: {c.country} Work-Permit & Hiring Filter",
         title_pg=f"{c.city_name} Job Hustle: {c.country} Sponsor & Hiring Wahala",
-        desc_en=f"Job hunting in {c.city_name} runs straight into {c.job_hunter_barrier}—requiring smart targeting of licensed sponsors and local networking.",
-        desc_pg=f"Job hunting for {c.city_name} get real hurdle: {c.job_hunter_barrier}—you gats target legit sponsors and build warm connect.",
+        desc_en=f"Job hunting in {c.city_name} runs straight into {c.job_hunter_barrier} - requiring smart targeting of licensed sponsors and local networking.",
+        desc_pg=f"Job hunting for {c.city_name} get real hurdle: {c.job_hunter_barrier} - you gats target legit sponsors and build warm connect.",
         category="employment_education",
         pathways=["job_hunter"],
         likelihood="common",
@@ -393,7 +393,7 @@ def _build_country_bundle(
         ],
     )
 
-    # 12. Job-Hunter-Exclusive — Interim Shift / Freelance Gap
+    # 12. Job-Hunter-Exclusive - Interim Shift / Freelance Gap
     add(
         suffix="12_job_hunter_interim_gap",
         title_en=f"{c.city_name} Interim Gig / Shift Dip Between Final Interviews",
@@ -419,7 +419,7 @@ def _build_country_bundle(
         ],
     )
 
-    # 13. Relocating-With-Job-Exclusive — Probation & Tax Onboarding
+    # 13. Relocating-With-Job-Exclusive - Probation & Tax Onboarding
     add(
         suffix="13_worker_probation_and_tax",
         title_en=f"{c.city_name} Probation Milestone & {c.tax_agency} Payroll Audit",
@@ -445,13 +445,13 @@ def _build_country_bundle(
         ],
     )
 
-    # 14. Relocating-With-Job-Exclusive — Statutory Employer Perk / Bonus
+    # 14. Relocating-With-Job-Exclusive - Statutory Employer Perk / Bonus
     add(
         suffix="14_worker_statutory_perk_bonus",
         title_en=f"{c.country} Employment Perk: {c.worker_perk}",
         title_pg=f"{c.country} Salary Bonus: {c.worker_perk}",
-        desc_en=f"Settling into full-time employment in {c.city_name} unlocks real local benefits: {c.worker_perk}—giving your {c.currency_code} savings a welcome boost.",
-        desc_pg=f"Your full-time job for {c.city_name} don unlock real benefit: {c.worker_perk}—better {c.currency_code} boost don enter account!",
+        desc_en=f"Settling into full-time employment in {c.city_name} unlocks real local benefits: {c.worker_perk} - giving your {c.currency_code} savings a welcome boost.",
+        desc_pg=f"Your full-time job for {c.city_name} don unlock real benefit: {c.worker_perk} - better {c.currency_code} boost don enter account!",
         category="positive_opportunity",
         pathways=["relocating_with_job"],
         likelihood="conditional",
@@ -471,7 +471,7 @@ def _build_country_bundle(
         ],
     )
 
-    # 15. Shared Positive Opportunity — Tax / Local Savings Dividend
+    # 15. Shared Positive Opportunity - Tax / Local Savings Dividend
     add(
         suffix="15_tax_reconciliation_or_rebate",
         title_en=f"{c.tax_agency} Year-1 Reconciliation / Local Rebate Credit",

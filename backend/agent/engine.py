@@ -609,7 +609,7 @@ def generate_shock_event(state: SimulationState) -> ShockEvent:
     if client is not None:
         tone_instruction = (
             "Write `title`, `narrative`, choice `label`, `description`, and `outcome_note` in sharp, authentic Nigerian Pidgin English "
-            "(natural Lagos/diaspora vibe — clear, witty, not caricatured). Keep `agent_brain_context` in crisp fintech English."
+            "(natural Lagos/diaspora vibe - clear, witty, not caricatured). Keep `agent_brain_context` in crisp fintech English."
             if state.language == "pidgin"
             else "Write in crisp, vivid, culturally relatable Plain English tailored to a Nigerian immigrant abroad."
         )
@@ -934,7 +934,7 @@ def step_simulation(req: StepSimulationRequest) -> TurnResponse:
                 balance_local=state.balance_local,
                 balance_naira=state.balance_naira,
                 stress=state.stress,
-                event_title="Quiet Month — Normal Living" if is_pg else "Quiet Month — Routine Living",
+                event_title="Quiet Month - Normal Living" if is_pg else "Quiet Month - Routine Living",
                 choice_label="Normal Budget" if is_pg else "Routine Budget",
                 net_delta_local=fixed_net_local,
             )
@@ -1230,9 +1230,9 @@ def generate_verdict(state: SimulationState) -> VerdictResponse:
         m_fail = max(1, months_completed)
         headline = f"BURNOUT HIT FOR MONTH {m_fail}" if is_pg else f"BURNED OUT IN MONTH {m_fail}"
         subheadline = (
-            f"Stress reach 100% for {state.city_name} — the hustle break your body"
+            f"Stress reach 100% for {state.city_name} - the hustle break your body"
             if is_pg
-            else f"Stress hit 100% in {state.city_name} — the hustle broke your health"
+            else f"Stress hit 100% in {state.city_name} - the hustle broke your health"
         )
         verdict_status = "game_over_burnout"
     else:
@@ -1322,11 +1322,11 @@ def generate_verdict(state: SimulationState) -> VerdictResponse:
                 verdict_text = (
                     f"Omo, give yourself accolades! You survive 12 heavy months for {state.city_name} with "
                     f"{state.currency_symbol}{state.balance_local:,.0f} still standing for account, even after {top_label} chop plenty money. "
-                    f"Your 3-month emergency cushion intact—no extra Naira buffer needed!"
+                    f"Your 3-month emergency cushion intact - no extra Naira buffer needed!"
                     if is_pg
                     else f"Strong financial discipline! You survived all 12 months in {state.city_name} with "
                     f"{state.currency_symbol}{state.balance_local:,.0f} remaining despite {top_label} taking the largest bite. "
-                    f"Your closing balance already clears the 3-month emergency reserve target—no extra pre-departure Naira buffer needed."
+                    f"Your closing balance already clears the 3-month emergency reserve target - no extra pre-departure Naira buffer needed."
                 )
             else:
                 verdict_text = (
@@ -1343,9 +1343,9 @@ def generate_verdict(state: SimulationState) -> VerdictResponse:
                 verdict_text = (
                     f"Money still remain ({state.currency_symbol}{state.balance_local:,.0f}), but {state.city_name} hustle nearly wound you! "
                     f"Your stress hit 100% for Month {max(1, months_completed)} because you carry every shock for head instead of buying peace of mind. "
-                    f"Your cash reserve still dey above 3 months, so no be sapa finish you—na overwork and stress! Use your runway buy rest next time."
+                    f"Your cash reserve still dey above 3 months, so no be sapa finish you - na overwork and stress! Use your runway buy rest next time."
                     if is_pg
-                    else f"You didn't run out of cash first—you ran out of nervous system. Hitting 100% stress in Month {max(1, months_completed)} "
+                    else f"You didn't run out of cash first - you ran out of nervous system. Hitting 100% stress in Month {max(1, months_completed)} "
                     f"in {state.city_name} happened even while your cash remained above the 3-month reserve target. "
                     f"Use that financial runway to buy back sleep, pacing, and sanity during Year 1."
                 )
@@ -1355,7 +1355,7 @@ def generate_verdict(state: SimulationState) -> VerdictResponse:
                     f"Your stress hit 100% for Month {max(1, months_completed)} because you carry every shock for head instead of buying peace of mind. "
                     f"Pack extra ₦{recommended_extra_naira:,.0f} before japa so you no go work yourself enter hospital."
                     if is_pg
-                    else f"You didn't run out of cash first—you ran out of nervous system. Hitting 100% stress in Month {max(1, months_completed)} "
+                    else f"You didn't run out of cash first - you ran out of nervous system. Hitting 100% stress in Month {max(1, months_completed)} "
                     f"shows how {state.city_name}'s relentless grind punishes thin financial margins. "
                     f"An extra ₦{recommended_extra_naira:,.0f} cushion lets you buy back sleep and sanity during Year 1."
                 )
@@ -1373,13 +1373,13 @@ def generate_verdict(state: SimulationState) -> VerdictResponse:
     # Pad partial AI tips to 3 instead of discarding valid AI tips
     fallback_tips = (
         [
-            f"Lock {state.currency_symbol}{state.upfront_cost_local:,.0f} strictly for {state.city_name} flight, deposit & setup—never count deposit as monthly chop money.",
+            f"Lock {state.currency_symbol}{state.upfront_cost_local:,.0f} strictly for {state.city_name} flight, deposit & setup - never count deposit as monthly chop money.",
             f"Guard at least 3 months of {state.city_name} fixed expenses ({state.currency_symbol}{state.monthly_burn_local * 3:,.0f}) untouched before promising big billing back home.",
             f"Set strict monthly 'Black Tax' & emergency limit inside {state.currency_code} so Naira FX drop no scatter your visa stay.",
         ]
         if is_pg
         else [
-            f"Ring-fence {state.currency_symbol}{state.upfront_cost_local:,.0f} strictly for {state.city_name} flight, deposit & arrival setup—never count deposit money as living runway.",
+            f"Ring-fence {state.currency_symbol}{state.upfront_cost_local:,.0f} strictly for {state.city_name} flight, deposit & arrival setup - never count deposit money as living runway.",
             f"Keep at least 3 months of {state.city_name} fixed burn ({state.currency_symbol}{state.monthly_burn_local * 3:,.0f}) untouched before promising diaspora remittances home.",
             f"Set a strict monthly 'Black Tax' & emergency cap in {state.currency_code} so Naira FX swings don't derail your visa compliance.",
         ]

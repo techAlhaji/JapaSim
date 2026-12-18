@@ -340,7 +340,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "ca_tor_03_illegal_damage_deposit_demand": {
         "title": "Toronto Landlord Ask Extra Damage Deposit On Top LMR",
-        "description": "During house hunting for North York or Scarborough, landlord ask separate damage deposit plus First & Last Month Rent—wey Ontario Residential Tenancies Act no allow.",
+        "description": "During house hunting for North York or Scarborough, landlord ask separate damage deposit plus First & Last Month Rent - wey Ontario Residential Tenancies Act no allow.",
         "choices": {
             "A": {
                 "label": "Stand on Ontario Standard Lease & Refuse Extra Fee",
@@ -358,7 +358,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "ca_tor_04_ontario_hst_checkout_shock": {
         "title": "13% Ontario HST Tax & Tipping Culture Scatter Monthly Budget",
-        "description": "Everyday Toronto buying—home setup, phone plan, eating out, winter coat—always add 13% Ontario Harmonized Sales Tax at checkout plus expected service tipping.",
+        "description": "Everyday Toronto buying - home setup, phone plan, eating out, winter coat - always add 13% Ontario Harmonized Sales Tax at checkout plus expected service tipping.",
         "choices": {
             "A": {
                 "label": "Buy Tax-Exempt Basic Food & Cook at Home",
@@ -430,7 +430,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "ca_tor_08_student_off_campus_hours": {
         "title": "IRCC Study Permit Off-Campus Work Hour Limit",
-        "description": "During regular school terms, your Canadian study permit cap off-campus weekly work hours under IRCC rules—so you must balance shift money and class time.",
+        "description": "During regular school terms, your Canadian study permit cap off-campus weekly work hours under IRCC rules - so you must balance shift money and class time.",
         "choices": {
             "A": {
                 "label": "Stay Strictly Under IRCC Weekly Hour Cap",
@@ -578,7 +578,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     # =========================================================================
     "de_ber_01_anmeldung_appointment_bottleneck": {
         "title": "Bürgeramt Anmeldung Slot Queue & Landlord Wohnungsgeberbestätigung",
-        "description": "You get 14 days to register Berlin address, but Bürgeramt appointments choke for weeks—or temporary sublet landlord refuse to sign Wohnungsgeberbestätigung.",
+        "description": "You get 14 days to register Berlin address, but Bürgeramt appointments choke for weeks - or temporary sublet landlord refuse to sign Wohnungsgeberbestätigung.",
         "choices": {
             "A": {
                 "label": "Refresh Berlin.de Early Morning for Cancellations",
@@ -632,7 +632,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "de_ber_04_mietkaution_three_instalments": {
         "title": "Berlin 3-Month Kaltmiete Deposit (Mietkaution) Squeeze",
-        "description": "You finally see long-term Berlin flat, and landlord ask 3 months cold rent Mietkaution upfront—even though German law BGB §551 allow you pay am in 3 monthly parts.",
+        "description": "You finally see long-term Berlin flat, and landlord ask 3 months cold rent Mietkaution upfront - even though German law BGB §551 allow you pay am in 3 monthly parts.",
         "choices": {
             "A": {
                 "label": "Use BGB §551 Right Pay in 3 Monthly Parts",
@@ -686,7 +686,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "de_ber_07_deutschlandticket_subscription": {
         "title": "BVG Deutschlandticket Subscription & 10th-of-Month Cancel Rule",
-        "description": "Deutschlandticket cover all Berlin U-Bahn, S-Bahn, trams, and regional German trains—but e dey auto-renew monthly unless you cancel by the 10th.",
+        "description": "Deutschlandticket cover all Berlin U-Bahn, S-Bahn, trams, and regional German trains - but e dey auto-renew monthly unless you cancel by the 10th.",
         "choices": {
             "A": {
                 "label": "Activate Deutschlandticket / Student Semesterticket",
@@ -722,7 +722,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "de_ber_09_student_140_full_days_rule": {
         "title": "German Student 140 Full-Day / Werkstudent Legal Limit",
-        "description": "Non-EU students inside Berlin fit work 140 full days (or 280 half days / 20 hrs/wk in lecture weeks) each year—track days well to protect permit renewal.",
+        "description": "Non-EU students inside Berlin fit work 140 full days (or 280 half days / 20 hrs/wk in lecture weeks) each year - track days well to protect permit renewal.",
         "choices": {
             "A": {
                 "label": "Target 20-Hr/Week Werkstudent Role",
@@ -794,7 +794,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "de_ber_13_finanzamt_tax_refund": {
         "title": "Finanzamt Tax Refund (Steuererklärung) Enter Account via ELSTER",
-        "description": "Filing your partial-year German tax return—claiming relocation Umzugskosten and Tax Class VI overpayment—trigger solid Finanzamt refund.",
+        "description": "Filing your partial-year German tax return - claiming relocation Umzugskosten and Tax Class VI overpayment - trigger solid Finanzamt refund.",
         "choices": {
             "A": {
                 "label": "File via ELSTER & Save Full Refund",
@@ -870,7 +870,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "us_hou_02_texas_car_and_auto_insurance": {
         "title": "Houston Motor Dependency, Texas Driver Licence & New-Driver Insurance",
-        "description": "Outside METRORail corridor, Houston wide highways hard without car—and drivers with zero prior US insurance history face steep initial Texas auto premiums.",
+        "description": "Outside METRORail corridor, Houston wide highways hard without car - and drivers with zero prior US insurance history face steep initial Texas auto premiums.",
         "choices": {
             "A": {
                 "label": "Stay Near METRORail / Bus First 6 Months",
@@ -924,7 +924,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "us_hou_05_fica_withholding_check_for_f1": {
         "title": "7.65% FICA Payroll Tax Mistakenly Cut From F-1 Student Pay",
-        "description": "You check your Houston campus or OPT payslip and see 7.65% FICA (Social Security + Medicare) deducted—even though nonresident F-1 students inside first 5 years normally exempt.",
+        "description": "You check your Houston campus or OPT payslip and see 7.65% FICA (Social Security + Medicare) deducted - even though nonresident F-1 students inside first 5 years normally exempt.",
         "choices": {
             "A": {
                 "label": "Alert HR Payroll With I-20 & Request FICA Refund",
@@ -960,7 +960,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "us_hou_07_irs_form_8843_and_1040nr": {
         "title": "April 15 IRS Nonresident Tax Season (Form 1040-NR / Form 8843)",
-        "description": "US tax filing reach and normal resident tax apps no support Form 1040-NR—and even F-1 students with zero income must submit IRS Form 8843.",
+        "description": "US tax filing reach and normal resident tax apps no support Form 1040-NR - and even F-1 students with zero income must submit IRS Form 8843.",
         "choices": {
             "A": {
                 "label": "Use School Nonresident Tax Software / VITA Clinic",
@@ -996,7 +996,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "us_hou_09_f1_opt_work_authorization_window": {
         "title": "F-1 CPT/OPT EAD Approval Timing & Unemployment Day Clock",
-        "description": "Moving from school into full-time US work depend on fast USCIS OPT EAD approval—and post-completion OPT strictly count total unemployment days.",
+        "description": "Moving from school into full-time US work depend on fast USCIS OPT EAD approval - and post-completion OPT strictly count total unemployment days.",
         "choices": {
             "A": {
                 "label": "Submit Form I-765 Early Inside 90-Day Window",
@@ -1050,7 +1050,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "us_hou_12_suburban_isolation_vs_alief_community": {
         "title": "Sprawling Houston Isolation vs. Southwest Naija Community",
-        "description": "Houston suburbs fit lonely without car—until you link up with Southwest Houston (Alief/Bissonnet/Sugar Land), one of the biggest Naija hubs outside Nigeria.",
+        "description": "Houston suburbs fit lonely without car - until you link up with Southwest Houston (Alief/Bissonnet/Sugar Land), one of the biggest Naija hubs outside Nigeria.",
         "choices": {
             "A": {
                 "label": "Plug Into Houston Naija Tech & Faith Communities",
@@ -1234,7 +1234,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "ae_dxb_07_mohre_offer_and_scam_verification": {
         "title": "Job Offer Check & Fake Recruitment Visa-Fee Scam Alert",
-        "description": "Inside Dubai job hunt, one agency ask you for upfront 'visa processing fee'—which illegal under UAE MoHRE labour law (employers pay visa fees).",
+        "description": "Inside Dubai job hunt, one agency ask you for upfront 'visa processing fee' - which illegal under UAE MoHRE labour law (employers pay visa fees).",
         "choices": {
             "A": {
                 "label": "Check Offer Directly on MoHRE / Employer Portal",
@@ -1252,7 +1252,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "ae_dxb_08_visit_to_work_visa_runway_pressure": {
         "title": "Job-Seeker Entry Visa Countdown & Legal Status Renewal",
-        "description": "Your visit or job-seeker visa expiry date dey close in before employment contract land—requiring legal extension so daily overstay fines no go start.",
+        "description": "Your visit or job-seeker visa expiry date dey close in before employment contract land - requiring legal extension so daily overstay fines no go start.",
         "choices": {
             "A": {
                 "label": "Pay Lawful ICP/GDRFA Visa Extension Before Expiry",
@@ -1342,7 +1342,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "ae_dxb_13_zero_personal_income_tax_advantage": {
         "title": "0% UAE Personal Income Tax Help You Stack Emergency Buffer Fast",
-        "description": "With zero personal income tax on Dubai salary, your take-home percentage higher well than Europe or North America—great window to lock savings.",
+        "description": "With zero personal income tax on Dubai salary, your take-home percentage higher well than Europe or North America - great window to lock savings.",
         "choices": {
             "A": {
                 "label": "Lock Next 2 Rent Cheques + 3-Month Safety Reserve",
@@ -1418,7 +1418,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "ie_dub_02_revenue_emergency_tax": {
         "title": "40% Irish Emergency Tax Hit Before PPSN & Revenue myAccount",
-        "description": "You start Dublin job before PPSN come out or before linking your job inside Revenue myAccount—triggering heavy 40% Irish Emergency Tax on first pay.",
+        "description": "You start Dublin job before PPSN come out or before linking your job inside Revenue myAccount - triggering heavy 40% Irish Emergency Tax on first pay.",
         "choices": {
             "A": {
                 "label": "Apply on MyWelfare.ie & Register Job on Revenue",
@@ -1454,7 +1454,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "ie_dub_04_paye_prsi_usc_gross_to_net": {
         "title": "Triple Irish Payslip Deductions: PAYE, PRSI & USC",
-        "description": "Your first full Irish salary slip deduct PAYE Income Tax, PRSI social insurance, and Universal Social Charge (USC)—dropping net pay lower than expected.",
+        "description": "Your first full Irish salary slip deduct PAYE Income Tax, PRSI social insurance, and Universal Social Charge (USC) - dropping net pay lower than expected.",
         "choices": {
             "A": {
                 "label": "Reset Monthly Budget Strictly on Net Take-Home Pay",
@@ -1490,7 +1490,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "ie_dub_06_tfi_leap_90min_and_student_card": {
         "title": "TFI Leap Card 90-Minute Transfer & 50% Student/Youth Discount",
-        "description": "Paying cash coin on Dublin Bus cost way more—getting TFI Leap Card (or Student/Young Adult 50% discount card) slash weekly commute bills.",
+        "description": "Paying cash coin on Dublin Bus cost way more - getting TFI Leap Card (or Student/Young Adult 50% discount card) slash weekly commute bills.",
         "choices": {
             "A": {
                 "label": "Apply Student / Youth or Adult TFI Leap Card",
@@ -1598,7 +1598,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "ie_dub_12_dublin_rain_and_community_belonging": {
         "title": "Nonstop Dublin Rain & Crowded House-Viewing Fatigue",
-        "description": "Weeks of Atlantic drizzle and house-viewing queues drain strength—until you find Ireland's welcoming Nigerian diaspora and Moore Street.",
+        "description": "Weeks of Atlantic drizzle and house-viewing queues drain strength - until you find Ireland's welcoming Nigerian diaspora and Moore Street.",
         "choices": {
             "A": {
                 "label": "Link Nigerian-Irish Circles & Moore Street Shops",
@@ -1692,7 +1692,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "au_syd_02_weekly_rent_and_nsw_rbo_bond": {
         "title": "Sydney Weekly Rent Pricing & 4-Week NSW Bond Squeeze",
-        "description": "Sydney landlords quote rent PER WEEK instead of monthly—moving in require 4-week bond lodged inside NSW Rental Bonds Online plus 2 weeks advance.",
+        "description": "Sydney landlords quote rent PER WEEK instead of monthly - moving in require 4-week bond lodged inside NSW Rental Bonds Online plus 2 weeks advance.",
         "choices": {
             "A": {
                 "label": "Lodge Bond Directly on NSW Rental Bonds Online",
@@ -1710,7 +1710,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "au_syd_03_no_medicare_oshc_ovhc_gap": {
         "title": "No Nigeria–Australia Medicare Agreement: OSHC/OVHC & Gap Bills",
-        "description": "Because Nigeria no get reciprocal health pact with Australia, temporary visa holders no qualify for Medicare and gats keep OSHC/OVHC—plus specialist gap fees.",
+        "description": "Because Nigeria no get reciprocal health pact with Australia, temporary visa holders no qualify for Medicare and gats keep OSHC/OVHC - plus specialist gap fees.",
         "choices": {
             "A": {
                 "label": "Visit Direct-Billing OSHC/OVHC Partner Clinic",
@@ -1746,7 +1746,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "au_syd_05_student_48hr_fortnight_cap": {
         "title": "Subclass 500 Student Visa 48-Hour Fortnight Work Cap",
-        "description": "During school terms, Australia limit Subclass 500 students strictly to 48 hours every two weeks—requiring tight roster tracking across shifts.",
+        "description": "During school terms, Australia limit Subclass 500 students strictly to 48 hours every two weeks - requiring tight roster tracking across shifts.",
         "choices": {
             "A": {
                 "label": "Track Every Fortnight Strictly Under 48 Hours",
@@ -1782,7 +1782,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "au_syd_07_superannuation_fund_selection": {
         "title": "Superannuation Setup & Stopping Multiple-Account Fee Drain",
-        "description": "Australian employers pay Superannuation on top wages—giving different casual jobs new default funds split your money and charge double fees.",
+        "description": "Australian employers pay Superannuation on top wages - giving different casual jobs new default funds split your money and charge double fees.",
         "choices": {
             "A": {
                 "label": "Pick One Low-Fee Industry Super Fund on myGov",
@@ -1908,7 +1908,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "au_syd_14_sunday_penalty_or_permanent_role": {
         "title": "Permanent Sydney Contract or High-Rate Sunday Penalty Shifts",
-        "description": "Stepping into permanent salaried role—or locking legal Sunday/public-holiday penalty shifts—raise your monthly AUD earnings well.",
+        "description": "Stepping into permanent salaried role - or locking legal Sunday/public-holiday penalty shifts - raise your monthly AUD earnings well.",
         "choices": {
             "A": {
                 "label": "Take Permanent Job With Paid Leave Perks",
@@ -1926,7 +1926,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "au_syd_15_medicare_transition_or_scholarship": {
         "title": "Sydney Merit Scholarship or PR Medicare Transition Savings",
-        "description": "Strong grades unlock tuition scholarship—or permanent residency grant open Services Australia Medicare enrolment, removing private OVHC cost.",
+        "description": "Strong grades unlock tuition scholarship - or permanent residency grant open Services Australia Medicare enrolment, removing private OVHC cost.",
         "choices": {
             "A": {
                 "label": "Enroll in Medicare or Claim Scholarship Sharp-Sharp",
@@ -2056,7 +2056,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "rw_kgl_07_prepaid_cashpower_and_fibre_setup": {
         "title": "REG Prepaid CashPower Light & Home Fibre Setup",
-        "description": "Kigali apartments run prepaid REG CashPower tokens via MoMo plus fast fibre/4G internet—requiring router setup and watching electric water heater usage.",
+        "description": "Kigali apartments run prepaid REG CashPower tokens via MoMo plus fast fibre/4G internet - requiring router setup and watching electric water heater usage.",
         "choices": {
             "A": {
                 "label": "Watch CashPower Tier & Share Fibre Cost",
@@ -2146,7 +2146,7 @@ SCENARIO_PIDGIN: Dict[str, ScenarioPidgin] = {
     },
     "rw_kgl_12_umuganda_and_cultural_adaptation": {
         "title": "Last-Saturday Umuganda Day & Adjusting to Quiet Kigali Rhythm",
-        "description": "Every last Saturday morning (Umuganda), shops and buses pause for community sanitation—big pace shift from Lagos hustle plus everyday Kinyarwanda.",
+        "description": "Every last Saturday morning (Umuganda), shops and buses pause for community sanitation - big pace shift from Lagos hustle plus everyday Kinyarwanda.",
         "choices": {
             "A": {
                 "label": "Join Local Umuganda & Learn Everyday Kinyarwanda",

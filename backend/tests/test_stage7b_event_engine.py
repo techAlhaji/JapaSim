@@ -162,7 +162,7 @@ class TestStage7BScheduling(unittest.TestCase):
         after = engine.step_simulation(StepSimulationRequest(state=start_state, choice_id="A")).state
         self.assertEqual(after.month, 2)
         self.assertEqual(after.balance_local, expected_balance)
-        self.assertEqual(after.history[-1].event_title, "Quiet Month — Routine Living")
+        self.assertEqual(after.history[-1].event_title, "Quiet Month - Routine Living")
 
     def test_eligibility_enforces_destination_pathway_months_flags_prereqs_exclusions_and_max_occ(self) -> None:
         c_student = _make_test_candidate(

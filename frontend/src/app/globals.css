@@ -75,14 +75,35 @@ body {
   background-color: rgb(var(--cockpit-bg));
   color: rgb(var(--telemetry-bright));
   font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
   min-height: 100vh;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   background-image:
     var(--body-bg-grad),
     radial-gradient(var(--body-dot-color) 1px, transparent 1px);
   background-size: 100% 100%, 28px 28px;
   transition: background-color 0.2s ease, color 0.15s ease;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.font-mono {
+  font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: -0.01em;
 }
 
 .tabular-nums {
